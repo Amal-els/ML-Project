@@ -13,6 +13,9 @@ venv/
 # Dumps IMDb complets (trop gros pour GitHub, retéléchargeables) — voir CONTRACTS.md C2
 data/raw/imdb/full/
 
+# Réponses JSON complètes de TMDB (centaines de Mo, conditions TMDB) : on versionne le CSV
+data/raw/tmdb/full/
+
 # Gros fichiers intermédiaires éventuels
 *.parquet
 *.zip
