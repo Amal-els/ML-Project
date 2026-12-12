@@ -50,6 +50,15 @@ Pour passer à une ligne par film :
 - **budget** = ligne en USD, rang non `DeprecatedRank`, `PreferredRank` en priorité ;
 - **recettes** = ligne en USD, rang non `DeprecatedRank`, lieu `Q13780930` (monde) en priorité, sinon lieu vide, jamais un seul pays ; `PreferredRank` puis `date` la plus récente en cas d'égalité.
 
+## Points à coordonner
+
+- **P2 (fusion)** : ce fichier a plusieurs lignes par film, alors que la fusion attend une ligne par `imdb_id`. La règle de sélection est juste au-dessus. Proposition : P5 écrit l'étape qui passe à une ligne par film (une quinzaine de lignes de pandas, appelée dans `stage_source` pour `wikidata`). P2 confirme ou la prend en charge.
+- **P1 (périmètre)** : faire confirmer par l'équipe la période retenue, **films sortis de 1980 à 2024** (proposition). Elle décide aussi quels films P4 interroge sur OMDb, où les requêtes sont limitées (~1 000 par jour). Raisons :
+  - après 2024, les recettes ne sont pas encore définitives ;
+  - avant 1980, les ressorties gonflent les recettes et les montants sont peu fiables.
+
+  Le filtre s'applique au nettoyage (P3), pas dans le brut.
+
 ## Vérification
 
 ```
