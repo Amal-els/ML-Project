@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dumps IMDb complets (trop gros pour GitHub, retéléchargeables) — voir CONTRACTS.md C2
+data/raw/imdb/full/
+
+# Gros fichiers intermédiaires éventuels
+*.parquet
+*.zip
+*.gz
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

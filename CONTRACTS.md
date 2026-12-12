@@ -1,0 +1,125 @@
+# Contrats communs — Livrable 1
+
+Ce fichier fixe les règles que **tout le monde** respecte pour que les cinq sources se fusionnent.
+La version exécutable de ces règles est dans [src/movies/schema.py](src/movies/schema.py),
+[src/movies/ids.py](src/movies/ids.py) et [src/movies/target.py](src/movies/target.py).
+Si on change une règle, on change **le code et ce fichier ensemble**, et on prévient l'équipe.
+
+> Statut : proposé par P1 le samedi 12 décembre 2026. Les points marqués **À CONFIRMER** sont tranchés par P1 (avec P2) avant le début de la collecte.
+
+---
+
+## C1. Clé commune : l'identifiant IMDb
+
+| Règle | Valeur |
+| --- | --- |
+| Nom de colonne | `imdb_id` |
+| Format | `tt` suivi d'au moins 7 chiffres, zéros conservés : `tt0111161`, `tt10872600` |
+| Type | texte (jamais un entier : on perdrait les zéros) |
+| Fonction de normalisation | `movies.ids.normalize_imdb_id()` |
+
+- **Sources collectées par API** (TMDB, OMDb, Wikidata) : le collecteur écrit lui-même une colonne `imdb_id` au bon format.
+- **Fichiers téléchargés** (Kaggle, IMDb) : on ne touche pas au fichier. Le nom de leur colonne clé est déclaré dans `KEY_COLUMNS` de `schema.py` (ex. `tconst` pour IMDb) et la normalisation se fait au moment de la fusion.
+- Une ligne sans identifiant IMDb exploitable est gardée dans le brut mais **exclue de la fusion** (P2 compte combien).
+
+## C2. Données brutes
+
+1. On ne nettoie rien dans `data/raw/` : le fichier reste tel que reçu.
+2. Nom du fichier : `data/raw/<source>/<source>_<AAAAMMJJ>.<ext>` (date de collecte). Ex. `data/raw/tmdb/tmdb_20261213.csv`.
+3. Chaque source a sa **fiche de source** : `data/raw/<source>/SOURCE.md` (modèle fourni).
+4. `<source>` ∈ `kaggle`, `imdb`, `tmdb`, `omdb`, `wikidata`.
+5. Avant le point de contrôle (dimanche 13 décembre, 22h), chacun vérifie son fichier :
+   `python -m movies.validate data/raw/<source>/<fichier> --source <source>`
+
+**Exception IMDb (taille)** : les dumps complets (`title.basics.tsv.gz`, …) dépassent la limite GitHub. Ils restent dans `data/raw/imdb/full/` (ignoré par git, retéléchargeable par le script). On versionne un extrait **filtré sur les films** (`titleType == "movie"`), sans autre modification : `data/raw/imdb/imdb_<AAAAMMJJ>.csv`.
+
+## C3. Schéma des colonnes (noms canoniques)
+
+Règles de nommage : anglais, `snake_case`, unité dans le nom si utile (`_usd`, `_min`).
+
+| Colonne | Type | Description | Connue avant la sortie ? |
+| --- | --- | --- | --- |
+| `imdb_id` | str | Clé commune (C1) | oui |
+| `title` | str | Titre principal | oui |
+| `original_title` | str | Titre original | oui |
+| `year` | int | Année de sortie | oui |
+| `release_date` | date ISO `AAAA-MM-JJ` | Date de sortie | oui |
+| `release_month` | int 1–12 | Mois de sortie (créé par P3) | oui |
+| `runtime_min` | float | Durée en minutes | oui |
+| `genres` | str multi-valeurs | Genres, séparés par `\|` | oui |
+| `original_language` | str | Code ISO 639-1 (`en`, `fr`) | oui |
+| `countries` | str multi-valeurs | Pays de production, `\|` | oui |
+| `production_companies` | str multi-valeurs | Sociétés, `\|` | oui |
+| `director` | str multi-valeurs | Réalisateur(s), `\|` | oui |
+| `budget_usd` | float | Budget en dollars US (non corrigé de l'inflation) | oui |
+| `revenue_usd` | float | Recettes mondiales en dollars US | **non** |
+| `roi` | float | `revenue_usd / budget_usd` (créé par P3) | **non** |
+| `class` | int 0/1 | Variable cible (C4) | **non** |
+| `imdb_rating` | float 0–10 | Note IMDb | **non** |
+| `imdb_votes` | int | Nombre de votes IMDb | **non** |
+| `tmdb_vote_average` | float 0–10 | Note TMDB | **non** |
+| `tmdb_vote_count` | int | Votes TMDB | **non** |
+| `tmdb_popularity` | float | Popularité TMDB | **non** |
+| `metascore` | float 0–100 | Metacritic (OMDb) | **non** |
+| `rt_score` | float 0–100 | Rotten Tomatoes (OMDb) | **non** |
+| `awards_wins` | int | Nombre de prix | **non** |
+| `awards_nominations` | int | Nombre de nominations | **non** |
+
+La colonne « Connue avant la sortie ? » prépare le livrable 2 : les colonnes à **non** ne pourront pas servir de variables explicatives pour prédire `class` (fuite de données). La liste est dans `LEAKAGE_COLUMNS`.
+
+Un membre peut ajouter une colonne : il l'ajoute à `CANONICAL_COLUMNS` dans `schema.py` et au dictionnaire des variables.
+
+## C4. Variable cible `class` — À CONFIRMER (P1 + P2, samedi)
+
+```
+roi   = revenue_usd / budget_usd
+class = 1 (succès)  si roi >= 2.0
+class = 0 (échec)   si roi <  2.0
+class = vide        si budget ou recettes manquants, ou budget <= 0
+```
+
+- Implémentée une seule fois : `movies.target.compute_class()`. Personne ne la recode dans son notebook.
+- Le seuil est la constante `SUCCESS_ROI_THRESHOLD` dans `schema.py`.
+- Les films sans `class` restent utiles pour l'analyse descriptive, pas pour le livrable 2.
+
+## C5. Valeurs manquantes et formats
+
+| Cas | Règle |
+| --- | --- |
+| Valeur manquante | cellule vide dans le CSV (`NaN` dans pandas). Jamais `0`, `"N/A"`, `"-"`, `"unknown"` |
+| Budget ou recettes à `0` | considéré comme **manquant** (TMDB met souvent 0 quand il ne sait pas) |
+| Valeurs multiples | séparées par `\|`, sans espaces autour : `Action\|Drama` |
+| Dates | ISO `AAAA-MM-JJ` |
+| Argent | dollars US, nombre brut sans symbole ni séparateur (`150000000`) |
+| Fichiers CSV | UTF-8, séparateur `,`, une ligne d'en-tête |
+
+## C5 bis. Dataset fusionné v0 (P2)
+
+- Une ligne par `imdb_id`, union des films présents dans au moins une source.
+- Colonnes : `imdb_id`, puis chaque colonne canonique **suffixée par sa source** : `budget_usd__tmdb`, `budget_usd__kaggle`, `budget_usd__wikidata`…
+- Indicateurs de présence : `in_kaggle`, `in_imdb`, `in_tmdb`, `in_omdb`, `in_wikidata` (bool) et `n_sources` (int).
+- P2 ne résout **pas** les conflits entre sources : c'est le travail de P3.
+
+## C6. Fichiers échangés entre membres
+
+| Fichier | Produit par | Pour | Échéance |
+| --- | --- | --- | --- |
+| `data/raw/<source>/<source>_<date>.<ext>` + `SOURCE.md` | chaque membre | P2 | dim 13 déc., 22h |
+| `data/interim/movies_merged_v0.csv` | P2 | P3, P4, P5 | lun 14 déc., matin |
+| `docs/data_dictionary.md` | P2 | tous | lun 14 déc. |
+| `data/processed/movies_clean_v1.csv` | P3 | P4, P5 | lun 14 déc. |
+| `data/processed/movies_clean.csv` (final) | P3 | P4, P5 | mar 15 déc. |
+| `reports/cleaning_log.csv` | P3 | rapport | mar 15 déc. |
+| `reports/figures/analysis/*.png` | P4 | rapport | mer 16 déc. |
+| `reports/figures/clustering/*.png` | P5 | rapport | mer 16 déc. |
+| `reports/rapport/<NN>_<section>.md` | chacun | P1 | mer 16 déc. |
+
+Chargement : utiliser `movies.io` (`load_merged()`, `load_clean()`, `save_figure()`) plutôt que des chemins écrits à la main.
+
+## C7. Code et git
+
+- Un notebook par bloc de travail, dans `notebooks/`, numéroté (`01_` … `05_`). Chacun ne modifie **que** son notebook.
+- Le code réutilisable va dans `src/movies/`, avec un test dans `tests/` quand c'est une règle commune.
+- Une branche par membre (`p1-metier`, `p2-donnees`, …), fusion dans `main` par pull request.
+- Les clés d'API vont dans `.env` (jamais commité), sur le modèle de `.env.example`.
+- Avant de pousser : `pytest` passe, et le notebook tourne de haut en bas (« Restart & Run All »).

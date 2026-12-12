@@ -1,0 +1,24 @@
+# Données et calcul
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+
+# Clustering, ACP, normalisation
+scikit-learn>=1.4
+
+# Collecte
+requests>=2.31
+python-dotenv>=1.0
+tqdm>=4.66
+
+# Notebooks et tests
+jupyter>=1.0
+ipykernel>=6.29
+pytest>=8.0
+
+# Le package du projet (src/movies) en mode éditable
+-e .
