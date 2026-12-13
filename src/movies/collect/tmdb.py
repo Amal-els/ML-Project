@@ -459,7 +459,10 @@ def main(argv: list[str] | None = None) -> int:
         path = folder / "tmdb_sample.csv"
         df.to_csv(path, **CSV_OPTIONS)
     else:
-        path = save_raw(df, "tmdb")
+        # Contrat C2 : le nom porte la date de COLLECTE (dernier film reçu),
+        # pas la date du jour où l'on construit le CSV.
+        collected_on = pd.to_datetime(df["collected_at"]).max().date()
+        path = save_raw(df, "tmdb", collected_on)
     print(f"{len(df)} lignes, {df.shape[1]} colonnes -> {path}")
     return 0
 
