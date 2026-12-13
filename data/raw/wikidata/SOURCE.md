@@ -117,16 +117,30 @@ Les autres devises représentent moins de 100 lignes chacune.
 - 45 films ont un distributeur sans nom anglais : son code Q reste dans `distributors_label`.
 - Pas de titre dans le fichier : il vient d'IMDb à la fusion.
 
-## Règle de sélection proposée (pour P2 / P3)
+## Une ligne par film : `to_film_table()`
 
-Pour passer à une ligne par film :
-- **budget** = ligne en USD, rang non `DeprecatedRank`, `PreferredRank` en priorité ;
-- **recettes** = ligne en USD, rang non `DeprecatedRank`, lieu `Q13780930` (monde) en priorité, sinon lieu vide, jamais un seul pays ; `PreferredRank` puis `date` la plus récente en cas d'égalité ;
-- **colonnes du film** : identiques sur toutes les lignes d'un même film, on en garde une.
+Implémenté dans [src/movies/collect/wikidata.py](../../../src/movies/collect/wikidata.py), testé dans `tests/test_wikidata_films.py`.
+`python -m movies.collect.wikidata --films` écrit `data/interim/wikidata_films.csv` : **10 498 films, 20 colonnes, 2 734 avec budget et recettes en USD**.
+
+| Colonne | Règle |
+| --- | --- |
+| `budget_usd` | Lignes en USD, non `DeprecatedRank`. Valeurs `PreferredRank` s'il y en a ; s'il en reste plusieurs (fourchette), médiane |
+| `revenue_usd`, `revenue_scope` | Lignes en USD, non `DeprecatedRank`, lieu monde ou non précisé (jamais un seul pays). Ordre : monde, rang préféré, date la plus récente, montant le plus grand. `revenue_scope` = `worldwide` (1 791) ou `unspecified` (2 354) |
+| `release_date` | `release_date_min` coupée à `AAAA-MM-JJ` |
+| `awards_*`, `oscar_*`, `sitelinks` | Copiés tels quels |
+| `distributors` | Noms des distributeurs (`A\|B`) |
+| `major_studio` | 1 si un des cinq grands studios ou une de leurs filiales en salle (Warner Bros., New Line, Universal, Focus, Paramount, Disney, Buena Vista, 20th Century, Columbia, TriStar, Sony Pictures sauf Television) ; 0 sinon ; **vide si aucun distributeur connu** (3 133 films) |
+| `is_adaptation`, `is_sequel` | 1 si `based_on` / `follows` est renseigné, 0 sinon (0 = « non signalé ») |
+| `is_franchise` | 1 si au moins une série qui n'est ni une liste (« list of… », « Greatest Films ») ni un catalogue de studio (« … feature films », « … productions ») |
+| `mpa_rating` | Anciennes classifications ramenées à l'actuelle (`GP`, `M`, `M/PG` → `PG` ; `X` → `NC-17`) ; si plusieurs, la moins restrictive (en général la version sortie en salle) |
+| `rt_score` / `rt_average` | Tomatometer 0-100 (`93%`) / note moyenne 0-10 (`8.1/10`, ou un nombre seul ≤ 10) ; médiane si plusieurs |
+| `metascore` | Note ramenée sur 100 (`74/100`, `7,3/10` → 73) ; `tbd` → vide |
+
+**Laissé au nettoyage (P3)**, parce qu'il faut les autres sources pour décider : les montants absurdes (budget minimum 1 $, maximum 2,2 × 10¹¹ $), la conversion des autres devises, le filtre 1980–2024.
 
 ## Points à coordonner
 
-- **P2 (fusion)** : ce fichier a plusieurs lignes par film, alors que la fusion attend une ligne par `imdb_id`. La règle de sélection est juste au-dessus. Proposition : P5 écrit l'étape qui passe à une ligne par film (une quinzaine de lignes de pandas, appelée dans `stage_source` pour `wikidata`). P2 confirme ou la prend en charge.
+- **P2 (fusion)** : le passage à une ligne par film est fait (`to_film_table`, section ci-dessus). Dans `stage_source`, pour `wikidata` : appeler `to_film_table(raw)` d'abord ; les colonnes portent déjà les noms canoniques, donc `COLUMN_MAPS["wikidata"]` est l'identité sur ces colonnes.
 - **P2 (fusion)** : 18 colonnes de caractéristiques ont été ajoutées le 13/12 (distributeur, adaptation, série, suite, classification MPA, notes critiques, Oscars, articles Wikipedia, date de sortie). Celles marquées « à ajouter au schéma » n'ont pas encore de nom canonique dans `schema.py` : à décider avec P1.
 - **P1 (périmètre)** : faire confirmer par l'équipe la période retenue, **films sortis de 1980 à 2024** (proposition). Elle décide aussi quels films P4 interroge sur OMDb, où les requêtes sont limitées (~1 000 par jour). Raisons :
   - après 2024, les recettes ne sont pas encore définitives ;
