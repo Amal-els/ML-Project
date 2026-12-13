@@ -345,6 +345,26 @@ RAW_COLUMNS = (
 )
 
 
+# Colonne brute -> colonne canonique (C3). Même contenu que le tableau de SOURCE.md ;
+# P2 peut le reprendre tel quel dans merge.COLUMN_MAPS["tmdb"].
+RAW_TO_CANONICAL = {
+    "title": "title",
+    "original_title": "original_title",
+    "release_date": "release_date",
+    "runtime": "runtime_min",
+    "original_language": "original_language",
+    "production_countries": "countries",
+    "production_companies": "production_companies",
+    "directors": "director",
+    "genres": "genres",
+    "budget": "budget_usd",
+    "revenue": "revenue_usd",
+    "vote_average": "tmdb_vote_average",
+    "vote_count": "tmdb_vote_count",
+    "popularity": "tmdb_popularity",
+}
+
+
 def _to_json(values: list | None) -> str | None:
     """Liste Python -> texte JSON (accents conservés). None si le champ est absent."""
     return None if values is None else json.dumps(values, ensure_ascii=False)
