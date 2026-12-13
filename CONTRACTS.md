@@ -120,6 +120,6 @@ Chargement : utiliser `movies.io` (`load_merged()`, `load_clean()`, `save_figure
 
 - Un notebook par bloc de travail, dans `notebooks/`, numéroté (`01_` … `05_`). Chacun ne modifie **que** son notebook.
 - Le code réutilisable va dans `src/movies/`, avec un test dans `tests/` quand c'est une règle commune.
-- Une branche par membre (`p1-metier`, `p2-donnees`, …), fusion dans `main` par pull request.
+- Une branche par membre (`p1-metier`, `p2-data`, …), fusion dans `main` par pull request.
 - Les clés d'API vont dans `.env` (jamais commité), sur le modèle de `.env.example`.
 - Avant de pousser : `pytest` passe, et le notebook tourne de haut en bas (« Restart & Run All »).
