@@ -28,6 +28,7 @@ Si on change une règle, on change **le code et ce fichier ensemble**, et on pr�
 2. Nom du fichier : `data/raw/<source>/<source>_<AAAAMMJJ>.<ext>` (date de collecte). Ex. `data/raw/tmdb/tmdb_20261213.csv`.
 3. Chaque source a sa **fiche de source** : `data/raw/<source>/SOURCE.md` (modèle fourni).
 4. `<source>` ∈ `kaggle`, `imdb`, `tmdb`, `omdb`, `wikidata`.
+4 bis. Second fichier d'une même source : suffixe après la date, `data/raw/<source>/<source>_<AAAAMMJJ>_<suffixe>.<ext>` (ex. `kaggle_20261214_imdb5000.csv`). Sa colonne clé est déclarée dans `EXTRA_KEY_COLUMNS` (`schema.py`) ; on le lit avec `io.extra_raw(source, suffixe)` et on le vérifie avec `--key <colonne>`.
 5. Avant le point de contrôle (dimanche 13 décembre, 22h), chacun vérifie son fichier :
    `python -m movies.validate data/raw/<source>/<fichier> --source <source>`
 
@@ -51,8 +52,11 @@ Règles de nommage : anglais, `snake_case`, unité dans le nom si utile (`_usd`,
 | `countries` | str multi-valeurs | Pays de production, `\|` | oui |
 | `production_companies` | str multi-valeurs | Sociétés, `\|` | oui |
 | `director` | str multi-valeurs | Réalisateur(s), `\|` | oui |
+| `content_rating` | str | Classification d'âge : `G`, `PG`, `PG-13`, `R`… (Kaggle IMDB 5000) | oui |
+| `main_actors` | str multi-valeurs | Trois acteurs principaux, `\|` | oui |
 | `budget_usd` | float | Budget en dollars US (non corrigé de l'inflation) | oui |
 | `revenue_usd` | float | Recettes mondiales en dollars US | **non** |
+| `us_gross_usd` | float | Recettes aux États-Unis seulement ; **ne sert pas** à calculer `class` | **non** |
 | `roi` | float | `revenue_usd / budget_usd` (créé par P3) | **non** |
 | `class` | int 0/1 | Variable cible (C4) | **non** |
 | `imdb_rating` | float 0–10 | Note IMDb | **non** |
@@ -69,7 +73,7 @@ La colonne « Connue avant la sortie ? » prépare le livrable 2 : les colonnes 
 
 Un membre peut ajouter une colonne : il l'ajoute à `CANONICAL_COLUMNS` dans `schema.py` et au dictionnaire des variables.
 
-## C4. Variable cible `class` — À CONFIRMER (P1 + P2, samedi)
+## C4. Variable cible `class` — confirmée par P1 le 14 décembre 2026
 
 ```
 roi   = revenue_usd / budget_usd
@@ -80,6 +84,7 @@ class = vide        si budget ou recettes manquants, ou budget <= 0
 
 - Implémentée une seule fois : `movies.target.compute_class()`. Personne ne la recode dans son notebook.
 - Le seuil est la constante `SUCCESS_ROI_THRESHOLD` dans `schema.py`.
+- Justification (seuil 2 : coûts de marketing et part des salles ; 51 % de succès sur Kaggle, ≈ 43 % sur le fusionné v0 ; même classe dans Kaggle et TMDB pour 97 % des films communs) : `notebooks/01_business_understanding.ipynb` et `reports/rapport/00_introduction.md`.
 - Les films sans `class` restent utiles pour l'analyse descriptive, pas pour le livrable 2.
 
 ## C5. Valeurs manquantes et formats

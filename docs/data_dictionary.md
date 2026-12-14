@@ -12,8 +12,11 @@
 | `runtime_min` | réel | Durée | minutes | | | non |
 | `genres` | multi | Genres | séparés par `\|` | | | non |
 | `original_language` | texte | Langue originale | ISO 639-1 | | | non |
+| `content_rating` | texte | Classification d'âge | G, PG, PG-13, R… | kaggle (IMDB 5000) | | non |
+| `main_actors` | multi | Trois acteurs principaux | séparés par `\|` | kaggle (IMDB 5000) | | non |
 | `budget_usd` | réel | Budget | USD | | | non |
 | `revenue_usd` | réel | Recettes mondiales | USD | | | **oui** |
+| `us_gross_usd` | réel | Recettes aux États-Unis seulement (pas pour `class`) | USD | kaggle (IMDB 5000) | | **oui** |
 | `roi` | réel | revenue / budget | ratio | calculé | | **oui** |
 | `class` | 0/1 | Succès si roi ≥ seuil (C4) | | calculé | | **oui** |
 | `imdb_rating` | réel | Note IMDb | 0–10 | | | **oui** |
