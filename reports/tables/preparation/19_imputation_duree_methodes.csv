@@ -1,4 +1,12 @@
-methode,erreur_moyenne_min
-médiane globale,15.1
-médiane du 1er genre (ordre alphabétique IMDb),14.3
-médiane des films de mêmes genres (retenue),13.8
+methode,variables,utilisable_livrable_2,erreur_moyenne_min
+médiane globale,aucune,oui,15.1
+médiane du 1er genre (ordre alphabétique IMDb),1er genre,oui,14.3
+médiane des films de mêmes genres (ancienne méthode),genres,oui,13.8
+"IterativeImputer, modèle linéaire (BayesianRidge)","genres, langue, année",oui,13.1
+"KNNImputer, k = 5","genres, langue, année",oui,14.1
+"KNNImputer, k = 20 (retenue)","genres, langue, année",oui,12.8
+"KNNImputer, k = 50","genres, langue, année",oui,12.8
+"IterativeImputer, modèle linéaire (BayesianRidge)","+ budget, votes, note IMDb",non (votes et note),12.1
+"KNNImputer, k = 20","+ budget, votes, note IMDb",non (votes et note),11.9
+"KNNImputer, k = 50","+ budget, votes, note IMDb",non (votes et note),11.8
+"IterativeImputer, forêt aléatoire (30 arbres)","+ budget, votes, note IMDb",non (votes et note),11.7
