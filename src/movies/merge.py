@@ -1,4 +1,4 @@
-"""Merge IMDb, TMDB and Wikidata into one row per movie."""
+"""Merge IMDb, TMDB, Wikidata and Kaggle into one row per movie."""
 
 from __future__ import annotations
 
@@ -9,13 +9,17 @@ import pandas as pd
 from movies import config
 from movies.ids import normalize_imdb_ids
 from movies.io import read_csv, save_dataset
-from movies.schema import KEY_COLUMNS, merged_column, presence_column
+from movies.schema import KEY_COLUMNS
 
 IMDB_FILE = config.RAW / "imdb" / "imdb_20261213.csv"
 TMDB_FILE = config.RAW / "tmdb" / "tmdb_20261212.csv"
 WIKIDATA_RAW_FILE = config.RAW / "wikidata" / "wikidata_20261213.csv"
 WIKIDATA_FILMS_FILE = config.INTERIM / "wikidata_films.csv"
+KAGGLE_FILE = config.RAW / "kaggle" / "kaggle_20261214.csv"
+KAGGLE_IMDB5000_FILE = config.RAW / "kaggle" / "kaggle_20261214_imdb5000.csv"
 MERGED_FILE = config.MERGED_V0
+
+KEYS = {**KEY_COLUMNS, "kaggle_imdb5000": "movie_imdb_link"}
 
 COLUMN_MAPS: dict[str, dict[str, str]] = {
     "imdb": {
@@ -39,7 +43,28 @@ COLUMN_MAPS: dict[str, dict[str, str]] = {
         "popularity": "tmdb_popularity",
     },
     "wikidata": {},
+    "kaggle": {
+        "runtime": "runtime_min",
+        "budget": "budget_usd",
+        "revenue": "revenue_usd",
+        "production_countries": "countries",
+        "vote_average": "tmdb_vote_average",
+        "vote_count": "tmdb_vote_count",
+        "popularity": "tmdb_popularity",
+    },
+    "kaggle_imdb5000": {
+        "movie_title": "title",
+        "title_year": "year",
+        "duration": "runtime_min",
+        "country": "countries",
+        "director_name": "director",
+        "gross": "us_gross_usd",
+        "imdb_score": "imdb_rating",
+        "num_voted_users": "imdb_votes",
+    },
 }
+
+KEEP_FIRST_DUPLICATE = {"kaggle", "kaggle_imdb5000"}
 
 USD = "Q4917"
 REVENUE_PLACES = {
@@ -47,7 +72,11 @@ REVENUE_PLACES = {
     "Q30": "revenue_usa_usd",
     None: "revenue_unspecified_usd",
 }
-AMOUNT_COLUMNS = ["budget_usd", "revenue_worldwide_usd", "revenue_usa_usd", "revenue_unspecified_usd"]
+WIKIDATA_AMOUNTS = ["budget_usd", "revenue_worldwide_usd", "revenue_usa_usd", "revenue_unspecified_usd"]
+POSITIVE_AMOUNTS = {
+    "kaggle": ["budget_usd", "revenue_usd"],
+    "kaggle_imdb5000": ["budget", "us_gross_usd"],
+}
 
 DROP_COLUMNS = [
     "titleType__imdb",
@@ -68,16 +97,39 @@ DROP_COLUMNS = [
     "director__tmdb",
     "genres__tmdb",
     "cast_top5__tmdb",
+    "title__kaggle",
+    "original_title__kaggle",
+    "genres__kaggle",
+    "title__kaggle_imdb5000",
+    "year__kaggle_imdb5000",
+    "genres__kaggle_imdb5000",
+    "director__kaggle_imdb5000",
+    "actor_1_name__kaggle_imdb5000",
+    "actor_2_name__kaggle_imdb5000",
+    "actor_3_name__kaggle_imdb5000",
 ]
+
+RUNTIME_ORDER = ["runtime_min__imdb", "runtime_min__tmdb", "runtime_min__kaggle", "runtime_min__kaggle_imdb5000"]
+RELEASE_DATE_ORDER = ["release_date__tmdb", "release_date__wikidata", "release_date__kaggle"]
+
+
+def merged_column(column: str, source: str) -> str:
+    return f"{column}__{source}"
+
+
+def presence_column(source: str) -> str:
+    return f"in_{source}"
 
 
 def stage_source(raw: pd.DataFrame, source: str) -> pd.DataFrame:
-    key = KEY_COLUMNS[source]
+    key = KEYS[source]
     ids = normalize_imdb_ids(raw[key])
     staged = raw.drop(columns=[key]).rename(columns=COLUMN_MAPS.get(source, {}))
     staged.insert(0, "imdb_id", ids)
     staged = staged[staged["imdb_id"].notna()]
-    if staged["imdb_id"].duplicated().any():
+    if source in KEEP_FIRST_DUPLICATE:
+        staged = staged.drop_duplicates("imdb_id", keep="first")
+    elif staged["imdb_id"].duplicated().any():
         raise ValueError(f"{source} : imdb_id en double")
     return staged.rename(columns={c: merged_column(c, source) for c in staged.columns if c != "imdb_id"})
 
@@ -104,36 +156,49 @@ def wikidata_revenues(raw: pd.DataFrame) -> pd.DataFrame:
     return best.pivot(index="imdb_id", columns="column", values="amount").reset_index()
 
 
+def _first_filled(merged: pd.DataFrame, columns: list[str], positive: bool) -> pd.Series:
+    result = pd.Series(pd.NA, index=merged.index, dtype="object")
+    for column in columns:
+        values = merged[column]
+        if positive:
+            values = values.where(pd.to_numeric(values, errors="coerce") > 0)
+        result = result.fillna(values)
+    return result
+
+
 def combine_duplicates(merged: pd.DataFrame) -> pd.DataFrame:
-    runtime_tmdb = merged["runtime_min__tmdb"].where(
-        pd.to_numeric(merged["runtime_min__tmdb"], errors="coerce") > 0)
-    merged.insert(merged.columns.get_loc("runtime_min__imdb"), "runtime_min",
-                  merged["runtime_min__imdb"].fillna(runtime_tmdb))
-    merged.insert(merged.columns.get_loc("year__imdb") + 1, "release_date",
-                  merged["release_date__tmdb"].fillna(merged["release_date__wikidata"]))
-    return merged.drop(columns=["runtime_min__imdb", "runtime_min__tmdb",
-                                "release_date__tmdb", "release_date__wikidata"])
+    runtime = _first_filled(merged, RUNTIME_ORDER, positive=True)
+    release_date = _first_filled(merged, RELEASE_DATE_ORDER, positive=False)
+    merged.insert(merged.columns.get_loc("runtime_min__imdb"), "runtime_min", runtime)
+    merged.insert(merged.columns.get_loc("year__imdb") + 1, "release_date", release_date)
+    return merged.drop(columns=RUNTIME_ORDER + RELEASE_DATE_ORDER)
+
+
+def _ids_with_amount(staged: dict[str, pd.DataFrame]) -> set[str]:
+    ids = set(staged["tmdb"]["imdb_id"])
+    wiki = staged["wikidata"]
+    wiki_columns = [merged_column(c, "wikidata") for c in WIKIDATA_AMOUNTS if merged_column(c, "wikidata") in wiki]
+    ids |= set(wiki.loc[wiki[wiki_columns].notna().any(axis=1), "imdb_id"])
+    for source, columns in POSITIVE_AMOUNTS.items():
+        frame = staged[source]
+        amounts = frame[[merged_column(c, source) for c in columns]].apply(pd.to_numeric, errors="coerce")
+        ids |= set(frame.loc[(amounts > 0).any(axis=1), "imdb_id"])
+    return ids
 
 
 def build_merged() -> pd.DataFrame:
-    imdb = read_csv(IMDB_FILE, dtype=str)
-    tmdb = read_csv(TMDB_FILE, dtype=str)
     films = read_csv(WIKIDATA_FILMS_FILE, dtype=str)
     revenues = wikidata_revenues(read_csv(WIKIDATA_RAW_FILE, dtype=str))
-    wikidata = films.merge(revenues, on="imdb_id", how="left")
 
     staged = {
-        "imdb": stage_source(imdb, "imdb"),
-        "tmdb": stage_source(tmdb, "tmdb"),
-        "wikidata": stage_source(wikidata, "wikidata"),
+        "imdb": stage_source(read_csv(IMDB_FILE, dtype=str), "imdb"),
+        "tmdb": stage_source(read_csv(TMDB_FILE, dtype=str), "tmdb"),
+        "wikidata": stage_source(films.merge(revenues, on="imdb_id", how="left"), "wikidata"),
+        "kaggle": stage_source(read_csv(KAGGLE_FILE, dtype=str), "kaggle"),
+        "kaggle_imdb5000": stage_source(read_csv(KAGGLE_IMDB5000_FILE, dtype=str), "kaggle_imdb5000"),
     }
 
-    wiki_amounts = [merged_column(c, "wikidata") for c in AMOUNT_COLUMNS
-                    if merged_column(c, "wikidata") in staged["wikidata"]]
-    with_amount = set(staged["tmdb"]["imdb_id"]) | set(
-        staged["wikidata"].loc[staged["wikidata"][wiki_amounts].notna().any(axis=1), "imdb_id"])
-    keep = with_amount & set(staged["imdb"]["imdb_id"])
-
+    keep = _ids_with_amount(staged) & set(staged["imdb"]["imdb_id"])
     staged = {s: f[f["imdb_id"].isin(keep)] for s, f in staged.items()}
     return combine_duplicates(merge_sources(staged).drop(columns=DROP_COLUMNS))
 
