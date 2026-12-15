@@ -23,3 +23,6 @@ data/raw/imdb/full/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Réponses OMDb complètes (JSONL, point de reprise de la collecte)
+data/raw/omdb/full/
