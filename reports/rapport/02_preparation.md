@@ -34,6 +34,20 @@ Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 s
   Un budget gonflé donne un ROI trop faible, donc une `class` fausse.
 - Ampleur : 7 277 films ont au moins deux budgets. 191 ont un écart de plus d'un facteur 2 (23 de plus d'un facteur 10, sans doute des erreurs d'unité). Au plus 191 films perdus sur 12 389 films ayant une `class`.
 
+### 2 bis. Recettes : TMDB > Kaggle > Wikidata, sans jamais les recettes US seules
+
+- P2 livre les recettes Wikidata sous trois colonnes. Comparées aux recettes TMDB (mondiales) sur les films communs :
+
+  | Colonne Wikidata | Films communs | Rapport médian Wikidata / TMDB | Utilisée |
+  | --- | --- | --- | --- |
+  | `revenue_worldwide_usd` | 1 546 | 1,00 | oui (1re) |
+  | `revenue_unspecified_usd` | 1 653 | 1,00 (7 % nettement plus bas) | oui (2e) |
+  | `revenue_usa_usd` | 1 417 | **0,53** | **non** |
+
+- `revenue_usa_usd` ne compte que les États-Unis : environ la moitié des recettes mondiales. L'utiliser donnerait un ROI trop faible, donc des « échecs » à tort. Même raison pour `us_gross_usd__kaggle_imdb5000`, également exclue.
+- Wikidata ne sert qu'en dernier recours, après TMDB et Kaggle.
+- Effet : +188 films avec `class` (de 11 035 à 11 223). Tableau : `reports/tables/preparation/11_recettes_wikidata.csv`.
+
 ### 3. Seuil de valeurs manquantes : colonne supprimée au-delà de 65 %
 
 - Pourquoi 65 % : les taux de manquants, mesurés sur les films 1980–2024, forment **deux groupes séparés** :
@@ -55,9 +69,10 @@ Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 s
 | --- | --- | --- |
 | Films | 25 758 | 22 936 |
 | Colonnes | 95 | 51 (dont 21 indicatrices de genre) |
-| Films avec `class` | — | 11 035 (1 = 4 518, 0 = 6 517, soit 40,9 % de succès) |
+| Films avec `class` | — | 11 223 (1 = 4 570, 0 = 6 653, soit 40,7 % de succès) |
 
-- Budget renseigné : 59,5 % des films. Source retenue : TMDB 11 695, Kaggle 2 370, Wikidata 1 654.
+- Budget renseigné : 59,5 % des films. Source retenue : TMDB 10 914, Kaggle 1 707, Wikidata 1 015.
+- Recettes renseignées : 85,0 % des films. Source retenue : TMDB 18 830, Wikidata 623, Kaggle 34.
 - Budgets mis en manquant (sources contradictoires) : 191 films.
 - Nouvelle variable `in_collection` (saga oui/non).
 
