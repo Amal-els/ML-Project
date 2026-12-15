@@ -87,25 +87,135 @@ Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 s
 - Règle : date au 1er janvier -> `release_month` **inconnu**, `year` gardée (elle est juste). On perd au plus une soixantaine de vrais 1er janvier, contre plus de 1 100 dates inventées corrigées.
 - Effet : mois connu pour 21 548 films sur 22 936. Tableaux : `13_1er_janvier_par_source.csv`, `13_sorties_par_mois.csv`.
 
-## Résultat de la v1 (exécution du 15/12/2026)
+## Contrôle qualité de la v1 : règles A à E (validées par P3 le 15/12/2026)
 
-| | v0 (fusion P2) | v1 propre |
+Un contrôle de la v1 a montré des montants faux qui faussent `class` dans les deux sens (faux succès, faux échecs). Principe commun : **on rend la valeur inconnue, on ne supprime pas le film**. Ses autres informations (genre, durée, notes) restent justes et utiles à P4 et P5 ; au livrable 2, les films sans `class` sont écartés automatiquement (contrat C4). Supprimer des lignes biaiserait l'analyse descriptive (on retirerait surtout des petits films).
+
+Chiffres de l'analyse ci-dessous mesurés sur la v1 avant ces règles ; effets définitifs dans « Résultat » après exécution.
+
+### A. Budget < 10 000 $ -> manquant
+
+- **Problème** : 179 budgets entre 1 000 et 10 000 $ restaient dans la v1 (100 avec `class`). Beaucoup sont saisis en milliers ou en millions : *The Tiger* (2015, film coréen à plusieurs millions) a 5 000 $, donc un ROI de 2 216. Signe d'un biais : ces films ont 48 % de succès contre 40,7 % en moyenne (budget trop petit = ROI trop grand).
+- **Choix du seuil** (seuils comparés) :
+
+  | Seuil | Budgets retirés | `class` retirées | Films connus touchés |
+  | --- | --- | --- | --- |
+  | 5 000 $ | 104 | 63 | *Freaks* |
+  | **10 000 $** | **179** | **100** | *Freaks*, *Primer* (7 000 $, réel), *Following* (6 000 $, réel) |
+  | 20 000 $ | 384 | 240 | + *Paranormal Activity* (15 000 $, réel), *Skinamarink*… |
+  | 50 000 $ | 603 | 351 | + *Clerks*, *Bad Taste*, *Terrifier*… |
+
+  À 20 000 $, on efface des micro-budgets célèbres et réels ; à 5 000 $, on garde des erreurs (*The Tiger*). À 10 000 $, perte assumée de 2 vrais cas (*Primer*, *Following*) contre une centaine de valeurs fausses.
+- Budget seulement : des recettes de quelques milliers de dollars sont plausibles (sortie très limitée).
+- Appliqué source par source **avant** la fusion : si une autre source donne un budget plausible, il est utilisé.
+- Traces : `14_budgets_sous_10000.csv`, notebook section 6.
+
+### B. Budget exactement égal aux recettes -> les deux manquants
+
+- **Problème** : 141 films ont un budget égal aux recettes au dollar près (*Europa Report* : 125 687 $ et 125 687 $ ; *The Final Girls* : 4,5 M$ et 4,5 M$). Impossible en réalité : un chiffre recopié d'une case à l'autre. 131 cas sur 141 entièrement dans TMDB (fiches remplies par les utilisateurs).
+- Les 141 sont tous classés en échec (ROI = 1) : l'erreur pousse toujours dans le même sens.
+- Aucune autre source ne donne un chiffre différent : impossible de savoir lequel est juste, donc **les deux** deviennent manquants. Garder le budget pour P4 serait risqué (il peut être la valeur recopiée).
+- 30 de ces films sont déjà traités par la règle A (budget < 10 000 $).
+- Traces : `15_budget_egal_recettes.csv`, notebook section 7.
+
+### C. Recettes égales à exactement 100 ou 1 000 fois le budget -> les deux manquants
+
+- **Problème** : 17 films, tous de TMDB, presque tous philippins ou iraniens peu connus (médiane de 35 votes IMDb), avec des montants ronds : *Bullet* (1999) 1 M$ de budget et 100 M$ de recettes, *Balasubas* (1998) 100 000 $ et 100 M$. Un film philippin de 1999 à 100 M$ dépasserait la plupart des films hollywoodiens de l'époque : valeurs de remplissage, toutes de faux succès.
+- **ROI exactement 10 gardé** (32 films) : une partie est suspecte (20 films iraniens à 10 000 $ et 100 000 $), mais plusieurs sont réels (*Bronson* 230 000 $ et 2,3 M$, *A Nightmare on Elm Street 2* 3 M$ et 30 M$, *Enter the Ninja*). Un ROI de 10 est possible pour un vrai succès ; 100 ou 1 000 avec des montants ronds ne l'est pas. **Limite** : les films iraniens à ROI 10 restent.
+- Traces : `16_roi_100_ou_1000.csv`, notebook section 7.
+
+### D. Recettes contradictoires : TMDB gardée, sauf vote à la majorité contre elle
+
+- **Problème** : TMDB et Kaggle se contredisent de plus du double pour 422 films (319 avec `class`). Dans 388 cas, TMDB donne le chiffre le plus élevé.
+- **Explication** : Kaggle donne souvent les recettes **américaines** et TMDB les recettes **mondiales** (*Lucy* : TMDB 469 M$, Kaggle 127 M$ = box-office US, Wikidata 463 M$ ; *The Hangover Part II* : 587 M$, 254 M$, 587 M$).
+- Quand Wikidata permet de trancher (128 films), il est d'accord avec **TMDB dans 87 cas**, avec Kaggle dans 19, avec aucun dans 22. TMDB a donc raison dans environ 80 % des cas vérifiables.
+- **Proposition initiale abandonnée** : rendre les recettes manquantes en cas de contradiction (comme pour le budget) aurait jeté 319 `class` presque toutes justes.
+- **Règle retenue** : TMDB reste prioritaire, **sauf** si Wikidata est d'accord avec Kaggle (écart < 10 %) et pas avec TMDB : deux sources contre une, on prend Kaggle. Exemple : *Léon* (1994), TMDB 20 M$, Kaggle et Wikidata 45 M$ : ROI 1,3 (échec) devient 2,8 (succès). Environ 19 films corrigés, aucun perdu.
+- Traces : `17_recettes_vote_majorite.csv`, notebook section 7.
+
+### E. Recettes < 1 % du budget -> recettes manquantes (films sans vraie sortie en salle)
+
+- **Problème** : `class` mesure le succès **en salle**. Certains films ne sont presque pas sortis au cinéma (streaming, vidéo, festivals) et sont classés en échec à tort :
+
+  | Film | Budget | Recettes | Recettes / budget |
+  | --- | --- | --- | --- |
+  | *The Irishman* (2019, Netflix) | 159 M$ | 0,97 M$ | 0,6 % |
+  | *Red Notice* (2021, Netflix) | 160 M$ | 0,18 M$ | 0,1 % |
+  | *The Gray Man* (2022, Netflix) | 200 M$ | 0,45 M$ | 0,2 % |
+  | *Society of the Snow* (2023, Netflix) | 65,5 M$ | 1 281 $ | 0,002 % |
+  | *Chip 'n Dale* (2022, Disney+) | 70 M$ | 0,62 M$ | 0,9 % |
+
+- **Repérer le streaming par la société de production ne marche pas** : TMDB n'indique presque jamais Netflix comme producteur (*The Irishman* n'y apparaît pas comme film Netflix). Les films Amazon ou Apple repérés, eux, sont sortis en salle et ont de vrais ROI (*Napoleon*, *Air*).
+- **Choix du seuil** : 0,1 % (proposition initiale) ne touche que 40 films et laisse passer *The Irishman*, *The Gray Man*, *Maestro*. **1 %** touche 279 films et les attrape, ainsi que les sorties directes en vidéo (*Trick 'r Treat*, *The Boondock Saints*). Un vrai échec sorti dans beaucoup de salles récupère nettement plus de 1 % de son budget.
+- Le budget est gardé (il est juste), seules les recettes deviennent manquantes.
+- Effet attendu : environ 2,5 % des `class` retirées, toutes des échecs : le taux de succès monte un peu (on retire de faux échecs). **Limite** : un très rare vrai flop pourrait être retiré à tort ; aucun parmi les films les plus connus de la liste.
+- Traces : `18_recettes_sous_1pct_budget.csv` (trié par votes IMDb), notebook section 7.
+
+### G. Traitement des valeurs manquantes : seule la durée est imputée
+
+- La fiche du projet demande un traitement des valeurs manquantes. Chaque colonne a été examinée : on remplit seulement quand c'est raisonnable, et on justifie chaque vide gardé.
+- **Durée** (`runtime_min`, 165 films sans durée, 0,7 %) : imputée par la **médiane des films ayant exactement les mêmes genres** (groupe d'au moins 20 films, sinon médiane globale). Méthode choisie par un test : 20 % des durées connues sont cachées, puis comparées à la valeur prédite par chaque méthode.
+
+  | Méthode | Erreur moyenne |
+  | --- | --- |
+  | Médiane globale (100 min) | 15,1 min |
+  | Médiane du 1er genre (n'a pas de sens : IMDb range les genres par ordre alphabétique) | 14,3 min |
+  | **Médiane des films de mêmes genres (retenue)** | **13,8 min** |
+
+  Logique : 70 des 165 films sans durée sont des documentaires, qui durent en général environ 90 min et non 100. Une colonne **`runtime_imputed`** (1 = durée imputée) permet à P4 et P5 d'exclure ces films. Traces : `19_imputation_duree_methodes.csv`, notebook section 8 ter.
+- **Vides gardés volontairement** :
+
+  | Colonne | Vides | Pourquoi on ne remplit pas |
+  | --- | --- | --- |
+  | `budget_usd`, `revenue_usd`, `roi`, `class` | 17 à 53 % | Ce serait inventer la cible ; une valeur médiane commune créerait un faux groupe dans le K-means |
+  | Notes et votes (IMDb, TMDB) | 2 à 5 % | Variables d'analyse seulement, interdites au livrable 2 |
+  | `release_month` | ~6 % | Vide voulu : dates par défaut au 1er janvier (décision 5) |
+  | `original_language`, `countries`, `production_companies`, `in_collection` | 5 à 11 % | Films absents de TMDB et Kaggle : information réellement inconnue ; le contrat C5 interdit « unknown » |
+  | `genres`, `genre_*` | 0,4 % | Trop peu de films, et deviner un genre n'a pas de sens |
+
+- **Clustering (P5)** : analyse sur cas complets, c'est-à-dire seulement les films renseignés pour les variables choisies (`dropna`). Exemples mesurés sur la v1 : environ 11 000 films avec budget, recettes, durée, année, note, votes et genres ; environ 22 400 sans les variables d'argent.
+- **Limite : biais de représentativité des films avec `class`**. Les budgets sont surtout connus pour les films américains connus. Tout résultat sur `class` (P4) ou sur les cas complets avec budget (P5) concerne surtout des films commerciaux anglophones bien documentés :
+
+  | Indicateur | Films avec `class` | Tous les films |
+  | --- | --- | --- |
+  | Films en anglais | 70,6 % | 56,3 % |
+  | Produits aux États-Unis | 64,2 % | 42,7 % |
+  | Documentaires | 1,6 % | 6,7 % |
+  | Votes IMDb (médiane) | 23 789 | 5 278 |
+
+  Imputer le budget ne corrigerait pas ce biais : il resterait, caché sous des valeurs inventées. On le mesure et on le signale. Traces : `20_representativite_films_avec_class.csv`.
+- **Pour le livrable 2** : la médiane de la durée est calculée ici sur tous les films. Au livrable 2, il faudra la recalculer sur l'échantillon d'entraînement seulement ; sinon des informations de l'échantillon de test passent dans l'entraînement (fuite de données).
+
+## Résultat (exécution du 15/12/2026, règles A à G comprises)
+
+| | v0 (fusion P2) | Dataset propre |
 | --- | --- | --- |
-| Films | 25 758 | 22 936 |
-| Colonnes | 95 | 51 (dont 21 indicatrices de genre) |
-| Films avec `class` | — | 11 223 (1 = 4 570, 0 = 6 653, soit 40,7 % de succès) |
+| Films | 25 758 | 22 929 |
+| Colonnes | 95 | 52 (dont 21 indicatrices de genre) |
+| Films avec `class` | — | 10 718 (1 = 4 503, 0 = 6 215, soit 42,0 % de succès) |
 
-- Budget renseigné : 59,5 % des films. Source retenue : TMDB 10 914, Kaggle 1 707, Wikidata 1 015.
-- Recettes renseignées : 85,0 % des films. Source retenue : TMDB 18 830, Wikidata 623, Kaggle 34.
-- Budgets mis en manquant (sources contradictoires) : 191 films.
-- Nouvelle variable `in_collection` (saga oui/non).
+- Budget renseigné : 58,1 % des films. Source retenue : TMDB 10 681, Kaggle 1 679, Wikidata 968. Budget minimum : 10 000 $.
+- Recettes renseignées : 83,2 % des films. Source retenue : TMDB 18 413, Wikidata 616, Kaggle 48.
+- Durée : aucune valeur manquante (165 imputées, signalées par `runtime_imputed`).
+- Le taux de succès passe de 40,7 % à 42,0 % : les règles A à E retirent surtout de faux échecs (budget = recettes, films sans sortie en salle).
+
+Effet de chaque règle (journal `reports/cleaning_log.csv`). Les règles B, C, D et E s'appliquent avant le filtre de période, donc sur les 25 758 films de la v0 : leurs chiffres diffèrent un peu de ceux de l'analyse, mesurés sur la v1.
+
+| Règle | Valeurs modifiées | Liste des films |
+| --- | --- | --- |
+| A. Budget < 10 000 $ | 216 valeurs (TMDB 130, Wikidata 50, Kaggle 36) | `14_budgets_sous_10000.csv` (205 films) |
+| B. Budget = recettes | 119 films | `15_budget_egal_recettes.csv` |
+| C. ROI exactement 100 ou 1 000 | 21 films | `16_roi_100_ou_1000.csv` |
+| D. Vote à la majorité sur les recettes | 21 films (Kaggle retenu) | `17_recettes_vote_majorite.csv` |
+| E. Recettes < 1 % du budget | 297 films | `18_recettes_sous_1pct_budget.csv` |
+| G. Durée imputée | 165 films | `19_imputation_duree_methodes.csv` |
 
 ## Où trouver les traces
 
 | Quoi | Fichier |
 | --- | --- |
 | Journal de chaque opération (raison, valeurs modifiées) | `reports/cleaning_log.csv` |
-| Tableaux de l'audit (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil) | `reports/tables/preparation/01_…csv` à `10_…csv` |
+| Tableaux de l'audit et des règles (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil, recettes Wikidata, durées, 1er janvier, règles A à G, représentativité) | `reports/tables/preparation/01_…csv` à `20_…csv` |
 | Figures | `reports/figures/preparation/` |
 | Code exécutable | `notebooks/03_data_preparation.ipynb`, `src/movies/cleaning.py` |
 
