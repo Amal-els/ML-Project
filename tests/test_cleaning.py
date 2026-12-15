@@ -116,3 +116,24 @@ def test_tmdb_mapping_targets_canonical_columns():
 
     assert set(RAW_TO_CANONICAL) <= set(RAW_COLUMNS)
     assert set(RAW_TO_CANONICAL.values()) <= set(COLUMN_NAMES)
+
+
+# --- Désaccord entre sources et seuil de manquants --------------------------------
+
+
+def test_source_disagreement_flags_ratio_above_limit():
+    df = pd.DataFrame({
+        "budget_usd__tmdb": [600e6, 100e6, 100e6, 0.0, np.nan],
+        "budget_usd__wikidata": [200e6, 90e6, np.nan, 5e6, 5e6],
+        "budget_usd__kaggle": [np.nan, 300e6, np.nan, np.nan, np.nan],
+    })
+    flags = cleaning.source_disagreement(df, "budget_usd", max_ratio=2)
+    # rapport 3 ; rapport 300/90 ; une seule source ; le 0 ne compte pas ; une seule source
+    assert flags.tolist() == [True, True, False, False, False]
+
+
+def test_columns_above_missing_respects_threshold_and_protect():
+    df = pd.DataFrame({"a": [1, 2, 3, 4], "b": [1, None, None, None], "c": [None] * 4})
+    assert cleaning.columns_above_missing(df, 0.65) == ["b", "c"]
+    assert cleaning.columns_above_missing(df, 0.65, protect=["c"]) == ["b"]
+    assert cleaning.columns_above_missing(df, 0.80) == ["c"]

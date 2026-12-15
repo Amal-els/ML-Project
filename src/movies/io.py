@@ -76,6 +76,14 @@ def save_dataset(df: pd.DataFrame, path: Path) -> Path:
     return path
 
 
+def save_table(df: pd.DataFrame, name: str, section: str, index: bool = False) -> Path:
+    """Enregistre un tableau dans reports/tables/<section>/<name>.csv (pour le rapport)."""
+    path = config.TABLES / section / f"{name}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=index, encoding="utf-8")
+    return path
+
+
 def save_figure(fig, name: str, section: str) -> Path:
     """Enregistre une figure dans reports/figures/<section>/<name>.png (pour le rapport)."""
     path = config.FIGURES / section / f"{name}.png"

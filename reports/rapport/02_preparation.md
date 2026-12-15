@@ -10,6 +10,66 @@
 - [ ] Encodage et normalisation
 - [ ] Résumé du journal de nettoyage (reports/cleaning_log.csv), avant / après
 
+## Décisions prises (à reprendre dans le texte)
+
+Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 sur la v0 (25 758 films, 95 colonnes).
+
+### 1. Période étudiée : 1980–2024
+
+- Proposition de P5, retenue par l'équipe.
+- Effet : 22 936 films gardés, 2 822 retirés (sortis avant 1980, ou en 2025 et après). L'année vient d'IMDb, complétée par la date de sortie.
+
+### 2. Budget : priorité TMDB > Kaggle > Wikidata, et budget manquant si les sources se contredisent
+
+- Ordre de priorité : TMDB, puis Kaggle, puis Wikidata. Kaggle et TMDB sont les plus cohérents entre eux (6,5 % de désaccords à plus de 10 %).
+- Si deux sources diffèrent **de plus d'un facteur 2**, le budget devient **manquant** et le film n'a pas de `class`.
+- Raison : TMDB contient des coûts totaux (production + publicité) au lieu du budget de production. Exemples :
+
+  | Film | TMDB | Wikidata | Valeur publique |
+  | --- | --- | --- | --- |
+  | Jurassic World: Dominion | 659 M$ | 165 M$ | ≈ 165–265 M$ |
+  | Deadpool & Wolverine | 557 M$ | 200 M$ | ≈ 200 M$ |
+  | Star Wars IX | 490 M$ | 275 M$ | ≈ 275 M$ |
+
+  Un budget gonflé donne un ROI trop faible, donc une `class` fausse.
+- Ampleur : 7 277 films ont au moins deux budgets. 191 ont un écart de plus d'un facteur 2 (23 de plus d'un facteur 10, sans doute des erreurs d'unité). Au plus 191 films perdus sur 12 389 films ayant une `class`.
+
+### 3. Seuil de valeurs manquantes : colonne supprimée au-delà de 65 %
+
+- Pourquoi 65 % : les taux de manquants, mesurés sur les films 1980–2024, forment **deux groupes séparés** :
+  - les colonnes à **≤ 42,5 %** de manquants (IMDb, TMDB, Kaggle), plus une colonne isolée à 62,2 % (`tagline__kaggle`) ;
+  - les colonnes à **≥ 72,9 %** de manquants (Wikidata, Kaggle IMDB 5000, metascore, mpa_rating…).
+
+  Aucune colonne ne se trouve entre 62,2 % et 72,9 %. **Tout seuil dans cet intervalle donne la même sélection**, donc le résultat ne dépend pas du chiffre exact. 65 % est dans cet intervalle, loin du groupe à 72,9 %, donc stable si la fusion change un peu (ajout d'OMDb, nouveaux films). 70 % aurait été trop proche de ce groupe.
+- Sur les **colonnes finales** (après fusion des sources), là où le seuil est réellement appliqué, l'écart est encore plus net : aucune colonne entre **40,5 %** (`budget_usd`) et **72,9 %** (`awards_wins`). Tableau : `reports/tables/preparation/10_seuil_colonnes_finales.csv`.
+- Justification générale : au-delà de ce seuil, imputer reviendrait à inventer la majorité des valeurs.
+- Le seuil s'applique **après la fusion des sources** (section 7 du notebook). Une colonne de source presque vide (ex. `budget_usd__wikidata`, 82 %) sert d'abord à compléter la colonne canonique : elle n'est pas jetée directement.
+- Exception : une case vide qui a un sens (`belongs_to_collection` vide = pas de saga) devient une variable oui/non et n'est pas supprimée.
+- Ce qu'on perd : prix et Oscars, `is_sequel`, `is_franchise`, metascore, Rotten Tomatoes, colonnes Kaggle IMDB 5000. Ces données restent dans la v0, utilisables par P4 sur le sous-ensemble couvert, à condition de le préciser.
+- **Figure** : `reports/figures/preparation/missing_threshold.png`. Elle montre les 90 colonnes de la v0 triées par taux de manquants, avec la ligne du seuil à 65 % et la bande grise de l'écart 62–73 % (en rouge, les colonnes au-dessus du seuil). Produite par le notebook 03, section 2.9.
+- Résultat : parmi les colonnes finales, 4 sont supprimées (`metascore` 84,7 %, `rt_score` 80,3 %, `awards_wins` et `awards_nominations` 72,9 %).
+
+## Résultat de la v1 (exécution du 15/12/2026)
+
+| | v0 (fusion P2) | v1 propre |
+| --- | --- | --- |
+| Films | 25 758 | 22 936 |
+| Colonnes | 95 | 51 (dont 21 indicatrices de genre) |
+| Films avec `class` | — | 11 035 (1 = 4 518, 0 = 6 517, soit 40,9 % de succès) |
+
+- Budget renseigné : 59,5 % des films. Source retenue : TMDB 11 695, Kaggle 2 370, Wikidata 1 654.
+- Budgets mis en manquant (sources contradictoires) : 191 films.
+- Nouvelle variable `in_collection` (saga oui/non).
+
+## Où trouver les traces
+
+| Quoi | Fichier |
+| --- | --- |
+| Journal de chaque opération (raison, valeurs modifiées) | `reports/cleaning_log.csv` |
+| Tableaux de l'audit (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil) | `reports/tables/preparation/01_…csv` à `10_…csv` |
+| Figures | `reports/figures/preparation/` |
+| Code exécutable | `notebooks/03_data_preparation.ipynb`, `src/movies/cleaning.py` |
+
 ## Texte
 
 _À rédiger._

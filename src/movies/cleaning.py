@@ -198,6 +198,19 @@ def coalesce(df: pd.DataFrame, column: str, priority: Sequence[str]) -> tuple[pd
     return value.infer_objects(), origin
 
 
+def source_disagreement(df: pd.DataFrame, column: str, max_ratio: float) -> pd.Series:
+    """Films où au moins deux sources sont renseignées (> 0) et diffèrent de plus de `max_ratio`.
+
+    Ex. max_ratio=2 : TMDB 600 M$ et Wikidata 200 M$ -> True (rapport 3).
+    """
+    values = pd.DataFrame({s: pd.to_numeric(df[name], errors="coerce")
+                           for s, name in source_columns(df, column).items()}, index=df.index)
+    values = values.where(values > 0)
+    several = values.notna().sum(axis=1) >= 2
+    ratio = values.max(axis=1) / values.min(axis=1)
+    return several & (ratio > max_ratio)
+
+
 def conflict_table(df: pd.DataFrame, column: str, rel_tol: float = 0.10) -> pd.DataFrame:
     """Compare deux à deux les sources d'une colonne numérique.
 
@@ -261,6 +274,14 @@ def missing_table(df: pd.DataFrame) -> pd.DataFrame:
     n_missing = df.isna().sum()
     return (pd.DataFrame({"manquants": n_missing, "pct": (100 * n_missing / len(df)).round(1)})
             .sort_values("manquants", ascending=False))
+
+
+def columns_above_missing(df: pd.DataFrame, threshold: float,
+                          protect: Iterable[str] = ()) -> list[str]:
+    """Colonnes dont la part de valeurs manquantes dépasse `threshold` (0–1), sauf `protect`."""
+    rates = df.isna().mean()
+    protected = set(protect)
+    return [c for c in df.columns if rates[c] > threshold and c not in protected]
 
 
 def n_changed(before: pd.Series, after: pd.Series) -> int:

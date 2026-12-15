@@ -1,0 +1,45 @@
+step,category,action,reason,columns,rows_before,rows_after,values_changed,timestamp
+1,doublons,drop_duplicates sur imdb_id,un film = une ligne (C5 bis),imdb_id,25758.0,25758.0,,2026-12-15T09:56:49
+2,format,genres__imdb : valeurs multiples -> 'A|B' ([] -> manquant),format commun C5 ; une liste vide signifie inconnu,genres__imdb,,,20606.0,2026-12-15T09:56:49
+3,format,countries__kaggle : valeurs multiples -> 'A|B' ([] -> manquant),format commun C5 ; une liste vide signifie inconnu,countries__kaggle,,,15111.0,2026-12-15T09:56:49
+4,format,countries__tmdb : valeurs multiples -> 'A|B' ([] -> manquant),format commun C5 ; une liste vide signifie inconnu,countries__tmdb,,,20721.0,2026-12-15T09:56:50
+5,format,production_companies__kaggle : valeurs multiples -> 'A|B' ([] -> manquant),format commun C5 ; une liste vide signifie inconnu,production_companies__kaggle,,,15111.0,2026-12-15T09:56:50
+6,format,production_companies__tmdb : valeurs multiples -> 'A|B' ([] -> manquant),format commun C5 ; une liste vide signifie inconnu,production_companies__tmdb,,,20721.0,2026-12-15T09:56:50
+7,format,director__imdb : valeurs multiples -> 'A|B' ([] -> manquant),format commun C5 ; une liste vide signifie inconnu,director__imdb,,,2308.0,2026-12-15T09:56:50
+8,manquants,budget_usd__kaggle : 0 ou négatif -> manquant,0 signifie inconnu (C5),budget_usd__kaggle,,,6675.0,2026-12-15T09:56:50
+9,manquants,budget_usd__tmdb : 0 ou négatif -> manquant,0 signifie inconnu (C5),budget_usd__tmdb,,,8651.0,2026-12-15T09:56:50
+10,manquants,budget_usd__wikidata : 0 ou négatif -> manquant,0 signifie inconnu (C5),budget_usd__wikidata,,,0.0,2026-12-15T09:56:50
+11,manquants,revenue_usd__kaggle : 0 ou négatif -> manquant,0 signifie inconnu (C5),revenue_usd__kaggle,,,7755.0,2026-12-15T09:56:50
+12,manquants,revenue_usd__tmdb : 0 ou négatif -> manquant,0 signifie inconnu (C5),revenue_usd__tmdb,,,80.0,2026-12-15T09:56:50
+13,aberrants,budget_usd__kaggle < 1000 -> manquant,unités mélangées (millions/dollars) ou saisie erronée,budget_usd__kaggle,,,221.0,2026-12-15T09:56:50
+14,aberrants,budget_usd__tmdb < 1000 -> manquant,unités mélangées (millions/dollars) ou saisie erronée,budget_usd__tmdb,,,202.0,2026-12-15T09:56:50
+15,aberrants,budget_usd__wikidata < 1000 -> manquant,unités mélangées (millions/dollars) ou saisie erronée,budget_usd__wikidata,,,18.0,2026-12-15T09:56:50
+16,aberrants,revenue_usd__kaggle < 1000 -> manquant,unités mélangées (millions/dollars) ou saisie erronée,revenue_usd__kaggle,,,149.0,2026-12-15T09:56:50
+17,aberrants,revenue_usd__tmdb < 1000 -> manquant,unités mélangées (millions/dollars) ou saisie erronée,revenue_usd__tmdb,,,514.0,2026-12-15T09:56:50
+18,conflits,budget manquant si deux sources diffèrent de plus d'un facteur 2,TMDB donne parfois le coût total (pub incluse) : budget gonflé -> ROI et class faux (voir 2.8),budget_usd__kaggle|budget_usd__tmdb|budget_usd__wikidata,,,191.0,2026-12-15T09:56:50
+19,conflits,"title = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25758 films renseignés)",priorité entre sources (justifiée en 2.6),title__imdb,,,,2026-12-15T09:56:50
+20,conflits,"original_title = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25758 films renseignés)",priorité entre sources (justifiée en 2.6),original_title__imdb,,,,2026-12-15T09:56:50
+21,conflits,"year = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25741 films renseignés)",priorité entre sources (justifiée en 2.6),year__imdb,,,,2026-12-15T09:56:50
+22,conflits,"genres = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25657 films renseignés)",priorité entre sources (justifiée en 2.6),genres__imdb,,,,2026-12-15T09:56:50
+23,conflits,"original_language = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (24486 films renseignés)",priorité entre sources (justifiée en 2.6),original_language__kaggle|original_language__tmdb,,,,2026-12-15T09:56:50
+24,conflits,"countries = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (23825 films renseignés)",priorité entre sources (justifiée en 2.6),countries__kaggle|countries__tmdb,,,,2026-12-15T09:56:50
+25,conflits,"production_companies = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (22932 films renseignés)",priorité entre sources (justifiée en 2.6),production_companies__kaggle|production_companies__tmdb,,,,2026-12-15T09:56:50
+26,conflits,"director = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25695 films renseignés)",priorité entre sources (justifiée en 2.6),director__imdb,,,,2026-12-15T09:56:50
+27,conflits,"budget_usd = première source renseignée parmi ['tmdb', 'kaggle', 'wikidata', 'omdb'] (15719 films renseignés)",priorité entre sources (justifiée en 2.6),budget_usd__kaggle|budget_usd__tmdb|budget_usd__wikidata,,,,2026-12-15T09:56:50
+28,conflits,"revenue_usd = première source renseignée parmi ['tmdb', 'kaggle', 'wikidata', 'omdb'] (20524 films renseignés)",priorité entre sources (justifiée en 2.6),revenue_usd__kaggle|revenue_usd__tmdb,,,,2026-12-15T09:56:50
+29,conflits,"imdb_rating = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25281 films renseignés)",priorité entre sources (justifiée en 2.6),imdb_rating__imdb,,,,2026-12-15T09:56:50
+30,conflits,"imdb_votes = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (25281 films renseignés)",priorité entre sources (justifiée en 2.6),imdb_votes__imdb,,,,2026-12-15T09:56:50
+31,conflits,"tmdb_vote_average = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (24486 films renseignés)",priorité entre sources (justifiée en 2.6),tmdb_vote_average__kaggle|tmdb_vote_average__tmdb,,,,2026-12-15T09:56:50
+32,conflits,"tmdb_vote_count = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (24486 films renseignés)",priorité entre sources (justifiée en 2.6),tmdb_vote_count__kaggle|tmdb_vote_count__tmdb,,,,2026-12-15T09:56:50
+33,conflits,"tmdb_popularity = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (24486 films renseignés)",priorité entre sources (justifiée en 2.6),tmdb_popularity__kaggle|tmdb_popularity__tmdb,,,,2026-12-15T09:56:50
+34,conflits,"metascore = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (4154 films renseignés)",priorité entre sources (justifiée en 2.6),metascore__wikidata,,,,2026-12-15T09:56:50
+35,conflits,"rt_score = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (5602 films renseignés)",priorité entre sources (justifiée en 2.6),rt_score__wikidata,,,,2026-12-15T09:56:50
+36,conflits,"awards_wins = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (7681 films renseignés)",priorité entre sources (justifiée en 2.6),awards_wins__wikidata,,,,2026-12-15T09:56:50
+37,conflits,"awards_nominations = première source renseignée parmi ['imdb', 'tmdb', 'kaggle', 'omdb', 'wikidata'] (7681 films renseignés)",priorité entre sources (justifiée en 2.6),awards_nominations__wikidata,,,,2026-12-15T09:56:50
+38,perimetre,films sortis entre 1980 et 2024,"ressorties avant, recettes incomplètes après (décision d'équipe)",year,25758.0,22936.0,,2026-12-15T09:56:50
+39,variable,"in_collection = 1 si le film appartient à une saga (4008 films), vide si absent de TMDB et Kaggle","case vide = pas de saga, information et non manque",belongs_to_collection__tmdb|belongs_to_collection__kaggle,,,,2026-12-15T09:56:50
+40,manquants,"colonnes supprimées (> 65% de manquants) : metascore, rt_score, awards_wins, awards_nominations",écart naturel 62–73 % entre colonnes (2.9) ; imputer inventerait la majorité des valeurs,metascore|rt_score|awards_wins|awards_nominations,,,,2026-12-15T09:56:50
+41,variable,release_month = mois de release_date (22790 films),saisonnalité des sorties,release_month,,,,2026-12-15T09:56:50
+42,variable,"roi et class via movies.target (seuil 2.0, 11035 films avec class)","cible du livrable 2, règle unique C4",roi|class,,,,2026-12-15T09:56:50
+43,encodage,genres -> 21 indicatrices (genres présents >= 50 fois),variables utilisables par les algorithmes,genre_drama|genre_comedy|genre_action|genre_crime|genre_romance|genre_adventure|genre_thriller|genre_horror|genre_mystery|genre_documentary|genre_animation|genre_fantasy|genre_biography|genre_family|genre_sci_fi|genre_history|genre_music|genre_sport|genre_war|genre_musical|genre_western,,,,2026-12-15T09:56:51
+44,encodage,original_language -> 10 langues + 'other',trop de modalités rares,original_language_grouped,,,,2026-12-15T09:56:51
