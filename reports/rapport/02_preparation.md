@@ -63,6 +63,30 @@ Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 s
 - **Figure** : `reports/figures/preparation/missing_threshold.png`. Elle montre les 90 colonnes de la v0 triées par taux de manquants, avec la ligne du seuil à 65 % et la bande grise de l'écart 62–73 % (en rouge, les colonnes au-dessus du seuil). Produite par le notebook 03, section 2.9.
 - Résultat : parmi les colonnes finales, 4 sont supprimées (`metascore` 84,7 %, `rt_score` 80,3 %, `awards_wins` et `awards_nominations` 72,9 %).
 
+### 4. Durée : moins de 40 minutes -> manquante, pas de limite haute
+
+- Sur 1980–2024 : médiane 100 min ; 7 films de moins de 40 min (courts métrages ou erreurs, ex. *Life Ek Settlement* : 2 min) ; 8 films de plus de 300 min.
+- Limite basse **40 min** : c'est la définition du long métrage par l'Académie des Oscars (plus de 40 minutes).
+- **Pas de limite haute** : les films très longs sont réels (*Shoah* 566 min, *Satantango* 439 min, *The Best of Youth* 374 min). Les effacer supprimerait de vraies valeurs.
+- Effet : 10 durées mises en manquant (dont 7 sur la période). Tableaux : `12_durees_tranches.csv`, `12_durees_extremes.csv`.
+- Correction d'un bug au passage : P2 livre la durée déjà fusionnée (`runtime_min` sans suffixe de source), et la règle ne s'appliquait pas. La v1 du premier push contenait encore des durées de 2 min.
+
+### 5. Films datés du 1er janvier : mois inconnu, année gardée
+
+- 1 242 films datés du 1er janvier (5,4 %), alors qu'on en attendrait environ 62 si les dates étaient réparties au hasard (1 jour sur 365). C'est 20 fois trop.
+- Cause, selon la source de la date :
+
+  | Source de la date | Part au 1er janvier |
+  | --- | --- |
+  | TMDB | 0,9 % |
+  | Kaggle | 6,2 % |
+  | **Wikidata** | **62,0 %** |
+
+  Quand Wikidata ne connaît que l'année, il écrit « année-01-01 » (ex. 367 films de 2016). Le jour et le mois sont donc inventés.
+- Conséquence sans correction : janvier paraîtrait un des plus gros mois de sortie (2 662 films au lieu de 1 426). Un graphique des sorties par mois serait faux.
+- Règle : date au 1er janvier -> `release_month` **inconnu**, `year` gardée (elle est juste). On perd au plus une soixantaine de vrais 1er janvier, contre plus de 1 100 dates inventées corrigées.
+- Effet : mois connu pour 21 548 films sur 22 936. Tableaux : `13_1er_janvier_par_source.csv`, `13_sorties_par_mois.csv`.
+
 ## Résultat de la v1 (exécution du 15/12/2026)
 
 | | v0 (fusion P2) | v1 propre |
