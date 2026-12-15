@@ -8,7 +8,7 @@ import time
 import pandas as pd
 import yt_dlp
 
-from movies.collect.films import Eta, Progress, long_pause, parser, targets
+from movies.collect.films import Eta, Progress, apply_shard, long_pause, parse_shard, parser, polite_pause, targets
 
 SOURCE = "youtube"
 YOUTUBE_START = pd.Timestamp("2006-01-01")
@@ -54,6 +54,7 @@ def is_trailer(video_title: str, film_title: str) -> bool:
 
 
 def search(query: str) -> list[dict]:
+    polite_pause()
     with yt_dlp.YoutubeDL(SEARCH_OPTIONS) as client:
         result = client.extract_info(f"ytsearch{SEARCH_RESULTS}:{query}", download=False)
     return [e for e in result.get("entries", []) if e]
@@ -65,6 +66,7 @@ def refusal_reason(message: str) -> str:
 
 
 def video_details(video_id: str) -> tuple[dict | None, str | None]:
+    polite_pause()
     try:
         with yt_dlp.YoutubeDL(VIDEO_OPTIONS) as client:
             info = client.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False, process=False)
@@ -106,7 +108,9 @@ def main() -> int:
     args = parser(__doc__).parse_args()
     films = targets(args.limit, args.ids)
     films = films[films["release_date"] >= YOUTUBE_START]
-    progress = Progress(SOURCE, COLUMNS)
+    shard = parse_shard(args.shard)
+    films = apply_shard(films, shard)
+    progress = Progress(SOURCE, COLUMNS, shard)
     todo = films[~films["imdb_id"].isin(progress.done)]
     print(f"{len(films)} films released after {YOUTUBE_START.date()}, {len(todo)} to collect")
     eta = Eta("youtube", len(todo))
@@ -125,6 +129,7 @@ def main() -> int:
                 break
             print(f"\nYouTube robot check on {film.imdb_id}: waiting {BOT_CHECK_WAIT_S // 60} min, then retrying it once")
             time.sleep(BOT_CHECK_WAIT_S)
+            eta.reset()
         if row:
             progress.add(row)
         blocked_films = blocked_films + 1 if blocked else 0

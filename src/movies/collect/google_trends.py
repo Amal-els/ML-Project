@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import random
 import time
 from datetime import timedelta
 
@@ -11,7 +10,7 @@ import requests
 from pytrends.exceptions import ResponseError, TooManyRequestsError
 from pytrends.request import TrendReq
 
-from movies.collect.films import Eta, long_pause, WINDOWS, Progress, parser, progress_path, targets
+from movies.collect.films import Eta, apply_shard, long_pause, parse_shard, polite_pause, WINDOWS, Progress, parser, progress_path, targets
 from movies.io import read_csv
 
 SOURCE = "google_trends"
@@ -26,6 +25,7 @@ COLUMNS = ["imdb_id", "query", "query_type", "anchor_used", "release_date",
 
 def _retry(call):
     for attempt in range(5):
+        polite_pause()
         try:
             return call()
         except (TooManyRequestsError, ResponseError, requests.RequestException) as error:
@@ -121,7 +121,9 @@ def main() -> int:
     args = parser(__doc__).parse_args()
     films = targets(args.limit, args.ids)
     films = films[films["release_date"] - timedelta(days=max(WINDOWS)) >= TRENDS_START]
-    progress = Progress(SOURCE, COLUMNS)
+    shard = parse_shard(args.shard)
+    films = apply_shard(films, shard)
+    progress = Progress(SOURCE, COLUMNS, shard)
     todo = films[~films["imdb_id"].isin(progress.done)]
     print(f"{len(films)} films released after {TRENDS_START.date()}, {len(todo)} to collect")
     client = TrendReq(hl="en-US", tz=0, timeout=(10, 30))
@@ -138,7 +140,6 @@ def main() -> int:
                 long_pause(pauses, eta)
                 pauses += 1
         eta.show(n)
-        time.sleep(random.uniform(2, 5))
     print()
     print(f"-> {progress.finish(SOURCE)}")
     return 0

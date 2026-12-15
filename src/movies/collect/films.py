@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import random
 import time
 from collections import deque
 from datetime import date, datetime, timedelta
@@ -18,6 +19,7 @@ from movies.track_record import film_facts
 WINDOWS = (7, 30, 90)
 LONG_PAUSE_S = 1800
 MAX_LONG_PAUSE_S = 10800
+REQUEST_PAUSE_S = (2, 4)
 USER_AGENT = "movies-success-student-project/0.1 (educational data mining project)"
 
 
@@ -34,8 +36,25 @@ def targets(limit: int | None = None, ids: list[str] | None = None) -> pd.DataFr
     if ids:
         films = films[films["imdb_id"].isin(ids)]
     films = films[films["release_date"].notna()]
-    films = films.sort_values(["has_money", "release_date"], ascending=False).reset_index(drop=True)
+    films = films.sort_values(["has_money", "release_date", "imdb_id"], ascending=[False, False, True],
+                              kind="mergesort").reset_index(drop=True)
     return films.head(limit) if limit else films
+
+
+def parse_shard(text: str | None) -> tuple[int, int] | None:
+    if not text:
+        return None
+    part, count = (int(x) for x in text.split("/"))
+    if not 1 <= part <= count:
+        raise ValueError(f"--shard must look like 2/5, got {text}")
+    return part, count
+
+
+def apply_shard(films: pd.DataFrame, shard: tuple[int, int] | None) -> pd.DataFrame:
+    if not shard:
+        return films
+    part, count = shard
+    return films.iloc[part - 1::count]
 
 
 def output_path(source: str, collected_on: date | None = None) -> Path:
@@ -43,21 +62,31 @@ def output_path(source: str, collected_on: date | None = None) -> Path:
     return config.RAW / source / f"{source}_{stamp}.csv"
 
 
-def progress_path(source: str) -> Path:
-    return config.RAW / source / f"{source}_progress.csv"
+def progress_path(source: str, shard: tuple[int, int] | None = None) -> Path:
+    suffix = f"_shard{shard[0]}of{shard[1]}" if shard else ""
+    return config.RAW / source / f"{source}{suffix}_progress.csv"
+
+
+def all_progress(source: str) -> pd.DataFrame:
+    files = sorted((config.RAW / source).glob(f"{source}*_progress.csv"))
+    frames = [read_csv(f, dtype=str) for f in files]
+    if not frames:
+        return pd.DataFrame(columns=["imdb_id"])
+    return pd.concat(frames, ignore_index=True).drop_duplicates("imdb_id", keep="last")
 
 
 class Progress:
-    def __init__(self, source: str, columns: list[str]):
-        self.path = progress_path(source)
+    def __init__(self, source: str, columns: list[str], shard: tuple[int, int] | None = None):
+        self.source = source
+        self.shard = shard
+        self.path = progress_path(source, shard)
         self.columns = columns
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.done = set()
         if self.path.exists():
             saved = read_csv(self.path, dtype=str)
             if list(saved.columns) != columns:
                 saved.reindex(columns=columns).to_csv(self.path, index=False)
-            self.done = set(saved["imdb_id"])
+        self.done = set(all_progress(source)["imdb_id"])
 
     def add(self, row: dict) -> None:
         new_file = not self.path.exists()
@@ -69,9 +98,15 @@ class Progress:
         self.done.add(row["imdb_id"])
 
     def finish(self, source: str) -> Path:
-        path = output_path(source)
-        read_csv(self.path, dtype=str).drop_duplicates("imdb_id", keep="last").to_csv(path, index=False)
-        return path
+        if self.shard:
+            return self.path
+        return combine(source)
+
+
+def combine(source: str) -> Path:
+    path = output_path(source)
+    all_progress(source).to_csv(path, index=False)
+    return path
 
 
 class Eta:
@@ -90,10 +125,14 @@ class Eta:
         self.times.append(now)
         per_item = (self.times[-1] - self.times[0]) / max(len(self.times) - 1, 1)
         left = per_item * (self.total - done)
-        finish = (datetime.now() + timedelta(seconds=left)).strftime("%a %H:%M")
+        finish = (datetime.now() + timedelta(seconds=left)).strftime("%a %d %b %H:%M")
         hours, minutes = divmod(int(left // 60), 60)
         print(f"\r{self.label} {done}/{self.total} ({done / self.total:.1%}) | {per_item:.1f} s per film"
               f" | {hours} h {minutes:02d} min left | ends about {finish}   ", end="", flush=True)
+
+
+def polite_pause() -> None:
+    time.sleep(random.uniform(*REQUEST_PAUSE_S))
 
 
 def long_pause(level: int, eta: "Eta | None" = None) -> None:
@@ -109,4 +148,5 @@ def parser(description: str) -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(description=description)
     cli.add_argument("--limit", type=int, help="only the first N films")
     cli.add_argument("--ids", nargs="+", help="only these imdb_id values")
+    cli.add_argument("--shard", help="share of the films to collect, for example 2/5")
     return cli

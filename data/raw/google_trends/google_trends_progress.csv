@@ -1,0 +1,74 @@
+imdb_id,query,query_type,anchor_used,release_date,trends_vs_movie_7d,trends_vs_movie_30d,trends_vs_movie_90d,trends_growth_7d_vs_90d,trends_peak_day
+tt22084616,/g/11s8hg4517,topic,film review,2026-07-29,0.07028,0.03166,0.01496,3.7747,1
+tt32890033,/g/11w2b2xxnn,topic,film review,2026-06-24,0.00223,0.00132,0.00076,3.6139,3
+tt1745960,/m/0mztk28,topic,film review,2022-05-21,0.04814,0.02269,0.00906,4.1611,1
+tt4154796,/m/0126b8kv,topic,trailer,2019-04-24,0.19386,0.12198,0.06611,2.9983,1
+tt1049413,Up,search_term,film review,2009-05-28,0.03562,0.0269,0.02315,1.3515,12
+tt32268691,Onslaught,search_term,film review,2026-09-03,0.00471,0.00266,0.0016,2.9767,37
+tt36629665,/g/11mdshdvdt,topic,film review,2026-05-18,0.0,0.0,0.0,0.0,39
+tt34385135,/g/11xffs1j9b,topic,film review,2026-05-15,0.00089,0.00096,0.00042,2.782,29
+tt30825738,/g/11vpnmg504,topic,film review,2026-05-14,0.00372,0.00317,0.00176,2.7306,10
+tt35298123,/g/11xd0nm4cp,topic,film review,2026-05-13,0.0,0.0,1e-05,0.0,76
+tt11378946,/g/11trn1n255,topic,film review,2026-04-10,0.00316,0.00204,0.0014,3.2843,1
+tt14619456,/g/11v0mwdymv,topic,film review,2026-04-10,0.00091,0.00035,0.00015,8.9757,1
+tt39833109,/g/11mcvs11sk,topic,film review,2026-04-08,0.00025,0.0001,4e-05,8.5714,9
+tt35672862,Hokum,search_term,film review,2026-03-14,0.00137,0.00045,0.00018,5.5102,2
+tt27047903,/g/11v696zz8f,topic,film review,2026-02-25,0.00867,0.00428,0.00202,3.7438,1
+tt32430579,/g/11ldpy67y9,topic,film review,2026-01-28,0.0005,0.00046,0.00017,3.2396,2
+tt37281055,/g/11ys7ynyhr,topic,film review,2026-01-22,0.0,0.0,0.0,,
+tt32141377,/g/11wbg7s73v,topic,film review,2026-01-14,0.00535,0.00197,0.00061,4.9362,1
+tt33348127,Back to the Past,search_term,film review,2025-12-31,0.00016,4e-05,2e-05,12.8571,7
+tt38778593,Bengali Food Journal,search_term,film review,2025-12-28,0.0,0.0,0.0,,
+tt39173556,Cactus,search_term,film review,2025-12-26,0.00607,0.00586,0.00665,1.0051,55
+tt27331087,Ariel,search_term,film review,2025-12-25,0.00934,0.00911,0.01029,0.9854,55
+tt33320882,Duyung: Legenda Aurora,search_term,film review,2025-12-25,0.0,0.0,0.0,,
+tt34819091,/g/11wx1_f3_w,topic,film review,2025-12-25,0.00039,0.00018,0.00012,2.5446,48
+tt38350059,/g/11xn6yxb1l,topic,film review,2025-12-25,0.00048,0.00013,4e-05,8.449,1
+tt33244668,/g/11wvrdh6c4,topic,film review,2025-12-24,0.00284,0.00102,0.00046,5.191,1
+tt28083456,Is This Thing On?,search_term,film review,2025-12-19,0.0,3e-05,1e-05,0.0,26
+tt32916440,/g/11lnh_d2wm,topic,film review,2025-12-19,0.00364,0.00244,0.0013,3.1469,1
+tt23173980,/g/11kc19q_zn,topic,film review,2025-12-18,0.0,0.0,0.0,0.0,69
+tt27543632,/g/11yb7cqnyn,topic,film review,2025-12-18,0.00468,0.00285,0.00181,2.8346,1
+tt1757678,/g/11fz6d9xmc,topic,film review,2025-12-17,0.01963,0.01019,0.00544,3.8388,1
+tt23572848,/g/11vb_v0pt6,topic,film review,2025-12-16,0.00069,0.0004,0.00022,3.2504,2
+tt30343021,/g/11wjpyc_fq,topic,film review,2025-12-15,0.00127,0.00073,0.00036,3.6863,12
+tt15678738,David,search_term,film review,2025-12-14,0.05516,0.05599,0.05721,1.1519,63
+tt33821001,Apna Amitabh,search_term,film review,2025-12-12,0.0,0.0,0.0,,
+tt35093044,23rd Street: Back for Blood,search_term,film review,2025-12-12,0.0,2e-05,2e-05,0.0,58
+tt39014003,Adinaasam Vellapokkam,search_term,film review,2025-12-12,0.0,0.0,0.0,,
+tt30096221,/g/11vsdgjwb5,topic,film review,2025-12-11,0.001,0.00041,0.00017,5.565,1
+tt30761647,/g/11wtsrc656,topic,film review,2025-12-11,0.00014,4e-05,2e-05,8.5714,1
+tt37107071,Brunello: The Gracious Visionary,search_term,film review,2025-12-09,0.0,0.0,0.0,,
+tt33014583,/g/11xnmb_44q,topic,film review,2025-12-05,0.00272,0.00173,0.00081,4.6221,1
+tt34886821,/g/11xdrq86p9,topic,film review,2025-12-05,6e-05,4e-05,4e-05,2.2959,90
+tt30274401,Five Nights at Freddy's 2,search_term,film review,2025-12-03,0.03064,0.01988,0.011,2.7994,1
+tt31402484,/g/11ms4187z3,topic,film review,2025-12-03,0.0,0.0,0.0,,
+tt32321317,Pillion,search_term,film review,2025-11-28,0.00071,0.00043,0.00054,1.263,57
+tt31513874,Klepet,search_term,film review,2025-11-27,0.0,0.0,0.0,,
+tt32351597,/g/11xdg11t5w,topic,film review,2025-11-27,0.00015,9e-05,3e-05,5.6571,4
+tt14364480,/g/11sy1lvdxs,topic,film review,2025-11-26,0.00153,0.00103,0.00085,2.2317,79
+tt14905854,Hamnet,search_term,film review,2025-11-26,0.00466,0.00245,0.00182,2.416,3
+tt26443597,/g/11tsjt68fp,topic,film review,2025-11-26,0.01462,0.0098,0.00493,3.7049,1
+tt34379700,Beyond the Stars,search_term,film review,2025-11-21,9e-05,5e-05,2e-05,3.5714,15
+tt19847976,/g/11q9rs4r1d,topic,film review,2025-11-19,0.01472,0.00815,0.00417,3.7193,1
+tt35363310,/g/11yb_bzxx6,topic,film review,2025-11-19,0.00018,5e-05,2e-05,10.2857,3
+tt20723376,/g/11vzchpckz,topic,film review,2025-11-14,0.00029,0.00011,4e-05,9.7537,1
+tt5335774,/g/11rcs1kw93,topic,film review,2025-11-14,0.00012,8e-05,3e-05,5.2597,12
+tt32332404,Keeper,search_term,film review,2025-11-12,0.03313,0.03188,0.02499,1.3627,25
+tt4712810,/g/11c2lc686d,topic,film review,2025-11-12,0.00303,0.00177,0.00089,4.048,1
+tt14107334,/g/11vwx7zq2q,topic,film review,2025-11-11,0.00329,0.00184,0.00075,4.9522,2
+tt24950660,/g/11y50hzl_c,topic,film review,2025-11-10,0.00072,0.00051,0.00031,2.4596,5
+tt29567915,/g/11y2qhy0_5,topic,film review,2025-11-06,0.00146,0.00069,0.00034,3.8776,1
+tt31727267,/g/11y88jt314,topic,film review,2025-11-06,0.00083,0.00027,0.0001,7.471,2
+tt35727399,/g/11x1g7cp7s,topic,film review,2025-11-06,4e-05,1e-05,0.0,12.8571,5
+tt38047685,Banduan,search_term,film review,2025-11-06,0.0,0.0,1e-05,0.0,57
+tt38598406,/g/11yf7dmcvn,topic,film review,2025-11-06,0.0,0.0,0.0,,
+tt38776886,/g/11wmxdhlq_,topic,film review,2025-11-06,0.0,0.0,0.0,,
+tt31227572,/g/11y5gfxr6k,topic,film review,2025-11-05,0.00563,0.00289,0.00137,3.7468,1
+tt29939499,/g/11zj7x29gl,topic,film review,2025-10-31,0.0007,0.0002,6e-05,10.3951,6
+tt36986126,/g/11yhcsm19j,topic,film review,2025-10-30,7e-05,2e-05,1e-05,12.8571,5
+tt37893389,/g/11x_c02q0x,topic,film review,2025-10-29,0.00076,0.00035,0.00011,6.6609,4
+tt38635633,/g/11yl34zx32,topic,film review,2025-10-29,0.0,0.0,0.0,,
+tt32323252,/g/11ltpxqw81,topic,film review,2025-10-27,0.00021,0.00011,0.0001,1.978,46
+tt27861297,Dream Eater,search_term,film review,2025-10-24,0.0003,9e-05,4e-05,7.0507,1
+tt12300742,Bugonia,search_term,film review,2025-10-23,0.00654,0.00356,0.00257,2.3835,55
