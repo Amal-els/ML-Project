@@ -22,3 +22,7 @@ pytest>=8.0
 
 # Le package du projet (src/movies) en mode éditable
 -e .
+
+# Hype sources
+pytrends>=4.9
+yt-dlp>=2026.12
