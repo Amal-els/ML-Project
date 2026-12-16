@@ -17,7 +17,7 @@ Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 s
 ### 1. Période étudiée : 1980–2024
 
 - Proposition de P5, retenue par l'équipe.
-- Effet : 22 936 films gardés, 2 822 retirés (sortis avant 1980, ou en 2025 et après). L'année vient d'IMDb, complétée par la date de sortie.
+- Effet : 22 936 films gardés, 2 822 retirés (sortis avant 1980, ou en 2025 et après). L'année vient d'IMDb, complétée par la date de sortie. Pour 8 % des films, cette année diffère de celle de la date de sortie (décision 11).
 
 ### 2. Budget : priorité TMDB > Kaggle > Wikidata, et budget manquant si les sources se contredisent
 
@@ -115,7 +115,7 @@ OMDb a été collectée pour les 25 758 films de la v0 (25 749 trouvés) et ajou
 
   | Colonne | Films renseignés | Dont films avec `class` | Connue avant la sortie | Remarque |
   | --- | --- | --- | --- | --- |
-  | `content_rating` (R, PG-13, PG…) | 12 864 (56,1 %) | 8 026 (74,2 %) | oui (utilisable au livrable 2) | « Not Rated » et « Unrated » -> vide (3 601 valeurs dans la v0) : le film n'a pas été classé, ce n'est pas une catégorie d'âge |
+  | `content_rating` (G, PG, PG-13, R, NC-17) | 12 844 (56,0 %) | 8 022 (74,2 %) | oui (utilisable au livrable 2) | « Not Rated » et « Unrated » -> vide (3 601 valeurs dans la v0) : le film n'a pas été classé, ce n'est pas une catégorie d'âge. Codes regroupés en 5 groupes (décision 10) |
   | `metascore` (0-100) | 11 053 (48,2 %) | 7 304 (67,6 %) | non (fuite) | médiane 57 |
   | `rt_score` (Rotten Tomatoes, 0-100) | 13 635 (59,5 %) | 8 409 (77,8 %) | non (fuite) | 218 films à 0 : de **vrais** 0 % (toutes les critiques négatives), vérifiés sur le web pour 3 films (`27_verification_web_rt_score_zero.csv`). Contrairement à la note TMDB à 0 (décision 6), on les garde |
   | `awards_wins`, `awards_nominations` | 17 217 (75,1 %) | 9 207 (85,2 %) | non (fuite) | extraits du texte `Awards` (« Nominated for 7 Oscars. 21 wins & 43 nominations total » -> 21 et 43 ; les totaux comprennent déjà les Oscars). Un seul texte sans prix (*Kill Bill: The Whole Bloody Affair* : « See the Top 250… ») -> vide |
@@ -128,6 +128,47 @@ OMDb a été collectée pour les 25 758 films de la v0 (25 749 trouvés) et ajou
 - **Films datés seulement par OMDb : retirés** (2 films). IMDb ne leur donne pas d'année, ils sont absents de TMDB et de Kaggle, et leur seule date vient d'OMDb : c'est l'année **prévue** d'un projet non sorti (*Sherlock Holmes 3*, 2021 ; *Batgirl*, 2022, film annulé). Sans OMDb, ils n'avaient pas d'année et étaient déjà hors de la période : la règle garde le même ensemble de films.
 - **Titre classé « épisode » par OMDb** (*Sailor Moon Eternal: The Movie. Part 2*) : gardé. IMDb le classe `movie`, et c'est IMDb qui fait foi pour le type de titre.
 - **Effet sur le reste** : mêmes 22 922 films, même `class` (10 810 films). 157 durées imputées au lieu de 158 (une durée vient maintenant d'OMDb). Comme les données d'entrée du KNN ont un peu changé (genres, années), 108 des 157 durées imputées bougent de 5 min en moyenne. Les autres règles (A à G) donnent les mêmes résultats.
+
+### 10. Classification d'âge : 5 groupes (validé par P3 le 16/12)
+
+- **Problème** : OMDb mélange plusieurs systèmes de classification. Dans le dataset propre, `content_rating` avait **25 codes différents** (28 dans la v0) : cinéma américain (R, PG-13, PG, G, NC-17), télévision américaine (TV-MA, TV-14, TV-PG, TV-G, TV-Y…), Amazon (13+, 16+, 18+), anciens codes (X, M, Approved) et même des codes de jeux vidéo (E, E10+, AO). Un même public est donc écrit de plusieurs façons (TV-MA et R désignent tous deux les films réservés aux adultes), et 18 codes ont moins de 40 films. Encodé tel quel (une indicatrice par code), cela donnerait des colonnes presque vides et séparerait des films du même public.
+- **Règle retenue** : chaque code va dans le groupe du **système du cinéma américain** de même tranche d'âge : **G** (tous publics), **PG**, **PG-13**, **R**, **NC-17** (adultes seulement). Un code **sans équivalent clair** devient vide : *Approved* et *Passed* (ancien code de censure d'avant 1968, sans tranche d'âge), *M* (ambigu : code américain de 1968-1970 ou code australien), *E*, *E10+* (jeux vidéo), *III* (Hong Kong), *Open*, *MA-13*.
+
+  | Groupe | Codes regroupés | Films (dataset propre) | Taux de succès (films avec `class`) |
+  | --- | --- | --- | --- |
+  | G | G, TV-G, TV-Y, TV-Y7, TV-Y7-FV | 355 | 49,0 % (198 films) |
+  | PG | PG, TV-PG (et GP, M/PG, anciens noms de PG, dans la v0) | 2 047 | 47,0 % (1 363) |
+  | PG-13 | PG-13, TV-14, 13+ | 3 522 | 48,0 % (2 396) |
+  | R | R, TV-MA, 16+, 18+, MA-17 | 6 879 | 37,3 % (4 043) |
+  | NC-17 | NC-17, X (devenu NC-17 en 1990), AO | 41 | 50,0 % (22) |
+  | vide | Approved, M, E10+, E, III, Open, MA-13 | 20 films de plus | — |
+
+- **Effet** : 1 675 valeurs recodées dans la v0 (surtout *Approved* et *Passed*, des films d'avant 1980) ; dans le dataset propre, environ 1 700 films changent de code (ex. TV-MA -> R) et **20 seulement** deviennent vides (`content_rating` renseigné : 12 844 films au lieu de 12 864). Le code d'origine reste dans la v0 (`content_rating__omdb`).
+- **Observation pour P4** : les films classés R réussissent moins souvent (37,3 %) que les autres groupes (47 à 50 %).
+- **Limite** : l'équivalence entre systèmes est approximative (TV-14 correspond à 14 ans, PG-13 à 13 ans). Elle ne concerne que 7 % des films classés : 93 % ont déjà un code du cinéma américain.
+- Traces : `28_classification_regroupement.csv` (chaque code d'origine, son système, son groupe, ses films et son taux de succès), notebook sections 0 et 5.
+
+### 11. Écart entre l'année et la date de sortie : documenté, pas corrigé (validé par P3 le 16/12)
+
+- **Constat** : pour **1 827 films (8,0 %)**, `year` et l'année de `release_date` diffèrent. Les deux colonnes ne mesurent pas la même chose : `year` vient d'IMDb et donne l'année de la **première projection** (souvent un festival ou le pays d'origine) ; `release_date` vient de la fusion de P2 (TMDB d'abord) et donne souvent la **sortie commerciale**, parfois dans un autre pays.
+
+  | Écart (année de la date − `year`) | Films | Films avec `class` | Taux de succès |
+  | --- | --- | --- | --- |
+  | -2 ans ou moins | 55 | 8 | 75,0 % |
+  | -1 an | 132 | 20 | 50,0 % |
+  | 0 (même année) | 21 095 | 10 222 | 42,5 % |
+  | +1 an | 1 467 | 516 | 24,4 % |
+  | +2 ans | 116 | 37 | 37,8 % |
+  | +3 ans ou plus | 47 | 7 | 28,6 % |
+
+- **Cas typique : +1 an** (80 % des écarts). Le film est montré en festival une année et sort en salle l'année suivante : *Meek's Cutoff* (Venise 2010, sortie 2011), *The Family Fang* (Toronto 2015, sortie 2016), *Better Watch Out* (2016, sortie 2017). C'est normal, pas une erreur.
+- **Cas extrêmes** (13 films avec 7 ans d'écart ou plus, dont 3 avec `class`) : ressorties ou sorties tardives (*Miss Kim*, 1985, date 2021 ; *Solstice*, 1993, date 2018), versions remontées (*Kill Bill: The Whole Bloody Affair*, 2004, montrée en 2011), ou erreurs de saisie probables (*Indestructible: Afterlife*, 2018, date 2008). Liste : `30_ecart_annee_date_extremes.csv`.
+- **Décision : rien n'est corrigé.**
+  - `year` (IMDb) reste **la** référence pour l'année : période 1980–2024 et analyses par année. C'est la source la plus fiable et la plus complète.
+  - `release_month` vient de `release_date` : pour un film montré en festival, c'est donc le mois de la **sortie commerciale**, celui qui compte pour les recettes en salle. C'est le bon choix pour étudier la saisonnalité.
+  - Corriger les 13 cas extrêmes demanderait une vérification à la main de chaque film, pour un effet négligeable (0,06 % des films, 3 avec `class`).
+- **Observation pour P4** : les films sortis en salle un an après leur première projection réussissent beaucoup moins souvent (24,4 % contre 42,5 %). Un passage en festival sans sortie rapide signale souvent un film d'auteur ou un film qui a eu du mal à trouver un distributeur. Cet écart est connu avant la sortie : c'est une variable candidate pour le livrable 2 (non créée ici).
+- Traces : `29_ecart_annee_date_sortie.csv`, `30_ecart_annee_date_extremes.csv`, notebook section 11 bis.
 
 ## Contrôle qualité de la v1 : règles A à E (validées par P3 le 15/12/2026)
 
@@ -299,7 +340,7 @@ Chiffres de l'analyse ci-dessous mesurés sur la v1 avant ces règles ; effets d
 - Budget renseigné : 58,1 % des films. Source retenue : TMDB 10 678, Kaggle 1 679, Wikidata 968. Budget minimum : 10 000 $.
 - Recettes renseignées : 83,6 % des films. Source retenue : TMDB 18 519, Wikidata 616, Kaggle 33.
 - Durée : aucune valeur manquante (157 imputées par KNN, signalées par `runtime_imputed`) ; minimum 40 min.
-- OMDb (décision 9) : classification d'âge 56,1 %, Metascore 48,2 %, Rotten Tomatoes 59,5 %, prix et nominations 75,1 % ; pays renseignés pour 99,9 % des films (92,7 % sans OMDb).
+- OMDb (décision 9) : classification d'âge 56,0 % (5 groupes, décision 10), Metascore 48,2 %, Rotten Tomatoes 59,5 %, prix et nominations 75,1 % ; pays renseignés pour 99,9 % des films (92,7 % sans OMDb).
 - Le taux de succès passe de 40,7 % (avant les règles A à E) à 41,7 %. Les règles retirent surtout de faux échecs (budget = recettes, films sans vraie sortie en salle) ; la précision de la règle E (16/12) garde les vrais échecs sortis en salle, ce qui limite la hausse (42,0 % avec la première version).
 
 Effet de chaque règle (journal `reports/cleaning_log.csv`). Les règles B, C, D et E s'appliquent avant le filtre de période, donc sur les 25 758 films de la v0 : leurs chiffres diffèrent un peu de ceux de l'analyse, mesurés sur la v1.
@@ -317,6 +358,8 @@ Effet de chaque règle (journal `reports/cleaning_log.csv`). Les règles B, C, D
 | OMDb : « Not Rated » / « Unrated » -> manquant (décision 9) | 3 601 valeurs dans la v0 | `cleaning_log.csv` |
 | OMDb : pays en codes ISO (décision 9) | 25 659 films dans la v0 ; 0 nom non converti | `26_pays_omdb_codes_iso.csv` |
 | Films datés seulement par OMDb retirés (décision 9) | 2 films | `cleaning_log.csv` |
+| Classification regroupée en 5 groupes (décision 10) | 1 675 valeurs dans la v0 ; 20 films de la période deviennent vides | `28_classification_regroupement.csv` |
+| Écart entre `year` et `release_date` (décision 11) | aucune (documenté) ; 1 827 films concernés | `29_ecart_annee_date_sortie.csv`, `30_ecart_annee_date_extremes.csv` |
 
 Tests complémentaires du 15/12 (justifications ; ils ont conduit aux décisions du 16/12 sur D, E, la durée et la méthode d'imputation) :
 
@@ -336,7 +379,7 @@ Tests complémentaires du 15/12 (justifications ; ils ont conduit aux décisions
 | --- | --- |
 | Dataset propre, version finale avec OMDb (v1 = première livraison, sans OMDb) | `data/processed/movies_clean.csv` |
 | Journal de chaque opération (raison, valeurs modifiées) | `reports/cleaning_log.csv` |
-| Tableaux de l'audit et des règles (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil, recettes Wikidata, durées, 1er janvier, règles A à G, représentativité, tests complémentaires, pays OMDb) | `reports/tables/preparation/01_…csv` à `27_…csv` |
+| Tableaux de l'audit et des règles (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil, recettes Wikidata, durées, 1er janvier, règles A à G, représentativité, tests complémentaires, pays OMDb, classification, écart année / date) | `reports/tables/preparation/01_…csv` à `30_…csv` |
 | Figures | `reports/figures/preparation/` |
 | Code exécutable | `notebooks/03_data_preparation.ipynb`, `src/movies/cleaning.py` |
 
