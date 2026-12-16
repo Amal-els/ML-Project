@@ -1,14 +1,14 @@
 ,pct_manquants,supprimee
-metascore,84.7,True
+metascore,84.6,True
 rt_score,80.3,True
 awards_nominations,72.9,True
 awards_wins,72.9,True
 budget_usd,41.9,False
-revenue_usd,16.8,False
+revenue_usd,16.4,False
 production_companies,11.0,False
+tmdb_vote_average,7.4,False
 countries,7.3,False
 tmdb_popularity,4.6,False
-tmdb_vote_average,4.6,False
 tmdb_vote_count,4.6,False
 in_collection,4.6,False
 original_language,4.6,False
