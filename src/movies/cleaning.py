@@ -9,7 +9,7 @@ Journal : chaque opération est tracée et justifiée.
     log.save()   # -> reports/cleaning_log.csv
 
 Fonctions (utilisées par notebooks/03_data_preparation.ipynb) :
-    1. formats      : parse_multi, join_multi, to_multi        (multi-valeurs -> "A|B")
+    1. formats      : parse_multi, join_multi, to_multi, map_multi, parse_awards (multi-valeurs -> "A|B")
     2. manquants    : nonpositive_to_missing, below_to_missing   (0, montants absurdes -> NaN)
     3. dates        : release_month
     4. conflits     : source_columns, coalesce, conflict_table   (plusieurs sources -> une valeur)
@@ -81,7 +81,7 @@ class CleaningLog:
 # --- 1. Formats : valeurs multiples -> "A|B" (contrat C5) ---------------------
 
 
-def parse_multi(value: object, sep: str = MULTI_VALUE_SEP) -> list[str]:
+def parse_multi(value: object, sep: str = MULTI_VALUE_SEP, key: str = "name") -> list[str]:
     """Lit une cellule multi-valeurs, quel que soit le format de la source.
 
     Formats reconnus :
@@ -98,6 +98,8 @@ def parse_multi(value: object, sep: str = MULTI_VALUE_SEP) -> list[str]:
     ['Action', 'Drama']
     >>> parse_multi("[]")
     []
+    >>> parse_multi("[{'iso_3166_1': 'US', 'name': 'United States of America'}]", key="iso_3166_1")
+    ['US']
     """
     if value is None or value is pd.NA or (isinstance(value, float) and np.isnan(value)):
         return []
@@ -118,7 +120,7 @@ def parse_multi(value: object, sep: str = MULTI_VALUE_SEP) -> list[str]:
     names: list[str] = []
     for item in items:
         if isinstance(item, dict):  # {"id": 28, "name": "Action"} -> "Action"
-            item = item.get("name")
+            item = item.get(key)
         if item is None:
             continue
         name = str(item).strip()
@@ -136,9 +138,60 @@ def join_multi(names: Iterable[str]) -> str | None:
     return MULTI_VALUE_SEP.join(names) if names else None
 
 
-def to_multi(series: pd.Series, sep: str = MULTI_VALUE_SEP) -> pd.Series:
-    """Colonne multi-valeurs (n'importe quel format) -> colonne au format du contrat 'A|B'."""
-    return series.map(lambda value: join_multi(parse_multi(value, sep))).astype("string")
+def to_multi(series: pd.Series, sep: str = MULTI_VALUE_SEP, key: str = "name") -> pd.Series:
+    """Colonne multi-valeurs (n'importe quel format) -> colonne au format du contrat 'A|B'.
+
+    `key` : champ lu dans une liste de dictionnaires (Kaggle : "name", ou "iso_3166_1" pour les pays).
+    """
+    return series.map(lambda value: join_multi(parse_multi(value, sep, key))).astype("string")
+
+
+def map_multi(series: pd.Series, mapping: dict[str, str]) -> tuple[pd.Series, pd.Series]:
+    """Remplace chaque valeur d'une colonne 'A|B' par mapping[valeur] (ex. nom de pays -> code ISO).
+
+    Une valeur absente de `mapping` est retirée. Renvoie (colonne convertie, valeurs non converties).
+    """
+    unknown: list[str] = []
+
+    def convert(value):
+        if value is None or value is pd.NA or (isinstance(value, float) and np.isnan(value)):
+            return None
+        names = []
+        for name in str(value).split(MULTI_VALUE_SEP):
+            if name in mapping:
+                names.append(mapping[name])
+            else:
+                unknown.append(name)
+        return join_multi(dict.fromkeys(names))
+
+    converted = series.map(convert).astype("string")
+    return converted, pd.Series(unknown, dtype="string")
+
+
+def parse_awards(text: object) -> tuple[float, float]:
+    """Texte Awards d'OMDb -> (prix gagnés, nominations).
+
+    >>> parse_awards("Won 3 Oscars. 31 wins & 31 nominations total")
+    (31.0, 31.0)
+    >>> parse_awards("Nominated for 2 Oscars. 4 nominations total")
+    (0.0, 4.0)
+    >>> parse_awards("1 win")
+    (1.0, 0.0)
+
+    Les totaux « N wins » et « N nominations » comprennent déjà les Oscars. Un texte qui ne
+    parle d'aucun prix (« . See the Top 250… ») ou une cellule vide -> (NaN, NaN).
+    """
+    if not isinstance(text, str) or not text.strip():
+        return (np.nan, np.nan)
+    wins = re.search(r"(\d+) wins?\b", text)
+    noms = re.search(r"(\d+) nominations?\b", text)
+    won = re.search(r"^Won (\d+) ", text)
+    nominated = re.search(r"^Nominated for (\d+) ", text)
+    if not (wins or noms or won or nominated):
+        return (np.nan, np.nan)
+    n_wins = int(wins.group(1)) if wins else (int(won.group(1)) if won else 0)
+    n_noms = int(noms.group(1)) if noms else (int(nominated.group(1)) if nominated else 0)
+    return (float(n_wins), float(n_noms))
 
 
 # --- 2. Valeurs manquantes « déguisées » ---------------------------------------

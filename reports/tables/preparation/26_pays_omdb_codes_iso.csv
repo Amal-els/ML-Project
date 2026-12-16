@@ -1,0 +1,176 @@
+pays_omdb,films,code_iso,origine
+United States,13758,US,ajout manuel
+United Kingdom,3321,GB,Kaggle
+France,2558,FR,Kaggle
+Canada,1578,CA,Kaggle
+Germany,1521,DE,Kaggle
+India,1388,IN,Kaggle
+Japan,1358,JP,Kaggle
+Italy,1180,IT,Kaggle
+Spain,968,ES,Kaggle
+China,896,CN,Kaggle
+Russia,743,RU,Kaggle
+Hong Kong,614,HK,Kaggle
+Belgium,608,BE,Kaggle
+Australia,577,AU,Kaggle
+South Korea,549,KR,Kaggle
+Mexico,432,MX,Kaggle
+Turkey,334,TR,Kaggle
+Sweden,315,SE,Kaggle
+Denmark,300,DK,Kaggle
+Netherlands,291,NL,Kaggle
+Ireland,271,IE,Kaggle
+Argentina,269,AR,Kaggle
+Poland,262,PL,Kaggle
+Switzerland,208,CH,Kaggle
+Norway,207,NO,Kaggle
+Brazil,192,BR,Kaggle
+Finland,183,FI,Kaggle
+Egypt,177,EG,Kaggle
+Czech Republic,160,CZ,Kaggle
+Thailand,152,TH,Kaggle
+New Zealand,151,NZ,Kaggle
+Hungary,148,HU,Kaggle
+Romania,135,RO,Kaggle
+Iran,133,IR,Kaggle
+Indonesia,127,ID,Kaggle
+Luxembourg,126,LU,Kaggle
+South Africa,125,ZA,Kaggle
+Taiwan,117,TW,Kaggle
+Philippines,110,PH,Kaggle
+Austria,107,AT,Kaggle
+Israel,100,IL,Kaggle
+Malaysia,99,MY,Kaggle
+USA,95,US,ajout manuel
+Singapore,94,SG,Kaggle
+West Germany,93,DE,ajout manuel
+Ukraine,91,UA,Kaggle
+Bulgaria,87,BG,Kaggle
+Portugal,82,PT,Kaggle
+Vietnam,80,VN,Kaggle
+United Arab Emirates,75,AE,Kaggle
+Iceland,74,IS,Kaggle
+Pakistan,73,PK,Kaggle
+Greece,64,GR,Kaggle
+Chile,60,CL,Kaggle
+Colombia,58,CO,Kaggle
+Croatia,46,HR,Kaggle
+Morocco,46,MA,Kaggle
+Peru,38,PE,Kaggle
+Slovakia,38,SK,Kaggle
+Serbia,37,RS,Kaggle
+Qatar,36,QA,Kaggle
+Lithuania,34,LT,Kaggle
+Uruguay,29,UY,Kaggle
+Saudi Arabia,29,SA,Kaggle
+Estonia,28,EE,Kaggle
+Malta,26,MT,Kaggle
+Latvia,24,LV,Kaggle
+Nigeria,24,NG,Kaggle
+Jordan,22,JO,Kaggle
+Slovenia,22,SI,Kaggle
+Soviet Union,21,SU,Kaggle
+Kazakhstan,21,KZ,Kaggle
+Dominican Republic,20,DO,Kaggle
+Cambodia,20,KH,Kaggle
+Cyprus,20,CY,Kaggle
+Venezuela,19,VE,Kaggle
+Cuba,18,CU,Kaggle
+Lebanon,18,LB,Kaggle
+Bosnia and Herzegovina,17,BA,Kaggle
+Bangladesh,15,BD,Kaggle
+Georgia,14,GE,Kaggle
+Belarus,13,BY,Kaggle
+Ecuador,13,EC,Kaggle
+Monaco,12,MC,Kaggle
+Tunisia,11,TN,Kaggle
+North Macedonia,11,MK,ajout manuel
+Puerto Rico,11,PR,Kaggle
+Yugoslavia,10,YU,ajout manuel
+Bahamas,10,BS,Kaggle
+Isle of Man,10,IM,ajout manuel
+Armenia,10,AM,Kaggle
+Occupied Palestinian Territory,10,PS,ajout manuel
+Sri Lanka,10,LK,Kaggle
+Algeria,9,DZ,Kaggle
+Panama,9,PA,Kaggle
+Kenya,9,KE,ajout manuel
+Senegal,8,SN,Kaggle
+Kuwait,8,KW,Kaggle
+Nepal,8,NP,ajout manuel
+Guatemala,7,GT,Kaggle
+Bolivia,7,BO,Kaggle
+Iraq,6,IQ,Kaggle
+Aruba,6,AW,Kaggle
+Azerbaijan,6,AZ,ajout manuel
+Ethiopia,5,ET,Kaggle
+Mongolia,5,MN,Kaggle
+Cayman Islands,5,KY,ajout manuel
+Mali,5,ML,Kaggle
+UK,5,GB,ajout manuel
+Czechoslovakia,4,XC,ajout manuel
+Bermuda,4,BM,ajout manuel
+Jamaica,4,JM,Kaggle
+Burkina Faso,4,BF,Kaggle
+Federal Republic of Yugoslavia,4,YU,ajout manuel
+Costa Rica,4,CR,Kaggle
+Paraguay,4,PY,Kaggle
+Montenegro,4,ME,Kaggle
+North Korea,3,KP,ajout manuel
+Ghana,3,GH,Kaggle
+Afghanistan,3,AF,Kaggle
+Bhutan,3,BT,Kaggle
+Bahrain,3,BH,ajout manuel
+Uganda,3,UG,Kaggle
+Kyrgyzstan,3,KG,ajout manuel
+Libya,2,LY,ajout manuel
+Fiji,2,FJ,ajout manuel
+Botswana,2,BW,Kaggle
+East Germany,2,XG,ajout manuel
+Zimbabwe,2,ZW,Kaggle
+Macao,2,MO,ajout manuel
+Namibia,2,NA,Kaggle
+Liechtenstein,2,LI,Kaggle
+Tajikistan,2,TJ,ajout manuel
+Mauritania,2,MR,Kaggle
+Cameroon,2,CM,Kaggle
+Serbia and Montenegro,2,CS,Kaggle
+Yemen,2,YE,ajout manuel
+Myanmar,2,MM,ajout manuel
+Tanzania,2,TZ,Kaggle
+French Polynesia,2,PF,ajout manuel
+Maldives,2,MV,ajout manuel
+The Democratic Republic of Congo,2,CD,ajout manuel
+Haiti,2,HT,ajout manuel
+Guadeloupe,2,GP,ajout manuel
+Syria,2,SY,ajout manuel
+Laos,2,LA,ajout manuel
+Swaziland,2,SZ,ajout manuel
+Honduras,2,HN,Kaggle
+Nicaragua,2,NI,Kaggle
+Kosovo,2,XK,ajout manuel
+State of Palestine,2,PS,ajout manuel
+Netherlands Antilles,1,AN,ajout manuel
+Côte d&#x27;Ivoire,1,CI,ajout manuel
+Guyana,1,GY,ajout manuel
+Rwanda,1,RW,Kaggle
+Andorra,1,AD,ajout manuel
+Madagascar,1,MG,ajout manuel
+Sudan,1,SD,ajout manuel
+Uzbekistan,1,UZ,Kaggle
+Angola,1,AO,Kaggle
+Albania,1,AL,Kaggle
+Marshall Islands,1,MH,ajout manuel
+Martinique,1,MQ,ajout manuel
+South Georgia and the South Sandwich Islands,1,GS,ajout manuel
+Kiribati,1,KI,ajout manuel
+Antarctica,1,AQ,ajout manuel
+El Salvador,1,SV,ajout manuel
+Cape Verde,1,CV,ajout manuel
+Benin,1,BJ,ajout manuel
+Somalia,1,SO,ajout manuel
+Mozambique,1,MZ,ajout manuel
+Cook Islands,1,CK,ajout manuel
+Liberia,1,LR,ajout manuel
+Vatican,1,VA,ajout manuel
+Gabon,1,GA,ajout manuel
