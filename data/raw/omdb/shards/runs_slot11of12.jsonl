@@ -1,0 +1,1 @@
+{"ok": 1000, "absent": 0, "failed": 0, "started_at": "2026-12-16T12:12:28", "ended_at": "2026-12-16T12:21:00", "max_requests": 1000, "requests": 1000, "requested": 1000, "stop": "--max-requests atteint (1000 requêtes)", "stored": 1000, "remaining": 1063, "slot": 11, "slots": 12, "user": 4, "key": "OMDB_API_KEY_2", "targets": "ffaf7f08a52c"}
