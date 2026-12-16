@@ -1,0 +1,7 @@
+colonne,source,exemple
+genres,imdb,"Adventure,Drama,History"
+countries,kaggle,"[{'iso_3166_1': 'IT', 'name': 'Italy'}]"
+countries,tmdb,"[""US""]"
+production_companies,kaggle,"[{'name': 'Italia Film', 'id': 14962}]"
+production_companies,tmdb,"[""Konrad Pictures"", ""Miramax""]"
+director,imdb,Giovanni Pastrone

@@ -71,7 +71,7 @@ pytest
 
 ## Règles de travail
 
-- Une branche par membre (`p1-metier`, `p2-donnees`, `p3-preparation`, `p4-analyse`, `p5-clustering`), fusion dans `main` par pull request.
+- Une branche par membre (`p1-metier`, `p2-data`, `p3-preparation`, `p4-analyse`, `p5-clustering`), fusion dans `main` par pull request.
 - On ne modifie jamais `data/raw/` à la main ; le nettoyage est reproductible dans `03_data_preparation`.
 - `class` se calcule uniquement avec `movies.target` ; les noms de colonnes viennent de `movies.schema`.
 - Aucune clé d'API dans le code ni dans git (`.env`).
