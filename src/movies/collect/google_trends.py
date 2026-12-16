@@ -18,6 +18,7 @@ TRENDS_START = pd.Timestamp("2004-01-01")
 MOVIES_CATEGORY = 34
 ANCHORS = ("film review", "trailer", "movie")
 MIN_ANCHOR = 2
+FILM_ATTEMPTS = 2
 COLUMNS = ["imdb_id", "query", "query_type", "anchor_used", "release_date",
            *[f"trends_vs_movie_{w}d" for w in WINDOWS],
            "trends_growth_7d_vs_90d", "trends_peak_day"]
@@ -76,7 +77,17 @@ class AnchorScales:
 
 def film_topic(client: TrendReq, title: str, year: int | None) -> str | None:
     years = {str(year + d) for d in (-1, 0, 1)} if year else set()
-    for suggestion in _retry(lambda: client.suggestions(title)):
+    polite_pause()
+    try:
+        suggestions = client.suggestions(title)
+    except TooManyRequestsError:
+        suggestions = _retry(lambda: client.suggestions(title))
+    except ResponseError as error:
+        print(f"\ntopic lookup failed for {title!r} (error {error.response.status_code}), using the plain title")
+        return None
+    except requests.RequestException:
+        suggestions = _retry(lambda: client.suggestions(title))
+    for suggestion in suggestions:
         kind = suggestion.get("type", "")
         if kind.endswith(" film") and (not years or kind.split(" ")[0] in years):
             return suggestion["mid"]
@@ -131,12 +142,15 @@ def main() -> int:
     eta = Eta("trends", len(todo))
     pauses = 0
     for n, film in enumerate(todo.itertuples(), 1):
-        while True:
+        for attempt in range(FILM_ATTEMPTS):
             try:
                 progress.add(film_row(client, scales, film.imdb_id, film.title, film.year, film.release_date))
                 pauses = 0
                 break
             except RuntimeError:
+                if attempt == FILM_ATTEMPTS - 1:
+                    print(f"\n{film.imdb_id} keeps failing: skipped for now, it will be retried next run")
+                    break
                 long_pause(pauses, eta)
                 pauses += 1
         eta.show(n)
