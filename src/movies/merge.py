@@ -1,4 +1,4 @@
-"""Merge IMDb, TMDB, Wikidata and Kaggle into one row per movie."""
+"""Merge IMDb, TMDB, Wikidata, Kaggle and OMDb into one row per movie."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ WIKIDATA_RAW_FILE = config.RAW / "wikidata" / "wikidata_20261213.csv"
 WIKIDATA_FILMS_FILE = config.INTERIM / "wikidata_films.csv"
 KAGGLE_FILE = config.RAW / "kaggle" / "kaggle_20261214.csv"
 KAGGLE_IMDB5000_FILE = config.RAW / "kaggle" / "kaggle_20261214_imdb5000.csv"
+OMDB_FILE = config.RAW / "omdb" / "omdb_20261216.csv"
 MERGED_FILE = config.MERGED_V0
 
 KEYS = {**KEY_COLUMNS, "kaggle_imdb5000": "movie_imdb_link"}
@@ -62,7 +63,36 @@ COLUMN_MAPS: dict[str, dict[str, str]] = {
         "imdb_score": "imdb_rating",
         "num_voted_users": "imdb_votes",
     },
+    "omdb": {
+        "Title": "title",
+        "Year": "year",
+        "Released": "release_date",
+        "Runtime": "runtime_min",
+        "Genre": "genres",
+        "Director": "director",
+        "Actors": "main_actors",
+        "Country": "countries",
+        "Rated": "content_rating",
+        "imdbRating": "imdb_rating",
+        "imdbVotes": "imdb_votes",
+        "Metascore": "metascore",
+        "rating_rotten_tomatoes": "rt_score",
+        "BoxOffice": "us_gross_usd",
+    },
 }
+
+OMDB_NUMBERS = {
+    "Year": r"^(\d{4})$",
+    "Runtime": r"^(\d+) min$",
+    "imdbRating": r"^(\d+(?:\.\d+)?)$",
+    "rating_imdb": r"^(\d+(?:\.\d+)?)/10$",
+    "imdbVotes": r"^([\d,]+)$",
+    "Metascore": r"^(\d+)$",
+    "rating_metacritic": r"^(\d+)/100$",
+    "rating_rotten_tomatoes": r"^(\d+)%$",
+    "BoxOffice": r"^\$([\d,]+)$",
+}
+OMDB_DATES = {"Released": "%d %b %Y", "DVD": "%d %b %Y"}
 
 KEEP_FIRST_DUPLICATE = {"kaggle", "kaggle_imdb5000"}
 
@@ -156,6 +186,18 @@ def wikidata_revenues(raw: pd.DataFrame) -> pd.DataFrame:
     return best.pivot(index="imdb_id", columns="column", values="amount").reset_index()
 
 
+def convert_omdb(raw: pd.DataFrame) -> pd.DataFrame:
+    converted = raw.copy()
+    for column, pattern in OMDB_NUMBERS.items():
+        digits = converted[column].str.extract(pattern, expand=False).str.replace(",", "", regex=False)
+        numbers = pd.to_numeric(digits, errors="coerce")
+        converted[column] = numbers if "." in pattern else numbers.astype("Int64")
+    for column, date_format in OMDB_DATES.items():
+        dates = pd.to_datetime(converted[column], format=date_format, errors="coerce")
+        converted[column] = dates.dt.strftime("%Y-%m-%d")
+    return converted
+
+
 def _first_filled(merged: pd.DataFrame, columns: list[str], positive: bool) -> pd.Series:
     result = pd.Series(pd.NA, index=merged.index, dtype="object")
     for column in columns:
@@ -167,8 +209,8 @@ def _first_filled(merged: pd.DataFrame, columns: list[str], positive: bool) -> p
 
 
 def combine_duplicates(merged: pd.DataFrame) -> pd.DataFrame:
-    runtime = _first_filled(merged, RUNTIME_ORDER, positive=True)
-    release_date = _first_filled(merged, RELEASE_DATE_ORDER, positive=False)
+    runtime = _first_filled(merged, RUNTIME_ORDER + ["runtime_min__omdb"], positive=True)
+    release_date = _first_filled(merged, RELEASE_DATE_ORDER + ["release_date__omdb"], positive=False)
     merged.insert(merged.columns.get_loc("runtime_min__imdb"), "runtime_min", runtime)
     merged.insert(merged.columns.get_loc("year__imdb") + 1, "release_date", release_date)
     return merged.drop(columns=RUNTIME_ORDER + RELEASE_DATE_ORDER)
@@ -196,6 +238,7 @@ def build_merged() -> pd.DataFrame:
         "wikidata": stage_source(films.merge(revenues, on="imdb_id", how="left"), "wikidata"),
         "kaggle": stage_source(read_csv(KAGGLE_FILE, dtype=str), "kaggle"),
         "kaggle_imdb5000": stage_source(read_csv(KAGGLE_IMDB5000_FILE, dtype=str), "kaggle_imdb5000"),
+        "omdb": stage_source(convert_omdb(read_csv(OMDB_FILE, dtype=str)), "omdb"),
     }
 
     keep = _ids_with_amount(staged) & set(staged["imdb"]["imdb_id"])
