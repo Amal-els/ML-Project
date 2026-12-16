@@ -183,7 +183,7 @@ Les codes **sans équivalent clair** deviennent vides plutôt que d'être devin�
 | `year` | IMDb | l'année de la **première projection** du film, n'importe où dans le monde (souvent un festival ou le pays d'origine) |
 | `release_date` | fusion de P2 (TMDB en priorité) | une date complète (jour, mois, année), le plus souvent la **sortie commerciale** en salle |
 
-On s'attendrait à ce que l'année de `release_date` soit égale à `year`. C'est le cas pour 92 % des films, mais pas pour **1 827 films (8,0 %)**.
+On s'attendrait à ce que l'année de `release_date` soit égale à `year`. C'est le cas pour 92 % des films, mais pas pour **1 817 films (7,9 %)**. Les 10 films sans `release_date` ne sont pas comptés.
 
 **Pourquoi il y a un écart.**
 
@@ -407,7 +407,7 @@ Effet de chaque règle (journal `reports/cleaning_log.csv`). Les règles B, C, D
 | OMDb : pays en codes ISO (décision 9) | 25 659 films dans la v0 ; 0 nom non converti | `26_pays_omdb_codes_iso.csv` |
 | Films datés seulement par OMDb retirés (décision 9) | 2 films | `cleaning_log.csv` |
 | Classification regroupée en 5 groupes (décision 10) | 1 675 valeurs dans la v0 ; 20 films de la période deviennent vides | `28_classification_regroupement.csv` |
-| Écart entre `year` et `release_date` (décision 11) | aucune (documenté) ; 1 827 films concernés | `29_ecart_annee_date_sortie.csv`, `30_ecart_annee_date_extremes.csv` |
+| Écart entre `year` et `release_date` (décision 11) | aucune (documenté) ; 1 817 films concernés | `29_ecart_annee_date_sortie.csv`, `30_ecart_annee_date_extremes.csv` |
 
 Tests complémentaires du 15/12 (justifications ; ils ont conduit aux décisions du 16/12 sur D, E, la durée et la méthode d'imputation) :
 
@@ -423,7 +423,7 @@ Tests complémentaires du 15/12 (justifications ; ils ont conduit aux décisions
 
 ## Contrôle final de qualité (16/12/2026, après les décisions 10 et 11)
 
-Question posée : le dataset propre est-il vraiment propre, ou reste-t-il du travail ? Contrôle mené sur `movies_clean.csv` (22 922 films × 58 colonnes).
+Question posée : le dataset propre est-il vraiment propre, ou reste-t-il du travail ? Contrôle mené sur `movies_clean.csv` (22 922 films × 58 colonnes). Il est **rejouable** : la section 13 du notebook relit le fichier écrit, refait chaque contrôle et s'arrête si l'un échoue. Résultats : `31_controle_final_qualite.csv` (statut `ok` = contrôle réussi, `info` = chiffre de référence, `limite connue` = compté, pas corrigé).
 
 **Verdict : propre.** Aucune erreur restante à corriger. Les limites ci-dessous sont connues et assumées. Le vrai gain possible est ailleurs : ajouter des variables connues avant la sortie.
 
@@ -470,7 +470,7 @@ Données déjà disponibles qui pourraient le compléter :
 | --- | --- |
 | Dataset propre, version finale avec OMDb (v1 = première livraison, sans OMDb) | `data/processed/movies_clean.csv` |
 | Journal de chaque opération (raison, valeurs modifiées) | `reports/cleaning_log.csv` |
-| Tableaux de l'audit et des règles (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil, recettes Wikidata, durées, 1er janvier, règles A à G, représentativité, tests complémentaires, pays OMDb, classification, écart année / date) | `reports/tables/preparation/01_…csv` à `30_…csv` |
+| Tableaux de l'audit et des règles (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil, recettes Wikidata, durées, 1er janvier, règles A à G, représentativité, tests complémentaires, pays OMDb, classification, écart année / date, contrôle final) | `reports/tables/preparation/01_…csv` à `31_…csv` |
 | Figures | `reports/figures/preparation/` |
 | Code exécutable | `notebooks/03_data_preparation.ipynb`, `src/movies/cleaning.py` |
 
