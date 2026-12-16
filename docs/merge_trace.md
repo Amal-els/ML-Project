@@ -5,11 +5,11 @@ Ce document décrit tout ce que fait la fusion des sources de données sur les f
 | | |
 | --- | --- |
 | Responsable | P2 (compréhension des données et fusion) |
-| Date | 2026-12-14 |
+| Date | 2026-12-14, OMDb ajouté le 2026-12-16 |
 | Code | `src/movies/merge.py` |
 | Commande | `python -m movies.merge` (quelques secondes) |
-| Fichier produit | `data/interim/movies_merged_v0.csv` (31 Mo) |
-| Résultat | **25 758 films, 95 colonnes**, une ligne par film, aucun doublon |
+| Fichier produit | `data/interim/movies_merged_v0.csv` (50 Mo) |
+| Résultat | **25 758 films, 127 colonnes**, une ligne par film, aucun doublon |
 
 Les fichiers d'entrée ne sont **jamais modifiés** : ils sont lus, puis tout le travail se fait en mémoire et seul le fichier fusionné est écrit. Cela a été vérifié en comparant l'empreinte (MD5) de chaque fichier d'entrée avant et après l'exécution.
 
@@ -27,8 +27,9 @@ Le fichier fusionné ne résout **pas** les désaccords entre sources (par exemp
 | Wikidata, version brute (un montant par ligne) | P5 | `data/raw/wikidata/wikidata_20261213.csv` | 16 261 | 26 | `imdb_id` | `__wikidata` (3 colonnes de recettes, voir section 4) |
 | The Movies Dataset (Kaggle, copie de TMDB de 2017) | P1 | `data/raw/kaggle/kaggle_20261214.csv` | 45 466 | 24 | `imdb_id` | `__kaggle` |
 | IMDB 5000 Movie Dataset (Kaggle, pages IMDb de 2016) | P1 | `data/raw/kaggle/kaggle_20261214_imdb5000.csv` | 5 043 | 28 | `movie_imdb_link` (une adresse web IMDb) | `__kaggle_imdb5000` |
+| OMDb (API) | P4 | `data/raw/omdb/omdb_20261216.csv` | 25 749 | 32 | `imdb_id` | `__omdb` |
 
-**Source absente** : OMDb (P4) n'a pas encore été livrée. La fusion pourra l'ajouter quand le fichier sera disponible.
+OMDb a été interrogée avec la liste exacte des films de la version précédente du fichier fusionné : elle n'ajoute donc aucun film, seulement des colonnes.
 
 **Le suffixe** indique de quelle source vient chaque colonne : `budget_usd__tmdb` est le budget selon TMDB, `budget_usd__kaggle` le budget selon The Movies Dataset.
 
@@ -37,14 +38,15 @@ Le fichier fusionné ne résout **pas** les désaccords entre sources (par exemp
 ## 2. Déroulement
 
 ```
- IMDb       TMDB      Wikidata      The Movies Dataset   IMDB 5000 Movie Dataset
-   │          │       (2 fichiers)       (Kaggle)               (Kaggle)
-   ▼          ▼          ▼                  ▼                       ▼
+ IMDb    TMDB    Wikidata     The Movies Dataset  IMDB 5000 Movie Dataset   OMDb
+   │       │    (2 fichiers)       (Kaggle)              (Kaggle)             │
+   ▼       ▼        ▼                 ▼                     ▼                 ▼
  ┌───────────────────────────────────────────────────────────────────────┐
  │ 1. Identifiant IMDb normalisé (format tt + 7 chiffres) → imdb_id       │
  │ 2. Lignes sans identifiant IMDb exploitable retirées                    │
  │ 3. Doublons retirés (Kaggle : on garde la première ligne)               │
  │ 4. Colonnes renommées avec les noms communs de l'équipe                 │
+ │    (OMDb : textes convertis en nombres et en dates, section 5.1)        │
  │ 5. Suffixe de la source ajouté à chaque colonne                         │
  └───────────────────────────────────────────────────────────────────────┘
                                     ▼
@@ -57,7 +59,7 @@ Le fichier fusionné ne résout **pas** les désaccords entre sources (par exemp
                                     ▼
           9. Combinaison des colonnes en double (section 7)
                                     ▼
-             data/interim/movies_merged_v0.csv : 25 758 films × 95 colonnes
+             data/interim/movies_merged_v0.csv : 25 758 films × 127 colonnes
 ```
 
 ---
@@ -73,6 +75,7 @@ Le fichier fusionné ne résout **pas** les désaccords entre sources (par exemp
 | Wikidata (une ligne par film) | 10 498 | 0 | 0 | 10 498 |
 | The Movies Dataset (Kaggle) | 45 466 | 20 | 30 | 45 416 |
 | IMDB 5000 Movie Dataset (Kaggle) | 5 043 | 0 | 124 | 4 919 |
+| OMDb | 25 749 | 0 | 0 | 25 749 |
 
 - **Lignes sans identifiant** : elles ne peuvent pas être reliées aux autres sources. Parmi les 20 lignes de The Movies Dataset figurent 3 lignes « décalées » (un retour à la ligne dans le résumé a fait glisser les valeurs d'une colonne : l'identifiant contient `0` et le budget contient un chemin d'image).
 - **Doublons** (Kaggle uniquement) : le même film apparaît deux fois avec des valeurs identiques, sauf parfois le nombre de votes. La première ligne est gardée, comme le recommande la fiche de source de P1. Pour IMDb, TMDB et Wikidata, un doublon arrêterait la fusion avec une erreur ; il n'y en a aucun.
@@ -89,6 +92,8 @@ Un film est gardé si **les deux conditions** sont remplies :
 | Wikidata | Un budget en dollars, ou une des trois recettes en dollars (monde, États-Unis, non précisé) |
 | The Movies Dataset (Kaggle) | Budget > 0 ou recettes > 0. Ici, `0` signifie « inconnu » (80 % des budgets valent 0). |
 | IMDB 5000 Movie Dataset (Kaggle) | Budget > 0 ou recettes aux États-Unis > 0 |
+
+OMDb ne compte pas pour cette condition : elle ne fournit ni budget ni recettes mondiales.
 
 **Condition 2 : le titre est de type `movie` sur IMDb.** Les courts métrages, téléfilms, vidéos, épisodes, séries, jeux vidéo et identifiants inconnus d'IMDb sont exclus.
 
@@ -118,13 +123,15 @@ Exemples d'exclusions : *The Lego Movie 4D: A New Adventure* (court métrage), *
 | The Movies Dataset (Kaggle) | 15 111 |
 | Wikidata | 7 682 |
 | IMDB 5000 Movie Dataset (Kaggle) | 4 704 |
+| OMDb | 25 749 (9 films absents d'OMDb) |
 
 | Nombre de sources par film (IMDb compris) | Films |
 | --- | --- |
-| 2 | 11 193 |
-| 3 | 8 678 |
-| 4 | 3 879 |
-| 5 | 2 008 |
+| 2 | 9 |
+| 3 | 11 184 |
+| 4 | 8 678 |
+| 5 | 3 879 |
+| 6 | 2 008 |
 
 **13 002 films** ont à la fois un budget et des recettes (en dollars, mondiales, États-Unis ou non précisées) dans au moins une source, sans compter IMDB 5000 Movie Dataset.
 
@@ -178,14 +185,39 @@ Quand une colonne correspond à un nom commun défini par l'équipe (dans `src/m
 | IMDB 5000 Movie Dataset (Kaggle) | `country`, `director_name` | `countries`, `director` |
 | IMDB 5000 Movie Dataset (Kaggle) | `gross` | `us_gross_usd` (recettes aux États-Unis seulement) |
 | IMDB 5000 Movie Dataset (Kaggle) | `imdb_score`, `num_voted_users` | `imdb_rating`, `imdb_votes` |
+| OMDb | `Title`, `Year`, `Released`, `Runtime` | `title`, `year`, `release_date`, `runtime_min` |
+| OMDb | `Genre`, `Director`, `Actors`, `Country` | `genres`, `director`, `main_actors`, `countries` |
+| OMDb | `Rated` | `content_rating` |
+| OMDb | `imdbRating`, `imdbVotes`, `Metascore`, `rating_rotten_tomatoes` | `imdb_rating`, `imdb_votes`, `metascore`, `rt_score` |
+| OMDb | `BoxOffice` | `us_gross_usd` (recettes aux États-Unis seulement) |
 
 Wikidata (une ligne par film) utilise déjà les noms communs : aucun renommage.
 
-Les correspondances de The Movies Dataset et d'IMDB 5000 Movie Dataset sont celles proposées par P1 dans `data/raw/kaggle/SOURCE.md`.
+Les correspondances de The Movies Dataset et d'IMDB 5000 Movie Dataset sont celles proposées par P1 dans `data/raw/kaggle/SOURCE.md`. Celles d'OMDb sont celles de P4 (`RAW_TO_CANONICAL` dans `src/movies/collect/omdb.py`). Les 18 autres colonnes d'OMDb gardent leur nom d'origine : les 32 colonnes sont toutes conservées.
+
+### 5.1 Conversion des valeurs OMDb
+
+OMDb renvoie tout en texte. La fusion convertit 11 colonnes ; une valeur qui ne suit pas le format attendu devient vide.
+
+| Colonne (nom d'origine) | Texte reçu | Valeur dans le fichier fusionné | Valeurs perdues |
+| --- | --- | --- | --- |
+| `Year` | `1994` | 1994 | 0 |
+| `Runtime` | `142 min` | 142 | 1 (*Trap*, tt1494828 : `59S min`) |
+| `Released` | `14 Oct 1994` | 1994-10-14 | 0 |
+| `DVD` | `22 Feb 2000` | 2000-02-22 | 0 |
+| `imdbRating` | `9.3` | 9.3 | 0 |
+| `rating_imdb` | `9.3/10` | 9.3 | 0 |
+| `imdbVotes` | `3,273,486` | 3273486 | 0 |
+| `Metascore` | `82` | 82 | 0 |
+| `rating_metacritic` | `82/100` | 82 | 0 |
+| `rating_rotten_tomatoes` | `89%` | 89 | 0 |
+| `BoxOffice` | `$28,767,189` | 28767189 | 0 |
+
+Les autres colonnes (listes séparées par `, `, `Awards`, `Ratings` en JSON…) restent telles que reçues.
 
 ---
 
-## 6. Colonnes supprimées (28)
+## 6. Colonnes supprimées (28, aucune d'OMDb)
 
 Toutes ces colonnes restent disponibles dans les fichiers d'entrée. Pour en remettre une, il suffit de retirer sa ligne de la liste `DROP_COLUMNS` dans `src/movies/merge.py` et de relancer la commande.
 
@@ -246,8 +278,10 @@ Pour deux informations, une seule colonne est créée en prenant la première va
 
 | Nouvelle colonne | Ordre des sources | Colonnes d'origine supprimées | Films remplis |
 | --- | --- | --- | --- |
-| `runtime_min` | IMDb → TMDB → The Movies Dataset → IMDB 5000 Movie Dataset | `runtime_min__imdb`, `runtime_min__tmdb`, `runtime_min__kaggle`, `runtime_min__kaggle_imdb5000` | 99,3 % |
-| `release_date` | TMDB → Wikidata → The Movies Dataset | `release_date__tmdb`, `release_date__wikidata`, `release_date__kaggle` | 99,4 % |
+| `runtime_min` | IMDb → TMDB → The Movies Dataset → IMDB 5000 Movie Dataset → OMDb | `runtime_min__imdb`, `runtime_min__tmdb`, `runtime_min__kaggle`, `runtime_min__kaggle_imdb5000` | 99,3 % |
+| `release_date` | TMDB → Wikidata → The Movies Dataset → OMDb | `release_date__tmdb`, `release_date__wikidata`, `release_date__kaggle` | 99,96 % |
+
+OMDb est en dernier : elle ne remplit que les films vides dans toutes les autres sources (141 dates de sortie et 2 durées), sans changer aucune valeur existante. Ses colonnes `runtime_min__omdb` et `release_date__omdb` sont gardées.
 
 Pour la durée, une valeur `0` (qui signifie « inconnue » chez TMDB et Kaggle) n'est jamais utilisée.
 
@@ -255,7 +289,7 @@ Accord entre IMDb et TMDB sur la durée : identique pour 71 % des films, à 5 mi
 
 ---
 
-## 8. Colonnes du fichier fusionné (95)
+## 8. Colonnes du fichier fusionné (127)
 
 ⏱ = valeur connue seulement **après** la sortie du film : elle ne peut pas servir à prédire le succès (fuite de données), mais reste utile pour l'analyse descriptive.
 
@@ -268,7 +302,7 @@ Accord entre IMDb et TMDB sur la durée : identique pour 71 % des films, à 5 mi
 | `original_title__imdb` | Titre dans la langue d'origine | 100 % |
 | `isAdult__imdb` | 1 si film pour adultes | 100 % |
 | `year__imdb` | Année de sortie | 99,9 % |
-| `release_date` | Date de sortie (combinée, section 7) | 99,4 % |
+| `release_date` | Date de sortie (combinée, section 7) | 99,96 % |
 | `runtime_min` | Durée en minutes (combinée, section 7) | 99,3 % |
 | `genres__imdb` | Jusqu'à 3 genres, séparés par des virgules | 99,6 % |
 
@@ -379,6 +413,40 @@ Les identifiants des réalisateurs et scénaristes sont gardés en plus des noms
 | `actor_1_facebook_likes__kaggle_imdb5000`, `actor_2_…`, `actor_3_…` | ⏱ « J'aime » Facebook des 3 acteurs principaux | 18,2 % |
 | `cast_total_facebook_likes__kaggle_imdb5000` | ⏱ « J'aime » Facebook de toute la distribution | 18,3 % |
 
+### OMDb
+
+| Colonne | Contenu | Remplie |
+| --- | --- | --- |
+| `imdb_id_omdb__omdb` | Identifiant renvoyé par OMDb (toujours égal à `imdb_id`) | 100 % |
+| `title__omdb` | Titre anglais | 100 % |
+| `year__omdb` | Année de sortie | 100 % |
+| `release_date__omdb` | Date de sortie (AAAA-MM-JJ) | 98,4 % |
+| `runtime_min__omdb` | Durée en minutes | 97,6 % |
+| `content_rating__omdb` | Classification d'âge (`R`, `PG-13`, `Not Rated`…) | 71,9 % |
+| `genres__omdb` | Genres, séparés par `, ` | 99,5 % |
+| `director__omdb` | Réalisateurs | 99,6 % |
+| `Writer__omdb` | Scénaristes | 96,2 % |
+| `main_actors__omdb` | 3 acteurs principaux en général | 98,8 % |
+| `Plot__omdb` | Résumé court | 97,4 % |
+| `Language__omdb` | Langues en toutes lettres (`English`) | 99,1 % |
+| `countries__omdb` | Pays en toutes lettres (`United States`) | 99,6 % |
+| `Awards__omdb` | ⏱ Résumé des prix (`Won 3 Oscars. 31 wins & 31 nominations total`) | 69,8 % |
+| `Poster__omdb` | Adresse de l'affiche | 98,8 % |
+| `Ratings__omdb` | ⏱ Notes des 3 sites, texte JSON tel que reçu | 100 % |
+| `imdb_rating__omdb` | ⏱ Note IMDb (0–10), au jour de la collecte | 95,2 % |
+| `rating_imdb__omdb` | ⏱ Même valeur que `imdb_rating__omdb` | 95,2 % |
+| `imdb_votes__omdb` | ⏱ Votes IMDb, au jour de la collecte | 96,9 % |
+| `rt_score__omdb` | ⏱ Rotten Tomatoes (0–100) | 59,8 % |
+| `metascore__omdb` | ⏱ Metacritic (0–100) | 47,6 % |
+| `rating_metacritic__omdb` | ⏱ Même valeur que `metascore__omdb` | 47,6 % |
+| `us_gross_usd__omdb` | ⏱ Recettes **aux États-Unis seulement** | 51,4 % |
+| `Type__omdb` | `movie` (un seul `episode`) | 100 % |
+| `DVD__omdb` | Date de sortie en DVD | 0,9 % |
+| `Production__omdb` | Société de production | 0,9 % |
+| `Website__omdb` | Site officiel | 0,0 % |
+| `Episode__omdb`, `Season__omdb`, `seriesID__omdb` | Champs de série, remplis pour 1 seul titre | 0,0 % |
+| `collected_at__omdb` | Date et heure de la collecte | 100 % |
+
 ### Présence dans les sources
 
 | Colonne | Contenu | Remplie |
@@ -387,7 +455,8 @@ Les identifiants des réalisateurs et scénaristes sont gardés en plus des noms
 | `in_wikidata` | Le film est dans Wikidata | 100 % |
 | `in_kaggle` | Le film est dans The Movies Dataset (Kaggle) | 100 % |
 | `in_kaggle_imdb5000` | Le film est dans IMDB 5000 Movie Dataset (Kaggle) | 100 % |
-| `n_sources` | Nombre de sources contenant le film, IMDb compris (2 à 5) | 100 % |
+| `in_omdb` | Le film est dans OMDb | 100 % |
+| `n_sources` | Nombre de sources contenant le film, IMDb compris (2 à 6) | 100 % |
 
 ---
 
@@ -402,7 +471,10 @@ Les identifiants des réalisateurs et scénaristes sont gardés en plus des noms
 | **Formats de listes différents** | Virgules (IMDb), `\|` (noms IMDb, Wikidata, IMDB 5000 Movie Dataset), listes JSON (TMDB), listes Python (The Movies Dataset). |
 | **Durée en texte mixte** | `runtime_min` contient `142` ou `142.0` selon la source qui l'a fournie. |
 | **Colonnes ⏱** | À retirer des variables explicatives avant l'entraînement. |
-| **OMDb (P4)** | Pas encore livrée ; à ajouter à la fusion. |
+| **OMDb : recettes aux États-Unis seulement** | `us_gross_usd__omdb` ne doit pas servir à calculer `class`. |
+| **OMDb : classification d'âge** | `Not Rated`, `Unrated` (3 601 films) signifient « pas de classification » : valeurs manquantes déguisées. |
+| **OMDb : colonnes presque vides ou en double** | `Website`, `Production`, `DVD`, `Episode`, `Season`, `seriesID` presque vides ; `rating_imdb` = `imdb_rating`, `rating_metacritic` = `metascore`. Gardées à la demande de P2, à supprimer au nettoyage. |
+| **OMDb : `Awards` en texte libre** | À découper en nombre de prix et de nominations (détail des formats dans `data/raw/omdb/SOURCE.md`). |
 
 ---
 
