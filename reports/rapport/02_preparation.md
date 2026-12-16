@@ -131,44 +131,92 @@ OMDb a été collectée pour les 25 758 films de la v0 (25 749 trouvés) et ajou
 
 ### 10. Classification d'âge : 5 groupes (validé par P3 le 16/12)
 
-- **Problème** : OMDb mélange plusieurs systèmes de classification. Dans le dataset propre, `content_rating` avait **25 codes différents** (28 dans la v0) : cinéma américain (R, PG-13, PG, G, NC-17), télévision américaine (TV-MA, TV-14, TV-PG, TV-G, TV-Y…), Amazon (13+, 16+, 18+), anciens codes (X, M, Approved) et même des codes de jeux vidéo (E, E10+, AO). Un même public est donc écrit de plusieurs façons (TV-MA et R désignent tous deux les films réservés aux adultes), et 18 codes ont moins de 40 films. Encodé tel quel (une indicatrice par code), cela donnerait des colonnes presque vides et séparerait des films du même public.
-- **Règle retenue** : chaque code va dans le groupe du **système du cinéma américain** de même tranche d'âge : **G** (tous publics), **PG**, **PG-13**, **R**, **NC-17** (adultes seulement). Un code **sans équivalent clair** devient vide : *Approved* et *Passed* (ancien code de censure d'avant 1968, sans tranche d'âge), *M* (ambigu : code américain de 1968-1970 ou code australien), *E*, *E10+* (jeux vidéo), *III* (Hong Kong), *Open*, *MA-13*.
+**Le point de départ.** `content_rating` est la classification d'âge d'un film : elle dit à quel public il est autorisé (« R » : interdit aux moins de 17 ans non accompagnés). Elle vient d'OMDb, qui mélange plusieurs systèmes, car un film peut avoir été classé pour le cinéma, la télévision ou une plateforme. Le dataset propre avait **25 codes différents** (28 dans la v0) :
 
-  | Groupe | Codes regroupés | Films (dataset propre) | Taux de succès (films avec `class`) |
-  | --- | --- | --- | --- |
-  | G | G, TV-G, TV-Y, TV-Y7, TV-Y7-FV | 355 | 49,0 % (198 films) |
-  | PG | PG, TV-PG (et GP, M/PG, anciens noms de PG, dans la v0) | 2 047 | 47,0 % (1 363) |
-  | PG-13 | PG-13, TV-14, 13+ | 3 522 | 48,0 % (2 396) |
-  | R | R, TV-MA, 16+, 18+, MA-17 | 6 879 | 37,3 % (4 043) |
-  | NC-17 | NC-17, X (devenu NC-17 en 1990), AO | 41 | 50,0 % (22) |
-  | vide | Approved, M, E10+, E, III, Open, MA-13 | 20 films de plus | — |
+| Système | Codes |
+| --- | --- |
+| Cinéma américain (MPAA) | G, PG, PG-13, R, NC-17 |
+| Télévision américaine | TV-G, TV-Y, TV-Y7, TV-PG, TV-14, TV-MA… |
+| Amazon | 13+, 16+, 18+ |
+| Anciens codes | X, M, Approved, Passed, GP, M/PG, MA-13, MA-17 |
+| Jeux vidéo (erreurs de saisie) | E, E10+, AO |
+| Autres | III (Hong Kong), Open |
 
-- **Effet** : 1 675 valeurs recodées dans la v0 (surtout *Approved* et *Passed*, des films d'avant 1980) ; dans le dataset propre, environ 1 700 films changent de code (ex. TV-MA -> R) et **20 seulement** deviennent vides (`content_rating` renseigné : 12 844 films au lieu de 12 864). Le code d'origine reste dans la v0 (`content_rating__omdb`).
-- **Observation pour P4** : les films classés R réussissent moins souvent (37,3 %) que les autres groupes (47 à 50 %).
-- **Limite** : l'équivalence entre systèmes est approximative (TV-14 correspond à 14 ans, PG-13 à 13 ans). Elle ne concerne que 7 % des films classés : 93 % ont déjà un code du cinéma américain.
-- Traces : `28_classification_regroupement.csv` (chaque code d'origine, son système, son groupe, ses films et son taux de succès), notebook sections 0 et 5.
+**Pourquoi c'était un problème.**
+
+1. **Un même public est écrit de plusieurs façons.** « R » (cinéma), « TV-MA » (télé) et « 18+ » (Amazon) désignent tous des films pour adultes. Pour un algorithme, ce sont 3 catégories sans rapport : il ne voit pas que ces films visent le même public.
+2. **Beaucoup de codes sont presque vides.** 18 codes ont moins de 40 films, certains un seul. Encodée en indicatrices 0/1 (une colonne par code) par P4 et P5, la variable aurait donné 25 colonnes presque toujours à 0, sans assez de films pour conclure.
+
+**Ce qu'on a fait.** On garde les **5 groupes du cinéma américain** et on range chaque autre code dans le groupe de même tranche d'âge :
+
+| Groupe | Public | Codes rangés dedans | Films (dataset propre) | Taux de succès (films avec `class`) |
+| --- | --- | --- | --- | --- |
+| **G** | tout public | G, TV-G, TV-Y, TV-Y7, TV-Y7-FV | 355 | 49,0 % (198 films) |
+| **PG** | accord parental conseillé | PG, TV-PG (et GP, M/PG, anciens noms de PG, dans la v0) | 2 047 | 47,0 % (1 363) |
+| **PG-13** | plus de 13 ans | PG-13, TV-14, 13+ | 3 522 | 48,0 % (2 396) |
+| **R** | adultes (moins de 17 ans accompagnés) | R, TV-MA, 16+, 18+, MA-17 | 6 879 | 37,3 % (4 043) |
+| **NC-17** | adultes seulement | NC-17, X (son ancien nom, jusqu'en 1990), AO | 41 | 50,0 % (22) |
+| vide | — | Approved, Passed, M, E, E10+, III, Open, MA-13 | 20 films de plus | — |
+
+Les codes **sans équivalent clair** deviennent vides plutôt que d'être devinés : *Approved* et *Passed* sont d'anciennes autorisations de censure (avant 1968) sans tranche d'âge ; *M* a un sens différent selon le pays (code américain de 1968-1970 ou code australien) ; *E*, *E10+* sont des codes de jeux vidéo ; *III*, *Open* et *MA-13* n'ont pas de correspondance sûre.
+
+**Comment, concrètement.**
+
+- Notebook section 0 (paramètres) : une table de correspondance `CONTENT_RATING_GROUP` (code -> système, groupe), par exemple `"TV-MA" -> "R"`, `"13+" -> "PG-13"`.
+- Notebook section 5 : chaque valeur de `content_rating` est remplacée par son groupe, juste après « Not Rated » / « Unrated » -> vide (décision 9).
+- **Sécurité** : si un code absent de la table apparaît (nouvelle collecte), le notebook s'arrête avec une erreur au lieu de le laisser passer. C'est ainsi que GP, M/PG et Passed, présents seulement dans la v0, ont été repérés et ajoutés.
+- **Traçabilité** : le code d'origine reste dans la v0 (`content_rating__omdb`) ; le tableau `28_classification_regroupement.csv` donne pour chaque code d'origine son système, son groupe, ses films et son taux de succès ; l'opération est dans `cleaning_log.csv`.
+
+**Le résultat.**
+
+- 25 codes -> 5 groupes bien remplis. 1 675 valeurs recodées dans la v0 (surtout *Approved* et *Passed*, des films d'avant 1980) ; dans le dataset propre, environ 1 700 films changent de code (ex. TV-MA -> R) et **20 seulement** deviennent vides (`content_rating` renseigné : 12 844 films au lieu de 12 864).
+- 93 % des films classés n'ont pas changé : ils avaient déjà un code du cinéma américain.
+- **Observation pour P4** : les films classés **R** réussissent nettement moins souvent (37,3 %) que les autres groupes (47 à 50 %).
+- **Limite** : l'équivalence entre systèmes est approximative (TV-14 correspond à 14 ans, PG-13 à 13 ans). Elle ne concerne que 7 % des films classés.
 
 ### 11. Écart entre l'année et la date de sortie : documenté, pas corrigé (validé par P3 le 16/12)
 
-- **Constat** : pour **1 827 films (8,0 %)**, `year` et l'année de `release_date` diffèrent. Les deux colonnes ne mesurent pas la même chose : `year` vient d'IMDb et donne l'année de la **première projection** (souvent un festival ou le pays d'origine) ; `release_date` vient de la fusion de P2 (TMDB d'abord) et donne souvent la **sortie commerciale**, parfois dans un autre pays.
+**Le point de départ.** Deux colonnes parlent de la date d'un film :
 
-  | Écart (année de la date − `year`) | Films | Films avec `class` | Taux de succès |
-  | --- | --- | --- | --- |
-  | -2 ans ou moins | 55 | 8 | 75,0 % |
-  | -1 an | 132 | 20 | 50,0 % |
-  | 0 (même année) | 21 095 | 10 222 | 42,5 % |
-  | +1 an | 1 467 | 516 | 24,4 % |
-  | +2 ans | 116 | 37 | 37,8 % |
-  | +3 ans ou plus | 47 | 7 | 28,6 % |
+| Colonne | D'où elle vient | Ce qu'elle donne |
+| --- | --- | --- |
+| `year` | IMDb | l'année de la **première projection** du film, n'importe où dans le monde (souvent un festival ou le pays d'origine) |
+| `release_date` | fusion de P2 (TMDB en priorité) | une date complète (jour, mois, année), le plus souvent la **sortie commerciale** en salle |
 
-- **Cas typique : +1 an** (80 % des écarts). Le film est montré en festival une année et sort en salle l'année suivante : *Meek's Cutoff* (Venise 2010, sortie 2011), *The Family Fang* (Toronto 2015, sortie 2016), *Better Watch Out* (2016, sortie 2017). C'est normal, pas une erreur.
-- **Cas extrêmes** (13 films avec 7 ans d'écart ou plus, dont 3 avec `class`) : ressorties ou sorties tardives (*Miss Kim*, 1985, date 2021 ; *Solstice*, 1993, date 2018), versions remontées (*Kill Bill: The Whole Bloody Affair*, 2004, montrée en 2011), ou erreurs de saisie probables (*Indestructible: Afterlife*, 2018, date 2008). Liste : `30_ecart_annee_date_extremes.csv`.
-- **Décision : rien n'est corrigé.**
-  - `year` (IMDb) reste **la** référence pour l'année : période 1980–2024 et analyses par année. C'est la source la plus fiable et la plus complète.
-  - `release_month` vient de `release_date` : pour un film montré en festival, c'est donc le mois de la **sortie commerciale**, celui qui compte pour les recettes en salle. C'est le bon choix pour étudier la saisonnalité.
-  - Corriger les 13 cas extrêmes demanderait une vérification à la main de chaque film, pour un effet négligeable (0,06 % des films, 3 avec `class`).
-- **Observation pour P4** : les films sortis en salle un an après leur première projection réussissent beaucoup moins souvent (24,4 % contre 42,5 %). Un passage en festival sans sortie rapide signale souvent un film d'auteur ou un film qui a eu du mal à trouver un distributeur. Cet écart est connu avant la sortie : c'est une variable candidate pour le livrable 2 (non créée ici).
-- Traces : `29_ecart_annee_date_sortie.csv`, `30_ecart_annee_date_extremes.csv`, notebook section 11 bis.
+On s'attendrait à ce que l'année de `release_date` soit égale à `year`. C'est le cas pour 92 % des films, mais pas pour **1 827 films (8,0 %)**.
+
+**Pourquoi il y a un écart.**
+
+- **Cas normal, le plus fréquent (80 % des écarts, +1 an) : le festival.** Le film est montré en festival une année et sort en salle l'année suivante : *Meek's Cutoff* (Venise 2010, sortie en salle 2011), *The Family Fang* (Toronto 2015, sortie 2016), *Better Watch Out* (2016, sortie 2017). Ce n'est **pas une erreur** : les deux dates sont justes, elles ne mesurent pas la même chose.
+- **Cas rares : 13 films avec 7 ans d'écart ou plus** (dont 3 avec `class`) :
+  - ressorties ou sorties tardives : *Miss Kim* (1985, date 2021), *Solstice* (1993, date 2018) ;
+  - versions remontées : *Kill Bill: The Whole Bloody Affair* (2004, cette version montrée en 2011) ;
+  - erreurs de saisie probables : *Indestructible: Afterlife* (2018, date 2008).
+
+**Ce qu'on a fait : documenté, pas corrigé.** Chaque colonne est juste pour son usage :
+
+1. **`year` reste la référence pour l'année** : période 1980–2024 (décision 1) et analyses par année. IMDb est la source la plus fiable et la plus complète.
+2. **`release_month` vient de `release_date`**, donc de la sortie commerciale. C'est le bon mois pour étudier la saisonnalité : les recettes se font à la sortie en salle, pas au festival.
+3. **Les 13 cas extrêmes ne sont pas corrigés** : il faudrait vérifier chaque film à la main, pour un effet négligeable (0,06 % des films, 3 avec `class`).
+
+**Comment, concrètement.**
+
+- Notebook section 11 bis : pour chaque film, écart = année de `release_date` − `year`.
+- Nombre de films et taux de succès par écart : `29_ecart_annee_date_sortie.csv`.
+- Liste des 13 cas extrêmes : `30_ecart_annee_date_extremes.csv`.
+
+**Le résultat, et une découverte utile.**
+
+| Écart (année de la date − `year`) | Films | Films avec `class` | Taux de succès |
+| --- | --- | --- | --- |
+| -2 ans ou moins | 55 | 8 | 75,0 % |
+| -1 an | 132 | 20 | 50,0 % |
+| 0 (même année) | 21 095 | 10 222 | **42,5 %** |
+| +1 an (festival puis salle) | 1 467 | 516 | **24,4 %** |
+| +2 ans | 116 | 37 | 37,8 % |
+| +3 ans ou plus | 47 | 7 | 28,6 % |
+
+Les films sortis en salle un an après leur première projection **réussissent presque deux fois moins souvent**. Un film qui passe en festival sans sortir rapidement en salle est souvent un film d'auteur, ou un film qui a eu du mal à trouver un distributeur. L'écart est connu **avant** la sortie en salle : c'est une variable candidate pour le livrable 2 (piste pour P4, non créée ici). Les groupes négatifs (-1 an et moins) ont trop peu de films avec `class` (28) pour conclure.
 
 ## Contrôle qualité de la v1 : règles A à E (validées par P3 le 15/12/2026)
 
@@ -372,6 +420,49 @@ Tests complémentaires du 15/12 (justifications ; ils ont conduit aux décisions
 | Part de la durée expliquée par le genre (R²), durée par genres | `23_duree_part_expliquee.csv`, `24_duree_par_genres.csv` |
 | Vérification web des 7 films de moins de 40 min (fait à la main, pas par le notebook) | `25_verification_web_durees_moins_40min.csv` |
 | Vérification web de 3 scores Rotten Tomatoes à 0 (fait à la main, 16/12) | `27_verification_web_rt_score_zero.csv` |
+
+## Contrôle final de qualité (16/12/2026, après les décisions 10 et 11)
+
+Question posée : le dataset propre est-il vraiment propre, ou reste-t-il du travail ? Contrôle mené sur `movies_clean.csv` (22 922 films × 58 colonnes).
+
+**Verdict : propre.** Aucune erreur restante à corriger. Les limites ci-dessous sont connues et assumées. Le vrai gain possible est ailleurs : ajouter des variables connues avant la sortie.
+
+**1. Ce qui est vérifié et bon**
+
+| Contrôle | Résultat |
+| --- | --- |
+| Doublons (`imdb_id` ou lignes entières) | 0 |
+| Encodage | UTF-8 valide, 0 caractère cassé |
+| Dates | mois toujours cohérent avec la date ; les 1 239 dates au 1er janvier ont bien un mois vide (décision 5) ; 10 films sans date |
+| Cible | 10 810 films avec `class` : 4 505 succès (41,7 %), 6 305 échecs |
+| Montants | 0 budget égal aux recettes, 0 budget sous 10 000 $ (règles A à E appliquées) |
+| Manquants | sur les films avec `class`, aucune variable connue avant la sortie n'a plus de 26 % de vides (`content_rating`) |
+| Valeurs extrêmes | réelles, gardées : *Paranormal Activity* (ROI 12 945 : 15 000 $ de budget, 194 M$ de recettes), *The Blair Witch Project*, *Shoah* (566 min) |
+| Formats | une seule écriture par variable : pays en codes ISO (décision 9), classification en 5 groupes (décision 10) |
+
+**2. Limites connues (non corrigées)**
+
+- **Recettes très faibles pour un gros budget** : 221 films avec `class` ont moins de 100 000 $ de recettes pour plus de 1 M$ de budget. Ce sont le plus souvent des sorties limitées, donc de vrais échecs ; la règle E a déjà vidé les cas les plus clairs (films sans vraie sortie en salle). Une partie peut rester des erreurs de TMDB.
+- **ROI très élevés** : 237 films ont un ROI supérieur à 20 (34 au-dessus de 100). Les cas examinés sont de vrais succès de films à petit budget ; les valeurs artificielles (ROI pile 100 ou 1 000) sont déjà retirées (règle C).
+- **Écart année / date** pour 8 % des films (décision 11) : expliqué, pas une erreur.
+- **Pour P5** : budgets, recettes, ROI, votes et durée sont très asymétriques (quelques valeurs énormes). Le fichier garde les vraies unités (décision 7) ; passer ces variables au logarithme avant le K-means évite que quelques films dominent les distances.
+
+**3. Où il reste du travail possible : les variables connues avant la sortie**
+
+Les variables les plus riches du dataset sont connues seulement **après** la sortie (`LEAKAGE_COLUMNS` : notes et votes IMDb et TMDB, popularité, Metascore, Rotten Tomatoes, prix et nominations, en plus de recettes, ROI et `class`). Elles servent à l'analyse, mais sont interdites pour prédire `class` au livrable 2. Pour la prédiction, il reste : année, mois, durée, budget, genres, langue, pays, sociétés de production, réalisateur, classification d'âge, `in_collection`. C'est un socle limité.
+
+Données déjà disponibles qui pourraient le compléter :
+
+| Donnée | Où | État au 16/12 |
+| --- | --- | --- |
+| Vues Wikipedia avant la sortie (5 986 films) | `p2-data` | collectée, pas encore dans la fusion (v0) |
+| Bandes-annonces YouTube (date, vues, chaîne officielle) | `p2-data` | parts 2, 3 et 5 sur 5 collectées |
+| Google Trends | `p2-data` | collecte en cours |
+| Historique du réalisateur (succès passés) | `src/movies/track_record.py` (P2) | code prêt, pas appliqué |
+| Wikidata : suite, franchise, adaptation, grand studio | v0 | écartées par le seuil de 65 % (décision 3), mais renseignées pour 36 à 38 % des films avec `class` |
+| Écart festival / sortie en salle | `year` et `release_date` | calculable (décision 11) |
+
+**Décision** : le dataset est livré tel quel. Ces ajouts demandent d'abord que P2 les fusionne dans la v0 ; ils seraient ensuite nettoyés avec les mêmes règles et la même documentation. Sinon, ils sont cités comme **pistes d'amélioration** dans le rapport.
 
 ## Où trouver les traces
 
