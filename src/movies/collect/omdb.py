@@ -25,11 +25,18 @@ Usage :
     python -m movies.collect.omdb collect --max-requests 1000   # relançable chaque jour
     python -m movies.collect.omdb build
     python -m movies.collect.omdb audit
+
+Collecte partagée (4 personnes x 3 clés = 12 tranches, voir docs/collecte_omdb.md) :
+    python -m movies.collect.omdb collect --user 2      # chacun lance SA part (1 à 4)
+    python -m movies.collect.omdb merge                 # P4 : rassemble les tranches, puis build
+La liste des films est coupée en 12 tranches par le rang (rang modulo 12) : un film
+appartient à une seule tranche, donc à une seule clé. Aucune requête n'est dupliquée.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -65,6 +72,10 @@ FULL_DIR = OMDB_DIR / "full"
 # Le nom ne commence pas par "omdb_" : io.latest_raw("omdb") le prendrait pour le brut.
 TARGETS_PATH = OMDB_DIR / "targets.csv"
 SAMPLE_IDS = config.SAMPLE / "imdb_ids_test20.txt"
+# Collecte partagée : une tranche par clé, un fichier par tranche (versionné, sans conflit).
+SHARD_DIR = OMDB_DIR / "shards"
+N_USERS = 4  # personnes qui collectent
+KEYS_PER_USER = 3  # clés (adresses e-mail) par personne : OMDB_API_KEY_1, _2, _3
 
 # Champs d'une réponse OMDb, dans l'ordre de l'API.
 OMDB_FIELDS = (
@@ -258,11 +269,12 @@ def read_records(path: Path) -> Iterator[dict]:
 class RawStore:
     """Réponses brutes d'OMDb (responses.jsonl) et bilans des lancements (runs.jsonl)."""
 
-    def __init__(self, folder: Path = FULL_DIR) -> None:
+    def __init__(self, folder: Path = FULL_DIR, responses_name: str = "responses.jsonl",
+                 runs_name: str = "runs.jsonl") -> None:
         self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.responses_path = self.folder / "responses.jsonl"
-        self.runs_path = self.folder / "runs.jsonl"
+        self.responses_path = self.folder / responses_name
+        self.runs_path = self.folder / runs_name
         self._repair_last_line()
         # Films déjà demandés (ok ou absent), relus depuis le disque : c'est la reprise.
         self.status_by_id: dict[str, str] = {
@@ -283,11 +295,11 @@ class RawStore:
     def __contains__(self, imdb_id: str) -> bool:
         return imdb_id in self.status_by_id
 
-    def add(self, imdb_id: str, status: str, response: dict) -> None:
+    def add(self, imdb_id: str, status: str, response: dict, collected_at: str | None = None) -> None:
         """Ajoute une réponse à la fin du JSONL (écrite tout de suite sur le disque)."""
         record = {
             "imdb_id": imdb_id,  # identifiant demandé
-            "collected_at": datetime.now().isoformat(timespec="seconds"),
+            "collected_at": collected_at or datetime.now().isoformat(timespec="seconds"),
             "status": status,
             "response": response,
         }
@@ -365,12 +377,14 @@ def read_targets(path: Path = TARGETS_PATH) -> pd.DataFrame:
 
 
 def collect(targets: pd.DataFrame, client: OMDbClient | None = None,
-            store: RawStore | None = None, max_requests: int = DAILY_LIMIT) -> dict:
+            store: RawStore | None = None, max_requests: int = DAILY_LIMIT,
+            skip: frozenset[str] | set[str] = frozenset(), note: dict | None = None) -> dict:
     """Demande les films de `targets` (par rang) qui ne sont pas encore stockés.
 
     S'arrête après `max_requests` requêtes HTTP (nouvelles tentatives comprises)
     ou au quota journalier. Relançable : les films déjà demandés (ok ou absent)
-    ne sont jamais redemandés. Renvoie le bilan du lancement.
+    ne sont jamais redemandés. `skip` : films déjà collectés ailleurs (jamais demandés).
+    `note` : informations ajoutées au bilan. Renvoie le bilan du lancement.
     """
     client = client or OMDbClient(config.api_key("OMDB_API_KEY"))
     store = store if store is not None else RawStore()
@@ -379,7 +393,8 @@ def collect(targets: pd.DataFrame, client: OMDbClient | None = None,
     stats = {"ok": 0, "absent": 0, "failed": 0}
     stop, consecutive_failures = "liste terminée", 0
 
-    todo = [i for i in targets.sort_values("rank", kind="stable")["imdb_id"] if i not in store]
+    todo = [i for i in targets.sort_values("rank", kind="stable")["imdb_id"]
+            if i not in store and i not in skip]
     first_requests = client.n_requests
     try:
         for n, imdb_id in enumerate(todo, start=1):
@@ -417,9 +432,133 @@ def collect(targets: pd.DataFrame, client: OMDbClient | None = None,
             requested=stats["ok"] + stats["absent"] + stats["failed"],
             stop=stop,
             stored=len(store.status_by_id),
-            remaining=int((~targets["imdb_id"].isin(store.status_by_id)).sum()),
+            remaining=int((~targets["imdb_id"].isin(store.status_by_id)
+                           & ~targets["imdb_id"].isin(skip)).sum()),
+            **(note or {}),
         )
         store.add_run(stats)
+    return stats
+
+
+# --- 4 bis. Partager la collecte entre plusieurs personnes et plusieurs clés ----
+#
+# Une « tranche » = une clé API = 1 000 requêtes par jour. Avec 4 personnes x 3 clés,
+# il y a 12 tranches. Le film de rang r (colonne `rank` de targets.csv) appartient à la
+# tranche ((r - 1) modulo 12) + 1 : le partage ne dépend que du rang, donc
+#   - un film n'est dans qu'une tranche : aucune requête en double ;
+#   - toutes les tranches ont le même mélange de films prioritaires (l'ordre de
+#     targets.csv est conservé dans chaque tranche) ;
+#   - le résultat ne change pas selon qui a déjà collecté quoi.
+# Tous doivent avoir le même targets.csv (`merge` le vérifie).
+
+
+def slot_count(users: int = N_USERS, keys: int = KEYS_PER_USER) -> int:
+    return users * keys
+
+
+def slot_of_rank(rank: int, slots: int) -> int:
+    """Numéro de tranche (1 à `slots`) du film de rang `rank` (1, 2, 3…)."""
+    return (int(rank) - 1) % slots + 1
+
+
+def slots_of_user(user: int, users: int = N_USERS, keys: int = KEYS_PER_USER) -> list[int]:
+    """Tranches de la personne `user` (1 à `users`) : ses `keys` clés, dans l'ordre."""
+    if not 1 <= user <= users:
+        raise ValueError(f"--user doit être compris entre 1 et {users} (reçu : {user})")
+    return [(user - 1) * keys + k for k in range(1, keys + 1)]
+
+
+def key_variable(slot: int, keys: int = KEYS_PER_USER) -> str:
+    """Variable d'environnement (.env) de la clé qui sert cette tranche."""
+    return f"OMDB_API_KEY_{(slot - 1) % keys + 1}"
+
+
+def shard_names(slot: int, slots: int) -> tuple[str, str]:
+    """Noms des fichiers de la tranche : réponses et bilans (un fichier par tranche)."""
+    return f"omdb_slot{slot:02d}of{slots}.jsonl", f"runs_slot{slot:02d}of{slots}.jsonl"
+
+
+def slot_targets(targets: pd.DataFrame, slot: int, slots: int) -> pd.DataFrame:
+    """Films de `targets` qui appartiennent à la tranche `slot`, dans l'ordre de priorité."""
+    mine = (targets["rank"].astype(int) - 1) % slots == slot - 1
+    return targets[mine].sort_values("rank", kind="stable").reset_index(drop=True)
+
+
+def targets_fingerprint(targets: pd.DataFrame) -> str:
+    """Empreinte de la liste des films (identifiants dans l'ordre des rangs)."""
+    ids = targets.sort_values("rank", kind="stable")["imdb_id"]
+    return hashlib.sha1("\n".join(ids).encode("utf-8")).hexdigest()[:12]
+
+
+def already_collected_ids() -> set[str]:
+    """Films déjà collectés avant le partage : table brute versionnée, et JSONL local s'il existe."""
+    ids: set[str] = set()
+    for path in OMDB_DIR.glob("omdb_*.csv"):
+        ids.update(pd.read_csv(path, dtype=str, usecols=["imdb_id"], encoding="utf-8")["imdb_id"].dropna())
+    ids.update(r["imdb_id"] for r in read_records(FULL_DIR / "responses.jsonl"))
+    return ids
+
+
+def collect_user(user: int, targets: pd.DataFrame, users: int = N_USERS, keys: int = KEYS_PER_USER,
+                 max_requests: int = DAILY_LIMIT, shard_dir: Path = SHARD_DIR,
+                 client_factory=None, skip: set[str] | None = None) -> list[dict]:
+    """Collecte les tranches de `user`, une clé après l'autre (1 000 requêtes chacune)."""
+    slots = slot_count(users, keys)
+    client_factory = client_factory or (lambda name: OMDbClient(config.api_key(name)))
+    skip = already_collected_ids() if skip is None else skip
+    fingerprint = targets_fingerprint(targets)
+    results = []
+    for slot in slots_of_user(user, users, keys):
+        name = key_variable(slot, keys)
+        mine = slot_targets(targets, slot, slots)
+        responses_name, runs_name = shard_names(slot, slots)
+        store = RawStore(shard_dir, responses_name, runs_name)
+        print(f"Tranche {slot}/{slots} (clé {name}) : {len(mine)} films, "
+              f"{sum(1 for i in mine['imdb_id'] if i in store or i in skip)} déjà faits")
+        note = {"slot": slot, "slots": slots, "user": user, "key": name, "targets": fingerprint}
+        try:
+            stats = collect(mine, client_factory(name), store, max_requests, skip=skip, note=note)
+        except OMDbAuthError as exc:
+            print(f"  ARRÊT de cette tranche : {exc}")
+            results.append({"slot": slot, "stop": "clé refusée", "requests": 0})
+            continue
+        print(f"  Arrêt : {stats['stop']} ; {stats['requests']} requêtes, "
+              f"restant dans la tranche : {stats['remaining']}")
+        results.append(stats)
+    return results
+
+
+def merge_shards(targets: pd.DataFrame, store: RawStore, shard_dir: Path = SHARD_DIR) -> dict:
+    """Ajoute à `store` (responses.jsonl) les réponses de toutes les tranches.
+
+    Vérifie qu'aucun film n'apparaît deux fois, que chaque film est dans la tranche
+    de son rang, et que toutes les tranches ont été faites avec le même targets.csv.
+    """
+    rank_of = dict(zip(targets["imdb_id"], targets["rank"].astype(int)))
+    expected = targets_fingerprint(targets)
+    stats = {"files": 0, "added": 0, "already": 0, "duplicates": 0, "wrong_slot": 0,
+             "other_targets": 0}
+    seen: set[str] = set()
+    for path in sorted(Path(shard_dir).glob("omdb_slot*of*.jsonl")):
+        match = re.search(r"slot(\d+)of(\d+)", path.name)
+        slot, slots = int(match.group(1)), int(match.group(2))
+        stats["files"] += 1
+        runs = path.with_name(path.name.replace("omdb_slot", "runs_slot"))
+        if any(r.get("targets") not in (None, expected) for r in read_records(runs)):
+            stats["other_targets"] += 1
+        for record in read_records(path):
+            imdb_id = record["imdb_id"]
+            if imdb_id in rank_of and slot_of_rank(rank_of[imdb_id], slots) != slot:
+                stats["wrong_slot"] += 1
+            if imdb_id in seen:
+                stats["duplicates"] += 1
+                continue
+            seen.add(imdb_id)
+            if imdb_id in store:
+                stats["already"] += 1
+                continue
+            store.add(imdb_id, record["status"], record["response"], record.get("collected_at"))
+            stats["added"] += 1
     return stats
 
 
@@ -647,7 +786,13 @@ def main(argv: list[str] | None = None) -> int:
     p_targets = sub.add_parser("targets", help="écrire data/raw/omdb/targets.csv depuis la v0")
     p_targets.add_argument("--from", dest="merged", type=Path, required=True)
     p_collect = sub.add_parser("collect", help="interroger l'API (relançable)")
-    p_collect.add_argument("--max-requests", type=int, default=DAILY_LIMIT)
+    p_collect.add_argument("--max-requests", type=int, default=DAILY_LIMIT,
+                           help="requêtes par clé et par lancement (1 000 par jour avec une clé gratuite)")
+    p_collect.add_argument("--user", type=int,
+                           help="collecte partagée : numéro de la personne (1 à --users), ses tranches seulement")
+    p_collect.add_argument("--users", type=int, default=N_USERS, help="nombre de personnes qui collectent")
+    p_collect.add_argument("--keys", type=int, default=KEYS_PER_USER, help="nombre de clés par personne")
+    sub.add_parser("merge", help="rassembler les tranches dans full/responses.jsonl")
     sub.add_parser("build", help="construire le CSV brut depuis le JSONL")
     p_audit = sub.add_parser("audit", help="chiffres pour SOURCE.md")
     p_audit.add_argument("--merged", type=Path, help="v0, pour vérifier les identifiants")
@@ -668,6 +813,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(targets)} films -> {TARGETS_PATH} ; taille des groupes : {sizes}")
         return 0
 
+    if args.command == "collect" and args.user is not None:
+        try:
+            results = collect_user(args.user, read_targets(), args.users, args.keys, args.max_requests)
+        except (ValueError, RuntimeError) as exc:  # --user hors limites, clé absente du .env
+            print(f"ARRÊT : {exc}")
+            return 1
+        total = sum(r.get("requests", 0) for r in results)
+        print(f"Total : {total} requêtes sur {len(results)} tranche(s). "
+              f"Poussez data/raw/omdb/shards/ (voir docs/collecte_omdb.md).")
+        return 1 if any(r.get("stop") == "clé refusée" or "échecs de suite" in r.get("stop", "")
+                        for r in results) else 0
+
     if args.command == "collect":
         try:
             stats = collect(read_targets(), max_requests=args.max_requests)
@@ -681,6 +838,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if "échecs de suite" in stats["stop"] else 0
 
     store = RawStore()
+    if args.command == "merge":
+        stats = merge_shards(read_targets(), store)
+        print(f"{stats['files']} fichier(s) de tranche ; ajoutés : {stats['added']}, "
+              f"déjà présents : {stats['already']}, films en double : {stats['duplicates']}, "
+              f"film dans la mauvaise tranche : {stats['wrong_slot']}, "
+              f"tranches faites avec un autre targets.csv : {stats['other_targets']}")
+        print(f"Total dans {store.responses_path.name} : {len(store.status_by_id)} films")
+        return 1 if stats["duplicates"] or stats["wrong_slot"] or stats["other_targets"] else 0
     if args.command == "build":
         df = build_table(store.responses_path)
         path = save_raw(df, "omdb", last_collection_date(store.responses_path))
