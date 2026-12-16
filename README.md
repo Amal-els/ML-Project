@@ -17,10 +17,41 @@ git clone <url-du-depot> && cd ML-Project
 python -m venv .venv
 # Windows : .venv\Scripts\activate     macOS/Linux : source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # puis renseigner TMDB_API_KEY et OMDB_API_KEY
+cp .env.example .env          # puis renseigner TMDB_API_KEY, OMDB_API_KEY (et OMDB_API_KEY_1..3 pour la collecte partagée)
 pytest                        # les contrats communs doivent passer
 jupyter notebook notebooks/
 ```
+
+## Collecte OMDb partagée (à faire par chaque membre)
+
+OMDb limite chaque clé gratuite à 1 000 requêtes par jour, et la liste compte 25 758 films. On se répartit donc le travail : **4 personnes × 3 clés = 12 000 requêtes par jour**, soit **3 jours** en tout. Chaque film n'est demandé que par **une seule clé**, donc il n'y a aucun doublon.
+
+**Ce que chaque personne doit faire :**
+
+1. **Prendre un numéro de 1 à 4** et le dire au groupe avant de lancer (deux personnes ne peuvent pas avoir le même).
+2. **Créer 3 clés** sur <https://www.omdbapi.com/apikey.aspx> (plan gratuit, une adresse e-mail différente par clé), puis cliquer sur le lien d'activation reçu par e-mail.
+3. **Les mettre dans son `.env`** (jamais commité) :
+   ```
+   OMDB_API_KEY_1=...
+   OMDB_API_KEY_2=...
+   OMDB_API_KEY_3=...
+   ```
+4. **Récupérer la branche** : `git fetch && git checkout omdb-shard` (ou `git pull` si on y est déjà). Ne jamais régénérer `data/raw/omdb/targets.csv` : tout le monde doit avoir le même.
+5. **Lancer sa part** (U = son numéro, environ 10 minutes) :
+   ```bash
+   python -m movies.collect.omdb collect --user U
+   ```
+6. **Envoyer ses fichiers**, sans `git add .` :
+   ```bash
+   git add data/raw/omdb/shards/
+   git commit -m "Collecte OMDb : part U/4, jour J"
+   git push
+   ```
+7. **Recommencer le lendemain et le surlendemain** (étapes 5 et 6). Les films déjà faits sont sautés : on reprend là où on s'était arrêté.
+
+Chacun écrit dans ses propres fichiers, donc aucun conflit au moment de pousser. Quand les 4 personnes ont fini, P4 lance `python -m movies.collect.omdb merge`, qui doit afficher 0 doublon et 0 erreur.
+
+Tous les détails, les messages d'erreur courants et le regroupement : [docs/collecte_omdb.md](docs/collecte_omdb.md).
 
 ## Organisation du dépôt
 
