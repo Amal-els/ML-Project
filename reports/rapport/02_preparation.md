@@ -261,6 +261,8 @@ Chiffres de l'analyse ci-dessous mesurés sur la v1 avant ces règles ; effets d
 
 ## Résultat (exécution du 16/12/2026, toutes les décisions comprises)
 
+**Version finale** : `data/processed/movies_clean.csv` (16/12/2026), produite par le notebook avec `OUTPUT = config.CLEAN_FINAL` ; lecture : `io.load_clean()`. Même contenu que `movies_clean_v1.csv` à cette date. **Sans OMDb** : P4 a collecté environ 1 000 films (limite de 1 000 requêtes par jour), pas encore ajoutés à la fusion par P2 ; si OMDb est ajouté, il suffit de relancer le notebook.
+
 | | v0 (fusion P2) | Dataset propre |
 | --- | --- | --- |
 | Films | 25 758 | 22 922 |
@@ -300,6 +302,7 @@ Tests complémentaires du 15/12 (justifications ; ils ont conduit aux décisions
 
 | Quoi | Fichier |
 | --- | --- |
+| Dataset propre, version finale (v1 = même contenu, première livraison) | `data/processed/movies_clean.csv` |
 | Journal de chaque opération (raison, valeurs modifiées) | `reports/cleaning_log.csv` |
 | Tableaux de l'audit et des règles (couverture, manquants, formats, conflits, montants, budgets contradictoires, seuil, recettes Wikidata, durées, 1er janvier, règles A à G, représentativité, tests complémentaires) | `reports/tables/preparation/01_…csv` à `25_…csv` |
 | Figures | `reports/figures/preparation/` |
