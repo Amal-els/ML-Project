@@ -59,9 +59,11 @@ Décisions validées par P3 le 15/12/2026, à partir de l'audit du notebook 03 s
 - Justification générale : au-delà de ce seuil, imputer reviendrait à inventer la majorité des valeurs.
 - Le seuil s'applique **après la fusion des sources** (section 7 du notebook). Une colonne de source presque vide (ex. `budget_usd__wikidata`, 82 %) sert d'abord à compléter la colonne canonique : elle n'est pas jetée directement.
 - Exception : une case vide qui a un sens (`belongs_to_collection` vide = pas de saga) devient une variable oui/non et n'est pas supprimée.
-- Ce qu'on perd : prix et Oscars, `is_sequel`, `is_franchise`, metascore, Rotten Tomatoes, colonnes Kaggle IMDB 5000. Ces données restent dans la v0, utilisables par P4 sur le sous-ensemble couvert, à condition de le préciser.
+- Ce qu'on perd (version sans OMDb) : prix et Oscars, `is_sequel`, `is_franchise`, metascore, Rotten Tomatoes. Ces données restent dans la v0, utilisables par P4 sur le sous-ensemble couvert, à condition de le préciser.
 - **Figure** : `reports/figures/preparation/missing_threshold.png`. Elle montre les 90 colonnes de la v0 triées par taux de manquants, avec la ligne du seuil à 65 % et la bande grise de l'écart 62–73 % (en rouge, les colonnes au-dessus du seuil). Produite par le notebook 03, section 2.9.
 - Résultat : parmi les colonnes finales, 4 sont supprimées (`metascore` 84,7 %, `rt_score` 80,3 %, `awards_wins` et `awards_nominations` 72,9 %).
+- **Mise à jour après l'ajout d'OMDb (décision 9, 16/12)** : OMDb renseigne ces 4 colonnes pour 48 à 75 % des films. Dans la version finale, la colonne la plus vide est `metascore` (51,8 %) et le seuil de 65 % **ne supprime plus aucune colonne** (journal, étape 66 ; `10_seuil_colonnes_finales.csv`). Les chiffres « 4 supprimées » et « aucune colonne entre 40,5 % et 72,9 % » ci-dessus décrivent la version sans OMDb. Le seuil reste utile : il protège le dataset si une source ajoutée plus tard est peu renseignée.
+- **Colonnes Kaggle IMDB 5000** : elles ne sont pas écartées par le seuil, mais parce que la combinaison des sources (`cleaning.coalesce`) ne lit que les 5 sources du contrat (`schema.SOURCES` : IMDb, TMDB, Kaggle, OMDb, Wikidata). Les colonnes `__kaggle_imdb5000` (budget en monnaie locale pour les films non américains, classification, recettes aux États-Unis) ne participent à aucune variable ; seul l'indicateur `in_kaggle_imdb5000` est gardé.
 
 ### 4. Durée : film de moins de 40 minutes retiré, pas de limite haute
 
@@ -317,6 +319,14 @@ Chiffres de l'analyse ci-dessous mesurés sur la v1 avant ces règles ; effets d
   - **Limite** : le type de sortie est rempli par les utilisateurs de TMDB et n'est pas toujours juste. *Red Notice* (Netflix, 0,1 %) est noté « sortie normale » et reste donc un échec à tort.
 - Traces : `18_recettes_sous_1pct_budget.csv` (trié par votes IMDb, colonne `sortie_us`), `22_recettes_type_sortie_par_tranche.csv` (notebook section 2.14), notebook section 7.
 
+### F. Films pour adultes -> retirés (règle de périmètre)
+
+- **Problème** : IMDb marque certains titres comme films pour adultes (`isAdult = 1`). Ils ne relèvent pas du sujet (succès commercial des films de cinéma) : ils ne sortent pas dans le circuit des salles et n'ont presque jamais de budget ni de recettes fiables.
+- **Règle (validée le 15/12)** : un film avec `isAdult__imdb = 1` est **retiré**, comme les films hors période.
+- **Effet** : 14 films dans la v0, dont **7 sur la période 1980–2024** (*Café Flesh*, *Sex: The Annabel Chong Story*, *Nightdreams*…, 1 444 votes IMDb au plus). **Aucun n'avait de `class`** : la règle ne change ni le nombre de films étiquetés ni le taux de succès.
+- Ne pas confondre avec la classification d'âge `R` ou `NC-17` (films pour adultes au sens de la censure américaine, décision 10), qui reste une variable du dataset.
+- Trace : `cleaning_log.csv` (catégorie `perimetre`), notebook section 8.
+
 ### G. Traitement des valeurs manquantes : seule la durée est imputée
 
 - La fiche du projet demande un traitement des valeurs manquantes. Chaque colonne a été examinée : on remplit seulement quand c'est raisonnable, et on justifie chaque vide gardé.
@@ -385,6 +395,16 @@ Chiffres de l'analyse ci-dessous mesurés sur la v1 avant ces règles ; effets d
 | Colonnes | 127 | 58 (dont 21 indicatrices de genre) |
 | Films avec `class` | — | 10 810 (1 = 4 505, 0 = 6 305, soit 41,7 % de succès) |
 
+Des 25 758 films de la v0 aux 22 922 films du dataset propre (journal, catégorie `perimetre`) :
+
+| Étape | Films retirés | Films restants |
+| --- | --- | --- |
+| v0 (fusion P2) | | 25 758 |
+| Films datés seulement par OMDb (décision 9) | 2 | 25 756 |
+| Hors période 1980–2024 (décision 1) | 2 820 | 22 936 |
+| Films pour adultes (règle F) | 7 | 22 929 |
+| Films de moins de 40 min (décision 4) | 7 | **22 922** |
+
 - Budget renseigné : 58,1 % des films. Source retenue : TMDB 10 678, Kaggle 1 679, Wikidata 968. Budget minimum : 10 000 $.
 - Recettes renseignées : 83,6 % des films. Source retenue : TMDB 18 519, Wikidata 616, Kaggle 33.
 - Durée : aucune valeur manquante (157 imputées par KNN, signalées par `runtime_imputed`) ; minimum 40 min.
@@ -400,6 +420,7 @@ Effet de chaque règle (journal `reports/cleaning_log.csv`). Les règles B, C, D
 | C. ROI exactement 100 ou 1 000 | 21 films | `16_roi_100_ou_1000.csv` |
 | D. Vote à la majorité sur les recettes (si Kaggle > TMDB) | 5 films (Kaggle retenu) ; 16 votes non appliqués | `17_recettes_vote_majorite.csv` (colonne `kaggle_retenu`) |
 | E. Recettes < 1 % du budget, sauf sortie normale en salle | 197 recettes vidées ; 100 gardées (vrais échecs) | `18_recettes_sous_1pct_budget.csv` (colonne `recettes_videes`) |
+| F. Films pour adultes retirés (`isAdult` IMDb) | 7 films de la période (14 dans la v0), aucun avec `class` | `cleaning_log.csv` |
 | Note TMDB à 0 -> manquante (décision 6) | 814 valeurs dans les sources (TMDB 632, Kaggle 182) ; 641 films de la période | `cleaning_log.csv` |
 | Films de moins de 40 min retirés (décision 4) | 7 films | `25_verification_web_durees_moins_40min.csv` |
 | G. Durée imputée (KNN, k = 20) | 157 films | `19_imputation_duree_methodes.csv` |
@@ -451,15 +472,17 @@ Question posée : le dataset propre est-il vraiment propre, ou reste-t-il du tra
 
 Les variables les plus riches du dataset sont connues seulement **après** la sortie (`LEAKAGE_COLUMNS` : notes et votes IMDb et TMDB, popularité, Metascore, Rotten Tomatoes, prix et nominations, en plus de recettes, ROI et `class`). Elles servent à l'analyse, mais sont interdites pour prédire `class` au livrable 2. Pour la prédiction, il reste : année, mois, durée, budget, genres, langue, pays, sociétés de production, réalisateur, classification d'âge, `in_collection`. C'est un socle limité.
 
+**Attention à `in_collection` et aux colonnes techniques.** Elles ne sont pas dans `LEAKAGE_COLUMNS`, mais elles dépendent de la notoriété du film. Sur les films avec `class`, le taux de succès est de 68,0 % quand `in_collection = 1` et de 34,0 % sinon : le **premier** film d'une franchise n'est rangé dans une saga que parce qu'une suite a été tournée après son succès. De même, 64,4 % de succès pour les films présents dans 6 sources (`n_sources`) contre 34,7 % pour ceux présents dans 3. Au livrable 2, il vaut mieux remplacer `in_collection` par un indicateur « suite » connu avant la sortie (film antérieur dans la même saga, calculé par `track_record.py`) et écarter `in_*`, `n_sources` et `*_source`. Détail : `docs/data_dictionary.md`, section 2.6.
+
 Données déjà disponibles qui pourraient le compléter :
 
-| Donnée | Où | État au 16/12 |
+| Donnée | Où | État au 17/12 |
 | --- | --- | --- |
-| Vues Wikipedia avant la sortie (5 986 films) | `p2-data` | collectée, pas encore dans la fusion (v0) |
-| Bandes-annonces YouTube (date, vues, chaîne officielle) | `p2-data` | parts 2, 3 et 5 sur 5 collectées |
-| Google Trends | `p2-data` | collecte en cours |
-| Historique du réalisateur (succès passés) | `src/movies/track_record.py` (P2) | code prêt, pas appliqué |
-| Wikidata : suite, franchise, adaptation, grand studio | v0 | écartées par le seuil de 65 % (décision 3), mais renseignées pour 36 à 38 % des films avec `class` |
+| Vues Wikipedia avant la sortie (5 986 films) | `data/raw/wikipedia/` | collectée, pas encore dans la fusion (v0) |
+| Bandes-annonces YouTube (date, chaîne officielle, durée) | `data/raw/youtube/` | 10 616 films sur 16 080 (parts 1 et 4 non déposées) |
+| Google Trends | `data/raw/google_trends/` | 3 441 films sur 17 040 (part 2 déposée, part 3 collectée) |
+| Historique des équipes (réalisateur, scénaristes, acteurs, producteurs, compositeur, saga) et concurrence à la même date | `src/movies/track_record.py` (P2) | code testé le 17/12 (33 colonnes, 1 s), fichier pas encore généré |
+| Wikidata : suite, franchise, adaptation, grand studio | v0 | hors du schéma commun, donc absentes du dataset propre ; renseignées pour 36 à 38 % des films avec `class` |
 | Écart festival / sortie en salle | `year` et `release_date` | calculable (décision 11) |
 
 **Décision** : le dataset est livré tel quel. Ces ajouts demandent d'abord que P2 les fusionne dans la v0 ; ils seraient ensuite nettoyés avec les mêmes règles et la même documentation. Sinon, ils sont cités comme **pistes d'amélioration** dans le rapport.

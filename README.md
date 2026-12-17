@@ -38,8 +38,13 @@ Le lien entre groupes et `class` est faible à modéré (V de Cramér = 0,19) et
 | [PLAN.md](PLAN.md) | Répartition, planning jour par jour, risques, suivi |
 | [CONTRACTS.md](CONTRACTS.md) | Règles communes : clé IMDb, schéma des colonnes, `class`, formats, fichiers échangés |
 | [members/](members/) | Fiche de chaque membre (P1 à P5) : tâches, livrables, dépendances |
-| [docs/](docs/) | Fiche projet, plan de travail, dictionnaire des variables |
+| [docs/](docs/) | Fiche projet, plan de travail |
+| [docs/data_dictionary.md](docs/data_dictionary.md) | Dictionnaire des variables : chaque colonne du dataset propre et de la v0, sources « hype », variables d'historique, fuites |
+| [docs/merge_trace.md](docs/merge_trace.md) | Fusion des sources, colonne par colonne (P2) |
+| [docs/collecte_omdb.md](docs/collecte_omdb.md) | Collecte OMDb répartie entre 4 personnes et 12 clés |
 | [docs/collecte_partagee.md](docs/collecte_partagee.md) | Collecte YouTube et Google Trends répartie en 5 parts |
+| `data/raw/<source>/SOURCE.md` | Fiche de chaque source : origine, date, taille, licence, problèmes connus |
+| [reports/rapport/](reports/rapport/) | Sections du rapport, une par étape |
 
 ## Démarrage
 
@@ -58,28 +63,45 @@ jupyter notebook notebooks/
 | Variable | Usage |
 | --- | --- |
 | `TMDB_API_KEY` | collecte TMDB |
-| `OMDB_API_KEY` | collecte OMDb |
-| `YOUTUBE_API_KEY` | bandes-annonces YouTube |
+| `OMDB_API_KEY` | collecte OMDb, une seule clé |
+| `OMDB_API_KEY_1`, `_2`, `_3` | collecte OMDb partagée, 3 clés par personne ([docs/collecte_omdb.md](docs/collecte_omdb.md)) |
+
+IMDb, Kaggle, Wikidata, Wikipedia, YouTube (`yt-dlp`) et Google Trends (`pytrends`) ne demandent ni clé ni compte.
 
 ## Reproduire les résultats
 
-```bash
-# 1. Données nettoyées (fournies par P3, voir data/processed/)
-python -c "from movies import io; print(io.load_dataset('clean').shape)"   # (22922, 52)
+Chaque étape lit le fichier produit par la précédente. Les fichiers intermédiaires sont versionnés : on peut reprendre à n'importe quelle étape.
 
-# 2. Clustering : ouvrir et exécuter tout le notebook
-jupyter notebook notebooks/05_clustering.ipynb
+| Étape | Commande | Produit |
+| --- | --- | --- |
+| 1. Collecte | `python -m movies.collect.<source>` (voir la fiche `SOURCE.md` de chaque source) | `data/raw/<source>/` |
+| 2. Fusion | `python -m movies.merge` (quelques secondes) | `data/interim/movies_merged_v0.csv` (25 758 × 127) |
+| 3. Nettoyage | exécuter `notebooks/03_data_preparation.ipynb` en entier (environ 4 min) | `data/processed/movies_clean.csv` (22 922 × 58), `reports/cleaning_log.csv`, `reports/tables/preparation/` |
+| 4. Analyse | exécuter `notebooks/04_descriptive_analysis.ipynb` | `reports/figures/analysis/` |
+| 5. Clustering | exécuter `notebooks/05_clustering.ipynb` (`RANDOM_STATE = 42`) | `reports/figures/clustering/` |
+| Variables d'historique (livrable 2) | `python -m movies.track_record` | `data/interim/track_record_features.csv` |
+
+```bash
+python -c "from movies import io; print(io.load_dataset('clean').shape)"   # (22922, 58)
 ```
 
-Le notebook s'exécute de haut en bas (`RANDOM_STATE = 42`) et enregistre ses figures dans `reports/figures/clustering/`.
+Le fichier IMDb filtré (`data/raw/imdb/imdb_20261213.csv`, 167 Mo) dépasse la limite de GitHub : il n'est pas versionné. Il n'est nécessaire que pour relancer la fusion. `python -m movies.collect.imdb` retélécharge les fichiers d'IMDb et reconstruit l'extrait sous le nom `imdb_<date du jour>.csv`. Or `merge.py` lit `imdb_20261213.csv` (constante `IMDB_FILE`), et IMDb met ses fichiers à jour chaque jour (notes, votes, nouveaux films) : une fusion relancée avec un extrait plus récent donne des chiffres légèrement différents.
 
 ## Collecte partagée
 
 YouTube et Google Trends sont trop longs pour une seule personne et sont répartis **sans doublon** :
 
+- **OMDb** : 4 personnes × 3 clés, 12 tranches, terminée (25 749 films). Voir [docs/collecte_omdb.md](docs/collecte_omdb.md).
 - **YouTube et Google Trends** : 5 parts, une par membre. Voir [docs/collecte_partagee.md](docs/collecte_partagee.md).
 
-Les fichiers de chaque personne portent son numéro de part : on ne s'écrase jamais, on fusionne ensuite.
+Les fichiers de chaque personne portent son numéro de part : on ne s'écrase jamais, on fusionne ensuite (`python -m movies.collect.combine youtube google_trends`).
+
+| Collecte | Parts déposées au 17/12 | Films | Fiche |
+| --- | --- | --- | --- |
+| YouTube | premier passage, 2, 3, 5 | 10 616 sur 16 080 | [data/raw/youtube/SOURCE.md](data/raw/youtube/SOURCE.md) |
+| Google Trends | premier passage, 2 | 3 441 sur 17 040 | [data/raw/google_trends/SOURCE.md](data/raw/google_trends/SOURCE.md) |
+
+Ces données ne sont pas encore jointes au dataset fusionné : elles serviront au livrable 2.
 
 ## Organisation du dépôt
 
@@ -91,21 +113,25 @@ ML-Project/
 │   ├── raw/<source>/          brut, tel que reçu + SOURCE.md (kaggle, imdb, tmdb, omdb, wikidata, youtube, google_trends, wikipedia)
 │   ├── sample/                20 identifiants pour le test de fusion
 │   ├── interim/               movies_merged_v0.csv (P2), wikidata_films.csv (P5)
-│   └── processed/             movies_clean_v1.csv, movies_clean.csv (P3)
+│   └── processed/             movies_clean_v1.csv (sans OMDb), movies_clean.csv (version finale, P3)
 ├── notebooks/                 un notebook par bloc : 01 métier … 05 clustering
 ├── src/movies/                code partagé
 │   ├── ids.py, schema.py, target.py   contrats (clé, colonnes, class)
-│   ├── io.py, config.py               chemins et chargement des fichiers
+│   ├── io.py, config.py               chemins, chargement et enregistrement (load_clean, save_figure, save_table)
 │   ├── validate.py                    vérification d'un fichier brut
-│   ├── collect/                       un collecteur par source
+│   ├── collect/                       un collecteur par source :
+│   │     kaggle, imdb, tmdb (+ tmdb_audit), omdb, wikidata      sources principales
+│   │     wikipedia, youtube, google_trends (+ films, combine)    sources « hype »
 │   ├── merge.py                       fusion (P2)
-│   └── cleaning.py                    journal de nettoyage (P3)
-├── tests/                     tests des contrats, de la fusion et des collecteurs
+│   ├── cleaning.py                    fonctions et journal de nettoyage (P3)
+│   └── track_record.py                historique des équipes et concurrence (livrable 2)
+├── tests/                     tests des contrats, de la fusion, du nettoyage et des collecteurs
 ├── reports/
-│   ├── rapport/               une section Markdown par membre
-│   ├── figures/               analysis/ (P4), clustering/ (P5)
-│   └── cleaning_log.csv       (P3)
-└── docs/                      fiche projet, plan, dictionnaire, guides de collecte
+│   ├── rapport/               une section Markdown par étape (00 … 05, 01b sources « hype »)
+│   ├── figures/               business/ (P1), preparation/ (P3), analysis/ (P4), clustering/ (P5)
+│   ├── tables/preparation/    tableaux de l'audit et des règles de nettoyage, 01 à 31 (P3)
+│   └── cleaning_log.csv       journal de chaque opération de nettoyage (P3)
+└── docs/                      fiche projet, plan, dictionnaire, trace de la fusion, guides de collecte
 ```
 
 ## Répartition
@@ -121,10 +147,23 @@ ML-Project/
 ## Commandes utiles
 
 ```bash
-# Vérifier un fichier brut avant le point de contrôle
-python -m movies.validate data/raw/tmdb/tmdb_20261213.csv --source tmdb
+# Vérifier un fichier brut (clé IMDb, nom du fichier, fiche SOURCE.md)
+python -m movies.validate data/raw/tmdb/tmdb_20261212.csv --source tmdb
+python -m movies.validate data/raw/kaggle/kaggle_20261214_imdb5000.csv --source kaggle --key movie_imdb_link
 
-# Lancer les tests
+# Bilan de la collecte TMDB (lecture seule, sert à la fiche de source)
+python -m movies.collect.tmdb_audit
+
+# Refaire la fusion des sources (P2)
+python -m movies.merge
+
+# Regrouper les parts des collectes partagées en un fichier daté par source
+python -m movies.collect.combine youtube google_trends
+
+# Calculer l'historique des équipes et la concurrence (livrable 2)
+python -m movies.track_record
+
+# Lancer les tests (et les exemples des docstrings)
 pytest
 ```
 

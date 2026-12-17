@@ -5,7 +5,7 @@ La version exécutable de ces règles est dans [src/movies/schema.py](src/movies
 [src/movies/ids.py](src/movies/ids.py) et [src/movies/target.py](src/movies/target.py).
 Si on change une règle, on change **le code et ce fichier ensemble**, et on prévient l'équipe.
 
-> Statut : proposé par P1 le samedi 12 décembre 2026. Les points marqués **À CONFIRMER** sont tranchés par P1 (avec P2) avant le début de la collecte.
+> Statut : proposé par P1 le samedi 12 décembre 2026 ; variable cible (C4) confirmée le 14 décembre. Mis à jour le 17 décembre pour décrire ce que le code fait réellement (sources « hype », dataset fusionné, colonnes du dataset propre).
 
 ---
 
@@ -29,6 +29,7 @@ Si on change une règle, on change **le code et ce fichier ensemble**, et on pr�
 3. Chaque source a sa **fiche de source** : `data/raw/<source>/SOURCE.md` (modèle fourni).
 4. `<source>` ∈ `kaggle`, `imdb`, `tmdb`, `omdb`, `wikidata`.
 4 bis. Second fichier d'une même source : suffixe après la date, `data/raw/<source>/<source>_<AAAAMMJJ>_<suffixe>.<ext>` (ex. `kaggle_20261214_imdb5000.csv`). Sa colonne clé est déclarée dans `EXTRA_KEY_COLUMNS` (`schema.py`) ; on le lit avec `io.extra_raw(source, suffixe)` et on le vérifie avec `--key <colonne>`.
+4 ter. **Sources « hype »** (`wikipedia`, `youtube`, `google_trends`, P2) : collectées après la fusion, à partir de la liste des films de la v0. Elles ne font pas partie de `schema.SOURCES`, donc ni `movies.validate` ni la fusion ne les lisent. Pendant une collecte partagée, chaque part écrit `data/raw/<source>/<source>_shard<K>of5_progress.csv` (exception à la règle 2) ; `python -m movies.collect.combine <source>` regroupe ensuite les parts en `<source>_<AAAAMMJJ>.csv`. Chacune a sa fiche `SOURCE.md`.
 5. Avant le point de contrôle (dimanche 13 décembre, 22h), chacun vérifie son fichier :
    `python -m movies.validate data/raw/<source>/<fichier> --source <source>`
 
@@ -52,7 +53,7 @@ Règles de nommage : anglais, `snake_case`, unité dans le nom si utile (`_usd`,
 | `countries` | str multi-valeurs | Pays de production, `\|` | oui |
 | `production_companies` | str multi-valeurs | Sociétés, `\|` | oui |
 | `director` | str multi-valeurs | Réalisateur(s), `\|` | oui |
-| `content_rating` | str | Classification d'âge : `G`, `PG`, `PG-13`, `R`… (Kaggle IMDB 5000) | oui |
+| `content_rating` | str | Classification d'âge américaine (OMDb) ; dans le dataset propre, 5 groupes : `G`, `PG`, `PG-13`, `R`, `NC-17` | oui |
 | `main_actors` | str multi-valeurs | Trois acteurs principaux, `\|` | oui |
 | `budget_usd` | float | Budget en dollars US (non corrigé de l'inflation) | oui |
 | `revenue_usd` | float | Recettes mondiales en dollars US | **non** |
@@ -72,6 +73,10 @@ Règles de nommage : anglais, `snake_case`, unité dans le nom si utile (`_usd`,
 La colonne « Connue avant la sortie ? » prépare le livrable 2 : les colonnes à **non** ne pourront pas servir de variables explicatives pour prédire `class` (fuite de données). La liste est dans `LEAKAGE_COLUMNS`.
 
 Un membre peut ajouter une colonne : il l'ajoute à `CANONICAL_COLUMNS` dans `schema.py` et au dictionnaire des variables.
+
+**Le nettoyage (P3) lit ce schéma** : chaque colonne canonique présente dans la v0 est combinée entre sources et gardée dans le dataset propre si elle a moins de 65 % de vides. Ajouter une colonne ici change donc le dataset propre au prochain lancement du notebook 03.
+
+**Colonnes ajoutées par P3 dans le dataset propre**, hors de ce tableau : `in_collection`, `runtime_imputed`, `original_language_grouped`, `budget_usd_source`, `revenue_usd_source` et 21 indicatrices `genre_*`. Les indicateurs `in_*`, `n_sources`, `*_source` et `in_collection` ne sont pas dans `LEAKAGE_COLUMNS`, mais ils dépendent de la notoriété du film : à ne pas utiliser tels quels au livrable 2. Détail et chiffres : [docs/data_dictionary.md](docs/data_dictionary.md).
 
 ## C4. Variable cible `class` — confirmée par P1 le 14 décembre 2026
 
@@ -100,10 +105,11 @@ class = vide        si budget ou recettes manquants, ou budget <= 0
 
 ## C5 bis. Dataset fusionné v0 (P2)
 
-- Une ligne par `imdb_id`, union des films présents dans au moins une source.
-- Colonnes : `imdb_id`, puis chaque colonne canonique **suffixée par sa source** : `budget_usd__tmdb`, `budget_usd__kaggle`, `budget_usd__wikidata`…
-- Indicateurs de présence : `in_kaggle`, `in_imdb`, `in_tmdb`, `in_omdb`, `in_wikidata` (bool) et `n_sources` (int).
-- P2 ne résout **pas** les conflits entre sources : c'est le travail de P3.
+- Une ligne par `imdb_id`. Films gardés : présents dans IMDb (type `movie`) **et** ayant au moins un montant (budget ou recettes) dans une source, soit 25 758 films ([docs/merge_trace.md](docs/merge_trace.md), section 3).
+- Colonnes : `imdb_id`, puis chaque colonne **suffixée par sa source** : `budget_usd__tmdb`, `budget_usd__kaggle`, `budget_usd__wikidata`… Le second fichier Kaggle a le suffixe `__kaggle_imdb5000`.
+- Exceptions : `runtime_min` et `release_date` sont déjà combinées par P2 (sans suffixe, ordre de priorité dans `merge.py`).
+- Indicateurs de présence : `in_tmdb`, `in_wikidata`, `in_kaggle`, `in_kaggle_imdb5000`, `in_omdb` (bool) et `n_sources` (int, IMDb compris). Il n'y a pas de `in_imdb` : tous les films y sont.
+- P2 ne résout **pas** les autres conflits entre sources : c'est le travail de P3.
 
 ## C6. Fichiers échangés entre membres
 
@@ -115,11 +121,15 @@ class = vide        si budget ou recettes manquants, ou budget <= 0
 | `data/processed/movies_clean_v1.csv` | P3 | P4, P5 | lun 14 déc. |
 | `data/processed/movies_clean.csv` (final) | P3 | P4, P5 | mar 15 déc. |
 | `reports/cleaning_log.csv` | P3 | rapport | mar 15 déc. |
+| `reports/tables/preparation/*.csv` | P3 | rapport | mar 15 déc. |
+| `reports/figures/business/*.png` | P1 | rapport | mer 16 déc. |
+| `reports/figures/preparation/*.png` | P3 | rapport | mer 16 déc. |
 | `reports/figures/analysis/*.png` | P4 | rapport | mer 16 déc. |
 | `reports/figures/clustering/*.png` | P5 | rapport | mer 16 déc. |
 | `reports/rapport/<NN>_<section>.md` | chacun | P1 | mer 16 déc. |
+| `data/raw/{wikipedia,youtube,google_trends}/` + `SOURCE.md` | P2 (collecte partagée) | livrable 2 | en cours |
 
-Chargement : utiliser `movies.io` (`load_merged()`, `load_clean()`, `save_figure()`) plutôt que des chemins écrits à la main.
+Chargement : utiliser `movies.io` (`load_merged()`, `load_clean()`, `load_dataset()`) et enregistrement (`save_figure()`, `save_table()`) plutôt que des chemins écrits à la main.
 
 ## C7. Code et git
 

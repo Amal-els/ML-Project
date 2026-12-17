@@ -81,6 +81,14 @@ git commit -m "Collecte partagée : part K/5"
 git push
 ```
 
+**Fichier d'étalonnage Google Trends.** Pendant la collecte, le script complète `data/raw/google_trends/google_trends_anchor_scales.csv` avec les rapports entre mots de référence qu'il mesure sur son ordinateur (voir `data/raw/google_trends/SOURCE.md`). Deux ordinateurs mesurent des valeurs un peu différentes (jusqu'à 5 % d'écart). Pour garder la trace des valeurs utilisées par sa part sans écraser la version commune :
+
+```bash
+cp data/raw/google_trends/google_trends_anchor_scales.csv data/raw/google_trends/google_trends_anchor_scales_shardKof5.csv
+git checkout -- data/raw/google_trends/google_trends_anchor_scales.csv
+git add data/raw/google_trends/google_trends_anchor_scales_shardKof5.csv
+```
+
 ---
 
 ## Ce qui est normal

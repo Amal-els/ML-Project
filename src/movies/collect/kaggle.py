@@ -2,11 +2,11 @@
 
 Les datasets Kaggle se téléchargent à la main (ou avec la CLI `kaggle datasets download`).
 Le fichier est copié TEL QUEL dans data/raw/kaggle/kaggle_<AAAAMMJJ>.csv ;
-si deux datasets sont pris, le second va dans kaggle_<AAAAMMJJ>_b.csv et la fiche
-SOURCE.md décrit les deux.
+un second dataset va dans kaggle_<AAAAMMJJ>_<suffixe>.csv (contrat C2, règle 4 bis)
+et la fiche SOURCE.md décrit les deux.
 
-Pistes : « The Movies Dataset » (movies_metadata.csv : imdb_id, budget, revenue, genres…),
-« TMDB 5000 Movie Dataset ». Vérifier la licence et la présence d'une colonne IMDb.
+Datasets retenus (14/12) : « The Movies Dataset » (movies_metadata.csv) -> kaggle_20261214.csv ;
+« IMDB 5000 Movie Dataset » -> kaggle_20261214_imdb5000.csv (clé : movie_imdb_link).
 """
 
 from __future__ import annotations
