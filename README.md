@@ -83,7 +83,7 @@ Chaque étape lit le fichier produit par la précédente. Les fichiers interméd
 | Étape | Commande | Produit |
 | --- | --- | --- |
 | 1. Collecte | `python -m movies.collect.<source>` (voir la fiche `SOURCE.md` de chaque source) | `data/raw/<source>/` |
-| 2. Fusion | `python -m movies.merge` (quelques secondes) | `data/interim/movies_merged_v0.csv` (25 758 × 127) |
+| 2. Fusion | `python -m movies.merge` (quelques secondes) ; `notebooks/02_data_understanding_merge.ipynb` refait la fusion en mémoire, vérifie qu'elle redonne la v0 et décrit sources et qualité, sans rien écrire | `data/interim/movies_merged_v0.csv` (25 758 × 127) |
 | 3. Nettoyage | exécuter `notebooks/03_data_preparation.ipynb` en entier (environ 4 min) | `data/processed/movies_clean.csv` (22 922 × 58), `reports/cleaning_log.csv`, `reports/tables/preparation/` |
 | 4. Analyse | exécuter `notebooks/04_descriptive_analysis.ipynb` | `reports/figures/analysis/` |
 | 5. Clustering | exécuter `notebooks/05_clustering.ipynb` (`RANDOM_STATE = 42`) | `reports/figures/clustering/` |
