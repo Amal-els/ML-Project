@@ -66,6 +66,7 @@ CANONICAL_COLUMNS: tuple[Column, ...] = (
     Column("countries", "multi", "Pays de production, séparés par |"),
     Column("production_companies", "multi", "Sociétés de production, séparées par |"),
     Column("director", "multi", "Réalisateur(s), séparés par |"),
+    Column("content_rating", "string", "Classification d'âge américaine (R, PG-13… ; OMDb)"),
     Column("budget_usd", "float", "Budget en USD (0 = manquant)"),
     Column("revenue_usd", "float", "Recettes mondiales en USD (0 = manquant)", False),
     Column("roi", "float", "revenue_usd / budget_usd (créé par P3)", False),

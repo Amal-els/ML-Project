@@ -1,0 +1,26 @@
+code,systeme,groupe,films,films_avec_class,succes_pct
+R,cinéma US (MPAA),R,6558,3940,37.5
+PG-13,cinéma US (MPAA),PG-13,3234,2326,47.8
+PG,cinéma US (MPAA),PG,1907,1324,47.3
+TV-MA,télé US,R,295,95,28.4
+G,cinéma US (MPAA),G,280,179,50.8
+TV-14,télé US,PG-13,270,68,58.8
+TV-PG,télé US,PG,140,39,35.9
+NC-17,cinéma US (MPAA),NC-17,38,22,50.0
+TV-G,télé US,G,33,6,50.0
+TV-Y7,télé US,G,24,10,20.0
+13+,Amazon,PG-13,18,2,0.0
+18+,Amazon,R,17,5,40.0
+TV-Y,télé US,G,14,3,33.3
+16+,Amazon,R,8,3,66.7
+Approved,cinéma US (avant 1968),manquant,7,2,50.0
+M,ambigu (MPAA 1968-1970 ou Australie),manquant,5,0,
+E10+,jeux vidéo (ESRB),manquant,4,1,0.0
+TV-Y7-FV,télé US,G,4,0,
+X,"cinéma US (MPAA, remplacé par NC-17 en 1990)",NC-17,2,0,
+AO,jeux vidéo (ESRB),NC-17,1,0,
+E,jeux vidéo (ESRB),manquant,1,1,100.0
+III,Hong Kong,manquant,1,0,
+Open,inconnu,manquant,1,0,
+MA-13,ancien code vidéo US,manquant,1,0,
+MA-17,ancien code vidéo US,R,1,0,

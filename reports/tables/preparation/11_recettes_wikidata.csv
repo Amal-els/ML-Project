@@ -1,0 +1,4 @@
+colonne,films_renseignes,films_communs_avec_tmdb,rapport_median_wikidata_sur_tmdb,pct_rapport_inferieur_0_7,utilisee
+revenue_worldwide_usd__wikidata,1785,1546,1.0,2.7,True
+revenue_unspecified_usd__wikidata,2341,1653,1.0,7.1,True
+revenue_usa_usd__wikidata,1706,1417,0.53,63.0,False

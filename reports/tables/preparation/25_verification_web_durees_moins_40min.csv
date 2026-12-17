@@ -1,0 +1,8 @@
+imdb_id,titre,annee,genres_imdb,duree_v0_min,duree_tmdb_min,duree_reelle_trouvee_min,conclusion,source
+tt2405564,Edward Lee's the Bighead,2013,Horror,24,24,24,court métrage mal classé « movie » par IMDb,https://thetvdb.plex.tv/movies/edward-lees-the-bighead
+tt30826942,Legend of the Lizard,2024,"Biography,History",15,15,15,court métrage,https://www.thecouchcritic.com/movie/1229252
+tt6770082,I Am Israel,2017,Documentary,35,35,35,moyen métrage : la durée était juste,https://www.thetvdb.com/movies/i-am-israel
+tt20228670,Matinee Show,2022,"Comedy,Romance",18,57,57,durée IMDb fausse ; TMDB juste (une seule autre source),https://watch-that-show-php.onrender.com/movie.php?id=975560
+tt32243417,Life Ek Settlement,2024,"Drama,Romance",2,2,135,durée fausse dans IMDb et TMDB : long métrage gujarati,https://assets.moviebuff.com/life-ek-settlement
+tt32886926,Bet on Black,2024,"Comedy,Horror,Mystery",30,30,,introuvable,
+tt33506157,Frica De Noapte,2024,"Horror,Thriller",29,29,,introuvable (fiche IMDb seulement),https://imdb.com/title/tt33506157

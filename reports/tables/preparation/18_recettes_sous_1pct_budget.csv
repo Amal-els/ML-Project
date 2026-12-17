@@ -1,0 +1,298 @@
+imdb_id,title,year,budget_usd,revenue_usd,revenue_usd_source,imdb_votes,recettes_sur_budget_pct,sortie_us,recettes_videes
+tt1302006,The Irishman,2019.0,159000000.0,968853.0,tmdb,484089.0,0.609,sortie limitée (2),1
+tt7991608,Red Notice,2021.0,160000000.0,178143.0,tmdb,363569.0,0.111,sortie normale (3),0
+tt1312221,Frankenstein,2025.0,120000000.0,480678.0,tmdb,351199.0,0.401,sortie limitée (2),1
+tt1649418,The Gray Man,2022.0,200000000.0,454023.0,tmdb,281767.0,0.227,sortie limitée (2),1
+tt0144117,The Boondock Saints,1999.0,6000000.0,38256.0,tmdb,265556.0,0.638,sortie limitée (2),1
+tt1136617,The Killer,2023.0,175000000.0,362113.0,tmdb,230478.0,0.207,sortie limitée (2),1
+tt1070874,The Trial of the Chicago 7,2020.0,35000000.0,107423.0,tmdb,208733.0,0.307,sortie limitée (2),1
+tt0017136,Metropolis,1927.0,92620000.0,650422.0,kaggle,204573.0,0.702,pas de date US,1
+tt16277242,Society of the Snow,2023.0,65500000.0,1281.0,tmdb,180622.0,0.002,sortie limitée (2),1
+tt13452446,Damsel,2024.0,60000000.0,5000.0,tmdb,123803.0,0.008,"vidéo, streaming, TV (4-6)",1
+tt0862856,Trick 'r Treat,2007.0,12000000.0,27909.0,tmdb,118053.0,0.233,"vidéo, streaming, TV (4-6)",1
+tt10618286,Mank,2020.0,25000000.0,122252.0,tmdb,106386.0,0.489,sortie limitée (2),1
+tt10539608,The Midnight Sky,2020.0,100000000.0,70018.0,tmdb,96049.0,0.07,sortie limitée (2),1
+tt5535276,Maestro,2023.0,80000000.0,300000.0,tmdb,70600.0,0.375,sortie limitée (2),1
+tt0862467,Valhalla Rising,2009.0,5650000.0,31000.0,tmdb,67461.0,0.549,sortie limitée (2),1
+tt2091935,Mr. Right,2015.0,8000000.0,34694.0,tmdb,66754.0,0.434,sortie normale (3),0
+tt0887261,Hellraiser,2022.0,14000000.0,10303.0,tmdb,57983.0,0.074,"vidéo, streaming, TV (4-6)",1
+tt0073341,The Man Who Would Be King,1975.0,8000000.0,12678.0,tmdb,56854.0,0.158,sortie normale (3),0
+tt3513500,Chip 'n Dale: Rescue Rangers,2022.0,70000000.0,623190.0,tmdb,51944.0,0.89,"vidéo, streaming, TV (4-6)",1
+tt10155932,Cinderella,2021.0,10000000.0,42494.0,tmdb,51196.0,0.425,sortie limitée (2),1
+tt0079641,Nosferatu the Vampyre,1979.0,1400000.0,3451.0,tmdb,50446.0,0.246,sortie normale (3),0
+tt1531901,Byzantium,2012.0,10000000.0,89237.0,tmdb,49410.0,0.892,sortie limitée (2),1
+tt6160448,White Noise,2022.0,100000000.0,71476.0,tmdb,48515.0,0.071,sortie limitée (2),1
+tt0106307,Arizona Dream,1993.0,19000000.0,112547.0,tmdb,48360.0,0.592,sortie limitée (2),1
+tt7946422,Prospect,2018.0,4000000.0,22777.0,tmdb,41796.0,0.569,sortie normale (3),0
+tt7280898,22 July,2018.0,20000000.0,166526.0,wikidata,41768.0,0.833,pas de date US,1
+tt1709143,The Last Days on Mars,2013.0,10600000.0,24084.0,tmdb,41119.0,0.227,sortie normale (3),0
+tt0346631,Blood and Bone,2009.0,3700000.0,3492.0,tmdb,38878.0,0.094,"vidéo, streaming, TV (4-6)",1
+tt0154421,The Idiots,1998.0,2500000.0,7200.0,tmdb,36613.0,0.288,sortie limitée (2),1
+tt12838766,Space Sweepers,2021.0,21000000.0,24571.0,tmdb,31736.0,0.117,"vidéo, streaming, TV (4-6)",1
+tt4348012,Mayhem,2017.0,2500000.0,17366.0,tmdb,31189.0,0.695,sortie normale (3),0
+tt2355495,Barefoot,2014.0,6000000.0,15071.0,tmdb,29483.0,0.251,sortie normale (3),0
+tt3177316,Honeymoon,2014.0,1000000.0,9318.0,tmdb,28914.0,0.932,sortie normale (3),0
+tt12810074,Nightbitch,2024.0,20000000.0,170737.0,tmdb,26378.0,0.854,sortie limitée (2),1
+tt0486640,Postal,2007.0,15000000.0,146741.0,tmdb,26280.0,0.978,sortie limitée (2),1
+tt26394837,Code 3,2025.0,10000000.0,35190.0,tmdb,24071.0,0.352,sortie normale (3),0
+tt2383068,The Sacrament,2013.0,4000000.0,9221.0,tmdb,23743.0,0.231,sortie normale (3),0
+tt1650048,Laurence Anyways,2012.0,9500000.0,12250.0,kaggle,23448.0,0.129,pas de date US,1
+tt3704538,V/H/S Viral,2014.0,300000.0,2756.0,tmdb,22498.0,0.919,sortie normale (3),0
+tt1181795,Bunraku,2010.0,25000000.0,129706.0,tmdb,21215.0,0.519,sortie normale (3),0
+tt0075612,3 Women,1977.0,1500000.0,5568.0,tmdb,20381.0,0.371,sortie normale (3),0
+tt1901024,Dark Crimes,2016.0,4480393.0,21216.0,tmdb,20161.0,0.474,sortie limitée (2),1
+tt0466893,Margaret,2011.0,14000000.0,46495.0,tmdb,19916.0,0.332,sortie limitée (2),1
+tt0099180,Bride of Re-Animator,1990.0,2500000.0,1215.0,tmdb,19558.0,0.049,sortie normale (3),0
+tt1107860,The Maiden Heist,2009.0,20000000.0,96008.0,tmdb,18880.0,0.48,"vidéo, streaming, TV (4-6)",1
+tt1396226,Twice Born,2012.0,13000000.0,18295.0,tmdb,18190.0,0.141,sortie normale (3),0
+tt3399024,Samba,2014.0,20000000.0,151530.0,tmdb,18152.0,0.758,sortie limitée (2),1
+tt3181776,Momentum,2015.0,20000000.0,133332.0,tmdb,18008.0,0.667,sortie normale (3),0
+tt1235841,Sidewalls,2011.0,11000000.0,2140.0,tmdb,17828.0,0.019,sortie normale (3),0
+tt1836944,The Baytown Outlaws,2012.0,4000000.0,37470.0,tmdb,17156.0,0.937,sortie normale (3),0
+tt1018818,Assassination of a High School President,2008.0,11500000.0,69564.0,tmdb,16882.0,0.605,sortie limitée (2),1
+tt3838992,Yoga Hosers,2016.0,5000000.0,38784.0,tmdb,16871.0,0.776,sortie limitée (2),1
+tt1519461,Area 51,2015.0,5000000.0,7556.0,tmdb,16612.0,0.151,sortie normale (3),0
+tt6774786,Occupation,2018.0,6000000.0,21704.0,tmdb,15973.0,0.362,sortie normale (3),0
+tt0449086,Dominion: Prequel to the Exorcist,2005.0,30000000.0,251495.0,tmdb,15333.0,0.838,sortie limitée (2),1
+tt13097336,The Lady of Heaven,2021.0,15000000.0,74441.0,tmdb,15141.0,0.496,sortie limitée (2),1
+tt1817771,Freaks of Nature,2015.0,33000000.0,70958.0,tmdb,14988.0,0.215,sortie limitée (2),1
+tt1486193,5 Days of War,2011.0,20000000.0,87793.0,tmdb,14743.0,0.439,sortie limitée (2),1
+tt1785635,The Vault,2017.0,5000000.0,5728.0,tmdb,14567.0,0.115,sortie normale (3),0
+tt0499487,Goal III: Taking on the World,2008.0,10000000.0,7641.0,tmdb,13881.0,0.076,sortie normale (3),0
+tt7869070,The Fanatic,2019.0,18000000.0,3153.0,tmdb,13556.0,0.018,sortie normale (3),0
+tt1545106,Vamps,2012.0,16000000.0,92748.0,tmdb,13107.0,0.58,sortie normale (3),0
+tt2952602,Kung Fu Jungle,2014.0,25000000.0,129115.0,tmdb,13081.0,0.516,pas de date US,1
+tt2436682,The Duel,2016.0,10000000.0,20672.0,tmdb,12945.0,0.207,sortie limitée (2),1
+tt0249516,Foodfight!,2012.0,65000000.0,73706.0,tmdb,12871.0,0.113,"vidéo, streaming, TV (4-6)",1
+tt34886821,La Grazia,2025.0,24500000.0,68995.0,tmdb,12477.0,0.282,sortie limitée (2),1
+tt3173594,Hacker,2016.0,2000000.0,11239.0,tmdb,12360.0,0.562,sortie normale (3),0
+tt1786751,CBGB,2013.0,5000000.0,40400.0,tmdb,12176.0,0.808,sortie limitée (2),1
+tt0092746,Cherry 2000,1987.0,10000000.0,14000.0,tmdb,12013.0,0.14,sortie normale (3),0
+tt0325596,The I Inside,2004.0,8800000.0,72962.0,tmdb,11884.0,0.829,pas de date US,1
+tt0084899,White Dog,1982.0,8000000.0,46509.0,tmdb,11871.0,0.581,sortie limitée (2),1
+tt9624766,Jiu Jitsu,2020.0,23000000.0,99924.0,tmdb,11586.0,0.434,sortie limitée (2),1
+tt4061010,Blackway,2015.0,8000000.0,16458.0,tmdb,11506.0,0.206,"vidéo, streaming, TV (4-6)",1
+tt1945062,About Cherry,2012.0,2500000.0,8315.0,tmdb,11438.0,0.333,sortie normale (3),0
+tt3722614,Revolt,2017.0,4000000.0,24416.0,tmdb,11034.0,0.61,sortie limitée (2),1
+tt1403214,Paradise: Love,2012.0,3600000.0,24267.0,tmdb,11026.0,0.674,pas de date US,1
+tt0110169,It's Pat: The Movie,1994.0,8000000.0,60822.0,tmdb,10856.0,0.76,sortie normale (3),0
+tt1106860,Ca$h,2010.0,7000000.0,46488.0,tmdb,10687.0,0.664,"vidéo, streaming, TV (4-6)",1
+tt0210382,The Weight of Water,2000.0,16000000.0,109130.0,tmdb,10610.0,0.682,sortie limitée (2),1
+tt1220214,Heartless,2009.0,5000000.0,20435.0,tmdb,10605.0,0.409,sortie limitée (2),1
+tt1867093,The Samaritan,2012.0,12000000.0,2521.0,tmdb,10594.0,0.021,sortie normale (3),0
+tt9387250,Skylines,2020.0,70000000.0,170581.0,tmdb,10486.0,0.244,sortie normale (3),0
+tt11908172,The Kill Room,2023.0,50000000.0,476375.0,tmdb,10431.0,0.953,sortie normale (3),0
+tt27688034,The Moon,2023.0,20000000.0,92718.0,tmdb,10411.0,0.464,pas de date US,1
+tt1885300,Best Man Down,2012.0,1500000.0,1938.0,tmdb,10353.0,0.129,sortie normale (3),0
+tt1838520,The Truth About Emanuel,2013.0,1300000.0,4404.0,tmdb,10263.0,0.339,sortie normale (3),0
+tt7448180,The Debt Collector,2018.0,3000000.0,28645.0,tmdb,10184.0,0.955,sortie limitée (2),1
+tt2295722,Falcon Rising,2014.0,4500000.0,11774.0,tmdb,10087.0,0.262,sortie normale (3),0
+tt0242888,The Sleeping Dictionary,2003.0,12000000.0,57524.0,tmdb,10080.0,0.479,sortie normale (3),0
+tt15575470,Project Wolf Hunting,2022.0,9000000.0,20541.0,tmdb,10011.0,0.228,sortie normale (3),0
+tt0059418,Major Dundee,1965.0,3800000.0,14873.0,kaggle,9811.0,0.391,pas de date US,1
+tt1436559,"Love, Wedding, Marriage",2011.0,13000000.0,51917.0,tmdb,9793.0,0.399,sortie limitée (2),1
+tt0109838,Freaked,1993.0,13000000.0,29296.0,tmdb,9782.0,0.225,sortie limitée (2),1
+tt1137470,Accidental Love,2015.0,26000000.0,24487.0,tmdb,9757.0,0.094,sortie limitée (2),1
+tt0392465,Mozart and the Whale,2005.0,12000000.0,84967.0,tmdb,9756.0,0.708,sortie limitée (2),1
+tt4558200,Crown Vic,2019.0,3600000.0,3868.0,tmdb,9735.0,0.107,sortie normale (3),0
+tt2674430,Approaching the Unknown,2016.0,1300000.0,10232.0,tmdb,9521.0,0.787,sortie normale (3),0
+tt1268809,Night of the Demons,2009.0,10000000.0,64040.0,tmdb,9219.0,0.64,"vidéo, streaming, TV (4-6)",1
+tt1396221,Passion Play,2010.0,8000000.0,25603.0,tmdb,9115.0,0.32,sortie limitée (2),1
+tt2978102,Term Life,2016.0,16500000.0,21256.0,tmdb,9065.0,0.129,sortie limitée (2),1
+tt1686784,Flying Swords of Dragon Gate,2011.0,35000000.0,127709.0,tmdb,9028.0,0.365,pas de date US,1
+tt4400994,The Ballad of Lefty Brown,2017.0,8000000.0,7856.0,tmdb,8870.0,0.098,sortie normale (3),0
+tt0190861,Vatel,2000.0,36000000.0,184301.0,tmdb,8673.0,0.512,sortie normale (3),0
+tt0108395,A Troll in Central Park,1994.0,23000000.0,71368.0,tmdb,7983.0,0.31,sortie limitée (2),1
+tt1582271,The Good Doctor,2011.0,6000000.0,5206.0,tmdb,7770.0,0.087,sortie normale (3),0
+tt1376213,The Adventurer: The Curse of the Midas Box,2013.0,25000000.0,6399.0,tmdb,7662.0,0.026,sortie normale (3),0
+tt0088967,Crimewave,1985.0,3000000.0,5101.0,tmdb,7627.0,0.17,sortie limitée (2),1
+tt8290698,The Spy Gone North,2018.0,17000000.0,3175.0,tmdb,7615.0,0.019,sortie normale (3),0
+tt0109731,Hell,1994.0,10000000.0,39003.0,tmdb,7573.0,0.39,sortie limitée (2),1
+tt6931658,Hunt,2022.0,17000000.0,25994.0,tmdb,7394.0,0.153,sortie limitée (2),1
+tt3794028,From the Land of the Moon,2016.0,10300000.0,47748.0,tmdb,7210.0,0.464,sortie limitée (2),1
+tt2224004,Sweetwater,2013.0,7000000.0,6147.0,kaggle,7026.0,0.088,pas de date US,1
+tt5208950,Kickboxer: Retaliation,2018.0,13000000.0,4537.0,tmdb,6916.0,0.035,sortie limitée (2),1
+tt1196340,Inhale,2010.0,10000000.0,55089.0,tmdb,6911.0,0.551,sortie limitée (2),1
+tt1247704,Women in Trouble,2009.0,3000000.0,18097.0,tmdb,6856.0,0.603,sortie normale (3),0
+tt9224288,Mainstream,2020.0,5000000.0,49638.0,tmdb,6788.0,0.993,sortie normale (3),0
+tt7646322,The Devil Below,2021.0,2650800.0,12008.0,tmdb,6722.0,0.453,sortie normale (3),0
+tt5883570,Bodied,2017.0,15000000.0,113956.0,tmdb,6654.0,0.76,sortie limitée (2),1
+tt1697800,Die in a Gunfight,2021.0,4000000.0,31395.0,tmdb,6643.0,0.785,sortie limitée (2),1
+tt0104418,Highway to Hell,1991.0,9000000.0,26055.0,tmdb,6637.0,0.29,sortie limitée (2),1
+tt1781775,Beneath the Darkness,2011.0,7300000.0,23998.0,tmdb,6627.0,0.329,sortie limitée (2),1
+tt0145937,Naqoyqatsi,2002.0,3000000.0,13000.0,tmdb,6599.0,0.433,sortie normale (3),0
+tt1107816,Giallo,2009.0,14000000.0,50113.0,tmdb,6562.0,0.358,sortie limitée (2),1
+tt1049405,The Other End of the Line,2007.0,14000000.0,115592.0,tmdb,6554.0,0.826,sortie limitée (2),1
+tt5687334,Godard Mon Amour,2017.0,12840746.0,82264.0,tmdb,6423.0,0.641,sortie limitée (2),1
+tt14577300,Fortress,2021.0,20000000.0,52169.0,tmdb,6363.0,0.261,sortie limitée (2),1
+tt1139282,Stolen,2009.0,2000000.0,7306.0,tmdb,6274.0,0.365,sortie normale (3),0
+tt0100369,The Pit and the Pendulum,1991.0,2000000.0,3331.0,tmdb,6237.0,0.167,"vidéo, streaming, TV (4-6)",1
+tt0479162,Special,2006.0,1000000.0,7202.0,tmdb,6070.0,0.72,sortie limitée (2),1
+tt2386285,Road to Paloma,2014.0,600000.0,2191.0,tmdb,6037.0,0.365,sortie normale (3),0
+tt1446147,Cat Run,2011.0,25000000.0,65708.0,tmdb,5950.0,0.263,sortie limitée (2),1
+tt32106176,Kesari Veer,2025.0,7001179.0,2120.0,tmdb,5697.0,0.03,pas de date US,1
+tt1158939,Never Grow Old,2019.0,12000000.0,106796.0,tmdb,5580.0,0.89,sortie normale (3),0
+tt0117781,The Sunchaser,1996.0,31000000.0,21508.0,tmdb,5538.0,0.069,"vidéo, streaming, TV (4-6)",1
+tt3113696,Don't Kill It,2016.0,3500000.0,8196.0,tmdb,5481.0,0.234,sortie normale (3),0
+tt0995845,The Courier,2012.0,15500000.0,58387.0,tmdb,5455.0,0.377,"vidéo, streaming, TV (4-6)",1
+tt1683921,Sleepless Night,2011.0,2500000.0,3358.0,kaggle,5349.0,0.134,pas de date US,1
+tt0376181,Shadows in the Sun,2005.0,10000000.0,35443.0,tmdb,5168.0,0.354,sortie normale (3),0
+tt28658276,The 4:30 Movie,2024.0,3000000.0,2385.0,tmdb,5080.0,0.08,sortie normale (3),0
+tt2083231,Java Heat,2013.0,15000000.0,1061.0,tmdb,5051.0,0.007,sortie limitée (2),1
+tt0117653,Silent Trigger,1996.0,15000000.0,76382.0,tmdb,4914.0,0.509,sortie limitée (2),1
+tt12443946,Sweat,2020.0,1619835.0,11546.0,tmdb,4880.0,0.713,sortie normale (3),0
+tt0479341,Adam Resurrected,2008.0,10000000.0,82349.0,tmdb,4774.0,0.823,sortie normale (3),0
+tt30743549,The Mouse Trap,2024.0,800000.0,5737.0,tmdb,4716.0,0.717,"vidéo, streaming, TV (4-6)",1
+tt1034320,Private Valentine: Blonde & Dangerous,2008.0,30000000.0,103971.0,tmdb,4677.0,0.347,"vidéo, streaming, TV (4-6)",1
+tt0329162,Devil's Pond,2003.0,5000000.0,15027.0,tmdb,4658.0,0.301,sortie normale (3),0
+tt2814362,United Passions,2014.0,30000000.0,168832.0,tmdb,4640.0,0.563,sortie limitée (2),1
+tt4682810,Stolen Girl,2025.0,26000000.0,92691.0,tmdb,4601.0,0.357,sortie limitée (2),1
+tt20258920,Tin Soldier,2025.0,45000000.0,89572.0,tmdb,4588.0,0.199,pas de date US,1
+tt10451312,The Marco Effect,2021.0,8000000.0,39300.0,tmdb,4546.0,0.491,pas de date US,1
+tt6749318,Speed Kills,2018.0,15000000.0,5812.0,tmdb,4464.0,0.039,sortie normale (3),0
+tt1134664,Boogie Woogie,2009.0,6000000.0,48411.0,tmdb,4419.0,0.807,sortie limitée (2),1
+tt2494384,Aloft,2014.0,8000000.0,53086.0,tmdb,4395.0,0.664,sortie limitée (2),1
+tt0297753,Kaena: The Prophecy,2003.0,26000000.0,8500.0,tmdb,4381.0,0.033,sortie normale (3),0
+tt0106684,Deadfall,1993.0,10000000.0,18369.0,tmdb,4320.0,0.184,sortie limitée (2),1
+tt0110296,Ladybird Ladybird,1994.0,39000000.0,152457.0,tmdb,4194.0,0.391,sortie normale (3),0
+tt3791302,Standing Tall,2015.0,5000000.0,26144.0,tmdb,4133.0,0.523,pas de date US,1
+tt0406754,Evilenko,2003.0,9700000.0,87760.0,tmdb,4064.0,0.905,sortie normale (3),0
+tt0118577,An Alan Smithee Film: Burn Hollywood Burn,1997.0,10000000.0,45779.0,tmdb,3908.0,0.458,sortie limitée (2),1
+tt4327752,Lady Bloodfight,2016.0,10000000.0,13109.0,tmdb,3708.0,0.131,sortie normale (3),0
+tt23173980,Darkness of Man,2024.0,5000000.0,17324.0,tmdb,3689.0,0.346,"vidéo, streaming, TV (4-6)",1
+tt11377298,Castle Falls,2021.0,4000000.0,2643.0,tmdb,3604.0,0.066,sortie limitée (2),1
+tt0300902,Absolon,2003.0,8000000.0,7016.0,tmdb,3536.0,0.088,"vidéo, streaming, TV (4-6)",1
+tt0337971,Deewangee,2002.0,220000000.0,992178.0,tmdb,3439.0,0.451,pas de date US,1
+tt0475298,Hood of Horror,2006.0,5000000.0,25900.0,tmdb,3434.0,0.518,sortie limitée (2),1
+tt1270296,The Killing Jar,2010.0,400000.0,2339.0,tmdb,3302.0,0.585,sortie normale (3),0
+tt2249081,The Forgiven,2017.0,15000000.0,42213.0,tmdb,3282.0,0.281,sortie limitée (2),1
+tt2210834,Jimmy P: Psychotherapy of a Plains Indian,2013.0,10000000.0,30283.0,tmdb,3271.0,0.303,sortie limitée (2),1
+tt0411323,Downloading Nancy,2008.0,3000000.0,20000.0,tmdb,3203.0,0.667,sortie limitée (2),1
+tt0768183,Day Zero,2007.0,2000000.0,16659.0,tmdb,3095.0,0.833,sortie normale (3),0
+tt0090209,Trouble in Mind,1985.0,3000000.0,19632.0,tmdb,3000.0,0.654,sortie limitée (2),1
+tt6286796,A Horrible Woman,2017.0,4500000.0,1008.0,tmdb,2931.0,0.022,pas de date US,1
+tt1119123,Accidents Happen,2009.0,6000000.0,36857.0,tmdb,2897.0,0.614,festival seulement (1),1
+tt3150966,Rise of the Footsoldier: Part II,2015.0,6000000.0,8156.0,tmdb,2838.0,0.136,sortie normale (3),0
+tt0252223,All the Queen's Men,2001.0,15000000.0,23000.0,tmdb,2776.0,0.153,sortie limitée (2),1
+tt0166158,Daddy and Them,2001.0,4000000.0,6718.0,tmdb,2748.0,0.168,sortie normale (3),0
+tt6020428,The Pagan King: The Battle of Death,2018.0,2400000.0,18598.0,tmdb,2739.0,0.775,sortie normale (3),0
+tt1291549,Meet Monica Velour,2010.0,5000000.0,33042.0,tmdb,2730.0,0.661,sortie limitée (2),1
+tt1185242,Finding Bliss,2009.0,1500000.0,6783.0,tmdb,2722.0,0.452,sortie normale (3),0
+tt15824990,The Cello,2023.0,17000000.0,5314.0,tmdb,2701.0,0.031,sortie normale (3),0
+tt12972134,Hounds of War,2024.0,13000000.0,126540.0,tmdb,2665.0,0.973,sortie limitée (2),1
+tt4677924,Woodshock,2017.0,5000000.0,43682.0,tmdb,2623.0,0.874,sortie limitée (2),1
+tt0321997,Detention,2003.0,5000000.0,16324.0,tmdb,2613.0,0.326,"vidéo, streaming, TV (4-6)",1
+tt4746484,After Love,2016.0,1728251.0,13693.0,tmdb,2601.0,0.792,festival seulement (1),1
+tt0360016,Standing Still,2005.0,1700000.0,12762.0,tmdb,2579.0,0.751,sortie normale (3),0
+tt0244173,The King Is Dancing,2000.0,21000000.0,3203.0,tmdb,2574.0,0.015,pas de date US,1
+tt0105719,The Vagrant,1992.0,9500000.0,5900.0,tmdb,2529.0,0.062,sortie normale (3),0
+tt4949290,Cartels,2016.0,7000000.0,37766.0,tmdb,2507.0,0.54,"vidéo, streaming, TV (4-6)",1
+tt5687814,Golden Exits,2017.0,10000000.0,41888.0,tmdb,2461.0,0.419,sortie limitée (2),1
+tt0107819,Philadelphia Experiment II,1993.0,5000000.0,2970.0,tmdb,2435.0,0.059,sortie limitée (2),1
+tt0104922,Motorama,1991.0,1800000.0,10535.0,tmdb,2434.0,0.585,sortie normale (3),0
+tt1012729,Helen,2009.0,8000000.0,34820.0,tmdb,2373.0,0.435,festival seulement (1),1
+tt3261302,Dinosaur Island,2014.0,12000000.0,39296.0,tmdb,2289.0,0.327,sortie normale (3),0
+tt13075730,One Way,2022.0,5000000.0,30272.0,tmdb,2254.0,0.605,sortie limitée (2),1
+tt0177650,Company Man,2000.0,16000000.0,146193.0,tmdb,2253.0,0.914,sortie normale (3),0
+tt1257562,Hadewijch,2009.0,4600000.0,5006.0,tmdb,2248.0,0.109,festival seulement (1),1
+tt30973842,The Gardener,2025.0,10000000.0,4772.0,tmdb,2122.0,0.048,pas de date US,1
+tt22180518,Disco Boy,2023.0,3500000.0,2610.0,tmdb,2094.0,0.075,sortie limitée (2),1
+tt0322700,I Love Your Work,2003.0,1650000.0,3264.0,tmdb,2072.0,0.198,sortie normale (3),0
+tt0918628,Fishtales,2007.0,14000000.0,9216.0,tmdb,2066.0,0.066,sortie normale (3),0
+tt2071590,Spinning Gold,2023.0,27000000.0,66284.0,tmdb,2055.0,0.245,sortie limitée (2),1
+tt1210071,The Janky Promoters,2009.0,10000000.0,9069.0,tmdb,2030.0,0.091,sortie normale (3),0
+tt14577304,Fortress: Sniper's Eye,2022.0,22000000.0,69075.0,tmdb,2019.0,0.314,sortie limitée (2),1
+tt0110168,My Summer Story,1994.0,15000000.0,70936.0,tmdb,1997.0,0.473,sortie limitée (2),1
+tt0488164,Moscow Zero,2006.0,10000000.0,62500.0,tmdb,1946.0,0.625,sortie normale (3),0
+tt1504319,Road to Nowhere,2010.0,5000000.0,27046.0,tmdb,1937.0,0.541,sortie limitée (2),1
+tt0120878,The Velocity of Gary,1998.0,4000000.0,2143.0,tmdb,1937.0,0.054,sortie limitée (2),1
+tt0179477,Storm Catcher,1999.0,2000000.0,11580.0,tmdb,1810.0,0.579,sortie normale (3),0
+tt8639326,Roe v. Wade,2019.0,6750000.0,23561.0,tmdb,1804.0,0.349,sortie normale (3),0
+tt2131698,Zaytoun,2012.0,8000000.0,42330.0,tmdb,1757.0,0.529,festival seulement (1),1
+tt0419160,Spirit Trap,2005.0,4500000.0,25245.0,tmdb,1707.0,0.561,"vidéo, streaming, TV (4-6)",1
+tt0305632,Fascination,2004.0,5000000.0,16670.0,tmdb,1684.0,0.333,sortie limitée (2),1
+tt1680140,The Stolen,2017.0,4000000.0,27741.0,tmdb,1676.0,0.694,pas de date US,1
+tt0078238,Sextette,1977.0,6000000.0,50000.0,tmdb,1659.0,0.833,sortie limitée (2),1
+tt0419663,Cruel World,2005.0,2000000.0,16344.0,tmdb,1628.0,0.817,sortie normale (3),0
+tt0089715,O.C. and Stiggs,1985.0,7000000.0,29815.0,tmdb,1625.0,0.426,sortie limitée (2),1
+tt0321781,Cremaster 3,2002.0,4000000.0,11047.0,tmdb,1607.0,0.276,sortie normale (3),0
+tt0915463,Jackboots on Whitehall,2010.0,6000000.0,20776.0,tmdb,1597.0,0.346,sortie normale (3),0
+tt19719862,The Worst Ones,2022.0,2600000.0,19833.0,tmdb,1570.0,0.763,sortie limitée (2),1
+tt0204350,Poor White Trash,2000.0,1200000.0,1404.0,tmdb,1533.0,0.117,sortie limitée (2),1
+tt1847713,The Guillotines,2012.0,15000000.0,5290.0,tmdb,1508.0,0.035,sortie normale (3),0
+tt0096978,Brenda Starr,1989.0,16000000.0,67878.0,tmdb,1417.0,0.424,sortie limitée (2),1
+tt11448490,Masquerade,2021.0,2500000.0,8866.0,tmdb,1409.0,0.355,sortie limitée (2),1
+tt0086489,Twice Upon a Time,1983.0,3000000.0,5000.0,tmdb,1372.0,0.167,sortie normale (3),0
+tt0438486,Ten 'til Noon,2006.0,750000.0,6404.0,tmdb,1327.0,0.854,sortie limitée (2),1
+tt0113026,The Fantasticks,2000.0,10000000.0,49666.0,tmdb,1317.0,0.497,sortie normale (3),0
+tt0307596,"The Tulse Luper Suitcases, Part 1: The Moab Story",2003.0,10000000.0,90071.0,tmdb,1305.0,0.901,festival seulement (1),1
+tt0484881,Puffball: The Devil's Eyeball,2007.0,3500000.0,3844.0,tmdb,1277.0,0.11,sortie normale (3),0
+tt1132588,Gooby,2009.0,6500000.0,3234.0,tmdb,1114.0,0.05,pas de date US,1
+tt1018830,Yonkers Joe,2008.0,5000000.0,8286.0,tmdb,1081.0,0.166,sortie normale (3),0
+tt1331294,The Apostle,2012.0,7648160.0,59810.0,tmdb,1055.0,0.782,pas de date US,1
+tt0214605,Cremaster 2,1999.0,1700000.0,7982.0,tmdb,1044.0,0.47,sortie normale (3),0
+tt20420790,The Invisible Fight,2023.0,2900000.0,14861.0,tmdb,1043.0,0.512,festival seulement (1),1
+tt4246854,Coconut Hero,2015.0,3500000.0,12058.0,tmdb,998.0,0.345,pas de date US,1
+tt1950135,Drunk Wedding,2015.0,600000.0,3301.0,tmdb,963.0,0.55,sortie normale (3),0
+tt0851471,Sir Billi,2012.0,15000000.0,15838.0,tmdb,955.0,0.106,sortie limitée (2),1
+tt0172109,Alex l'ariete,2000.0,3500000.0,4775.0,tmdb,945.0,0.136,pas de date US,1
+tt0092220,Windrider,1986.0,2500000.0,19367.0,tmdb,925.0,0.775,sortie limitée (2),1
+tt0092967,End of the Line,1987.0,3000000.0,25000.0,tmdb,919.0,0.833,sortie limitée (2),1
+tt0228277,Everything Put Together,2000.0,500000.0,2823.0,tmdb,834.0,0.565,sortie normale (3),0
+tt4742670,The von Trapp Family: A Life of Music,2015.0,17000000.0,99967.0,tmdb,809.0,0.588,pas de date US,1
+tt0479140,Ripple Effect,2007.0,12000000.0,14059.0,tmdb,790.0,0.117,sortie limitée (2),1
+tt6157970,Wheely,2018.0,20000000.0,49983.0,wikidata,788.0,0.25,pas de date US,1
+tt27664301,The Partisan,2025.0,8716125.0,2224.0,tmdb,740.0,0.026,pas de date US,1
+tt0401385,Say Uncle,2005.0,650000.0,5361.0,tmdb,713.0,0.825,sortie limitée (2),1
+tt1210039,Blood Done Sign My Name,2010.0,10000000.0,82739.0,tmdb,710.0,0.827,sortie limitée (2),1
+tt0408281,"The Tulse Luper Suitcases, Part 2: Vaux to the Sea",2004.0,10000000.0,24250.0,tmdb,702.0,0.242,pas de date US,1
+tt0493395,Badland,2007.0,10000000.0,25309.0,tmdb,671.0,0.253,sortie limitée (2),1
+tt4927984,Tomato Red: Blood Money,2017.0,2000000.0,5504.0,tmdb,635.0,0.275,"vidéo, streaming, TV (4-6)",1
+tt1663631,Crazy Eyes,2012.0,10000000.0,6106.0,tmdb,610.0,0.061,sortie normale (3),0
+tt3956336,American Dresser,2018.0,2000000.0,2231.0,tmdb,571.0,0.112,"vidéo, streaming, TV (4-6)",1
+tt1754633,The Ghastly Love of Johnny X,2012.0,2000000.0,2436.0,tmdb,548.0,0.122,sortie normale (3),0
+tt0379561,"The Tulse Luper Suitcases, Part 3: From Sark to the Finish",2004.0,10000000.0,12000.0,tmdb,515.0,0.12,pas de date US,1
+tt0492869,Antonia,2006.0,500000.0,3550.0,tmdb,449.0,0.71,pas de date US,1
+tt10014838,The Forgotten,2019.0,625000.0,1420.0,tmdb,433.0,0.227,pas de date US,1
+tt0405024,Hum Kaun Hai?,2004.0,55783762.0,50753.0,tmdb,430.0,0.091,pas de date US,1
+tt1535430,Cheburashka,2010.0,6000000.0,54034.0,tmdb,423.0,0.901,pas de date US,1
+tt0140558,Solo for Clarinet,1998.0,6800000.0,19278.0,tmdb,423.0,0.284,pas de date US,1
+tt2072164,Happy Magic,2011.0,8000000.0,8557.0,tmdb,407.0,0.107,sortie normale (3),0
+tt0122194,Trash,1999.0,850000.0,5154.0,tmdb,400.0,0.606,sortie normale (3),0
+tt3529612,River of Fundament,2014.0,5000000.0,44840.0,tmdb,397.0,0.897,sortie normale (3),0
+tt0407814,Full Grown Men,2006.0,2000000.0,13716.0,tmdb,372.0,0.686,festival seulement (1),1
+tt33422468,PAPmusic - Animation for Fashion,2024.0,4869884.0,6700.0,tmdb,370.0,0.138,pas de date US,1
+tt5120010,Perfect Health,2017.0,830000.0,4297.0,tmdb,361.0,0.518,festival seulement (1),1
+tt1435475,"Tambourine, Drum",2009.0,2000000.0,14800.0,wikidata,361.0,0.74,pas de date US,1
+tt1772422,Outside Bet,2012.0,7500000.0,21276.0,tmdb,357.0,0.284,pas de date US,1
+tt2851314,Piégé,2014.0,3000000.0,19585.0,tmdb,353.0,0.653,pas de date US,1
+tt9334814,Il Regno,2020.0,800000.0,2880.0,tmdb,311.0,0.36,pas de date US,1
+tt8483272,Strike,2018.0,16800000.0,24743.0,tmdb,271.0,0.147,sortie normale (3),0
+tt9448656,Çinar,2018.0,200000.0,1000.0,tmdb,262.0,0.5,pas de date US,1
+tt32276913,Fine Young Men,2024.0,1500000.0,4548.0,tmdb,249.0,0.303,festival seulement (1),1
+tt1813519,My Lai Four,2010.0,2000000.0,13376.0,tmdb,247.0,0.669,pas de date US,1
+tt4473938,The Miracle of Tekir,2015.0,1800000.0,2968.0,tmdb,237.0,0.165,pas de date US,1
+tt20247118,Erik Stoneheart,2022.0,1591000.0,13877.0,tmdb,202.0,0.872,pas de date US,1
+tt2410266,Zhazhda,2013.0,1200000.0,10130.0,tmdb,202.0,0.844,pas de date US,1
+tt0120171,The Souler Opposite,1998.0,6000000.0,4801.0,tmdb,199.0,0.08,sortie normale (3),0
+tt17663238,I'll Play Mother,2024.0,10000000.0,57009.0,tmdb,197.0,0.57,"vidéo, streaming, TV (4-6)",1
+tt28618654,Down,2025.0,180000000.0,1481368.0,tmdb,186.0,0.823,pas de date US,1
+tt3751126,Sming,2014.0,15000000.0,89038.0,tmdb,173.0,0.594,pas de date US,1
+tt16961210,Jailbird,2022.0,1700000.0,13764.0,tmdb,165.0,0.81,pas de date US,1
+tt2309220,Greatest Hits,2012.0,320000.0,2333.0,tmdb,148.0,0.729,pas de date US,1
+tt1280016,The Childhood of Icarus,2009.0,1500000.0,1493.0,tmdb,131.0,0.1,pas de date US,1
+tt0861747,Zenitram,2010.0,4168500.0,20600.0,tmdb,119.0,0.494,pas de date US,1
+tt15086202,Milarepa,2025.0,3482910.0,29155.0,tmdb,114.0,0.837,pas de date US,1
+tt1107828,Korolyov,2007.0,6000000.0,31000.0,tmdb,103.0,0.517,pas de date US,1
+tt11197384,Hillary: Ocean to Sky,2019.0,20000000.0,70049.0,tmdb,92.0,0.35,pas de date US,1
+tt3513068,Twice Upon a Time in the West,2015.0,610000.0,1045.0,tmdb,75.0,0.171,pas de date US,1
+tt2460506,Mi America,2015.0,2100000.0,3330.0,tmdb,69.0,0.159,sortie normale (3),0
+tt29002105,A Blind Bargain,2025.0,2500000.0,7104.0,tmdb,67.0,0.284,sortie normale (3),0
+tt1461277,Skoro vesna,2009.0,2000000.0,8544.0,tmdb,64.0,0.427,pas de date US,1
+tt6073576,Path to the Dream,2018.0,17000000.0,60622.0,tmdb,28.0,0.357,pas de date US,1
+tt6449580,Ot,2016.0,250000.0,2000.0,tmdb,27.0,0.8,pas de date US,1
+tt13736010,Mamma qui comando io,2023.0,2000000.0,13026.0,tmdb,21.0,0.651,pas de date US,1
+tt2386377,Zama Zama,2012.0,542000.0,4912.0,tmdb,21.0,0.906,pas de date US,1
+tt6264558,Mi Mamá Lora,2016.0,1000000.0,1661.0,tmdb,19.0,0.166,festival seulement (1),1
+tt5485420,Ten,2017.0,800000.0,4880.0,tmdb,9.0,0.61,pas de date US,1
+tt22876530,Our Land,2025.0,537000.0,1572.0,tmdb,,0.293,pas de date US,1
