@@ -136,8 +136,8 @@ Genres trop rares, sans indicatrice : *News* (16 films), *Reality-TV* (5), *Adul
 
 | Variable | Pourquoi elle est absente |
 | --- | --- |
-| `main_actors` | Ajoutée au schéma commun le 17/12 (branche de P1), après la production du dataset propre (16/12) ; elle reste dans la v0 (`main_actors__omdb`) |
-| `us_gross_usd` | Recettes des États-Unis seulement : pas utilisée pour `class` (décision 9) ; elle reste dans la v0 (`us_gross_usd__omdb`, `us_gross_usd__kaggle_imdb5000`) |
+| `main_actors` | Ajoutée au schéma par P1 le 14/12 pour nommer les acteurs d'IMDB 5000 à la fusion, arrivée dans main le 17/12. Écartée du dataset propre (`NOT_IN_CLEAN`, notebook 03, section 0), prévue pour le livrable 2 ; elle reste dans la v0 (`main_actors__omdb`) |
+| `us_gross_usd` | Recettes des États-Unis seulement : pas utilisée pour `class` (décision 9), écartée du dataset propre (`NOT_IN_CLEAN`, notebook 03, section 0) ; elle reste dans la v0 (`us_gross_usd__omdb`, `us_gross_usd__kaggle_imdb5000`) |
 
 ---
 

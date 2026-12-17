@@ -74,7 +74,7 @@ La colonne « Connue avant la sortie ? » prépare le livrable 2 : les colonnes 
 
 Un membre peut ajouter une colonne : il l'ajoute à `CANONICAL_COLUMNS` dans `schema.py` et au dictionnaire des variables.
 
-**Le nettoyage (P3) lit ce schéma** : chaque colonne canonique présente dans la v0 est combinée entre sources et gardée dans le dataset propre si elle a moins de 65 % de vides. Ajouter une colonne ici change donc le dataset propre au prochain lancement du notebook 03.
+**Le nettoyage (P3) lit ce schéma** : chaque colonne canonique présente dans la v0 est combinée entre sources et gardée dans le dataset propre si elle a moins de 65 % de vides. Ajouter une colonne ici change donc le dataset propre au prochain lancement du notebook 03. Exception : les colonnes de `NOT_IN_CLEAN` (notebook 03, section 0) ne sont pas reprises dans le dataset propre : `us_gross_usd` (recettes des États-Unis seulement) et `main_actors` (prévue pour le livrable 2).
 
 **Colonnes ajoutées par P3 dans le dataset propre**, hors de ce tableau : `in_collection`, `runtime_imputed`, `original_language_grouped`, `budget_usd_source`, `revenue_usd_source` et 21 indicatrices `genre_*`. Les indicateurs `in_*`, `n_sources`, `*_source` et `in_collection` ne sont pas dans `LEAKAGE_COLUMNS`, mais ils dépendent de la notoriété du film : à ne pas utiliser tels quels au livrable 2. Détail et chiffres : [docs/data_dictionary.md](docs/data_dictionary.md).
 
