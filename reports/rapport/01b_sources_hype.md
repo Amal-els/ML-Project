@@ -1,4 +1,6 @@
-# Sources complémentaires : l'attente du public avant la sortie
+# 3. Sources complémentaires : l'attente du public avant la sortie
+
+> Responsable : P2. Collecte répartie entre les membres de l'équipe (`docs/collecte_partagee.md`). Fiches de source : `data/raw/wikipedia/`, `data/raw/google_trends/`, `data/raw/youtube/`.
 
 ## 1. Pourquoi ces sources
 
@@ -50,7 +52,7 @@ Toutes les valeurs sont calculées sur une **fenêtre qui se termine la veille d
      wikipedia_*.csv      google_trends_*.csv        youtube_*.csv
             └─────────────────────┼──────────────────────┘
                                   ▼
-                    jointure sur imdb_id (préparation)
+                    jointure sur imdb_id (livrable 2)
 ```
 
 Code : `src/movies/collect/` (`wikipedia.py`, `google_trends.py`, `youtube.py`, et `films.py` pour les parties communes).
@@ -231,4 +233,4 @@ Exemple :
 | Google Trends | 3 441 | niveau sur 7, 30 et 90 jours, croissance, jour du pic | collecte partielle ; titres ambigus |
 | YouTube | 10 616 | nombre de bandes-annonces, délai avant la sortie, chaîne officielle, durée | dates après la sortie pour un tiers des films |
 
-Ces trois sources n'ajoutent aucun film au jeu de données : elles ajoutent des colonnes, jointes sur `imdb_id`. Elles ne couvrent qu'une partie des films (surtout les plus récents), leurs valeurs manquantes devront donc être traitées avant la modélisation.
+Ces trois sources n'ajoutent aucun film au jeu de données : elles ajoutent des colonnes, qui seront jointes sur `imdb_id` au livrable 2. Elles ne font pas encore partie de la fusion (v0) ni du dataset préparé (chapitre 4). Elles ne couvrent qu'une partie des films, surtout les plus récents : parmi les 10 810 films qui ont une `class`, 2 598 ont des vues Wikipedia, 4 677 des données YouTube et 1 389 des données Google Trends. Leurs valeurs manquantes devront donc être traitées avant la modélisation, et les collectes YouTube et Google Trends, encore partielles, devront être terminées.

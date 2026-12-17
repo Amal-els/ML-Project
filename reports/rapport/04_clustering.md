@@ -1,6 +1,6 @@
-# Clustering
+# 6. Clustering
 
-> Rédigé par P5. Notebook : `notebooks/05_clustering.ipynb` (`RANDOM_STATE = 42`). Figures : `reports/figures/clustering/`.
+> Responsable : P5. Notebook : `notebooks/05_clustering.ipynb` (`RANDOM_STATE = 42`). Figures : `reports/figures/clustering/`.
 
 **Question.** Les films forment-ils des groupes naturels selon leur profil (budget, durée, popularité, note), et ces groupes diffèrent-ils par leur taux de succès ? Le clustering est une méthode **non supervisée** : la cible `class` n'est jamais donnée à l'algorithme. On ne s'en sert qu'à la fin, pour comparer les groupes.
 
@@ -41,7 +41,7 @@ Parmi les 10 810 films qui ont une `class`, 47 sont écartés parce qu'une des c
 
 On a calculé K-means pour k = 2 à 10 (`n_init = 10`), avec la méthode du coude et le score de silhouette.
 
-![Méthode du coude et silhouette](../figures/clustering/kmeans_choice_k.png)
+![Figure 6.1 — Méthode du coude et silhouette](../figures/clustering/kmeans_choice_k.png)
 
 L'inertie décroît régulièrement, **sans coude net**. La silhouette est maximale pour k = 2, mais ce découpage sépare seulement deux familles (3,3 M$ de budget et 4 000 votes contre 20 M$ et 65 000 votes) et n'apprend rien. Les candidats ont donc été comparés sur trois critères supplémentaires : la **stabilité** (indice de Rand ajusté, ARI, entre quatre initialisations différentes), la taille du plus petit groupe et la lecture des profils.
 
@@ -68,7 +68,7 @@ Une silhouette d'environ 0,20 est faible : **les groupes se chevauchent**. Les f
 
 La classification ascendante hiérarchique (méthode de Ward, qui minimise la variance interne comme K-means) a été calculée sur **tous** les films : 58 millions de distances entre paires, quelques secondes de calcul. Un premier essai sur des échantillons de 3 000 films donnait un nombre de groupes suggéré qui changeait d'un tirage à l'autre (3 ou 5) ; il a été abandonné.
 
-![Dendrogramme de la CAH](../figures/clustering/cah_dendrogram.png)
+![Figure 6.2 — Dendrogramme de la CAH](../figures/clustering/cah_dendrogram.png)
 
 L'écart de hauteur entre deux coupures mesure le caractère « naturel » d'un nombre de groupes :
 
@@ -88,7 +88,7 @@ La séparation en 2 groupes est la plus nette, suivie de 3 groupes et de **5 gro
 
 L'analyse en composantes principales projette les cinq variables sur deux axes. Elle sert uniquement à **visualiser** : les groupes sont calculés sur les cinq variables, pas sur ces deux axes.
 
-![ACP : groupes et cercle des corrélations](../figures/clustering/pca_clusters.png)
+![Figure 6.3 — ACP : groupes et cercle des corrélations](../figures/clustering/pca_clusters.png)
 
 Les numéros de la figure correspondent aux groupes suivants : **0** films longs et bien notés, **1** films mal notés, **2** films anciens, **3** productions moyennes à grandes, **4** micro-budgets.
 
@@ -126,7 +126,7 @@ Les recettes n'ont pas servi à former les groupes ; elles figurent ici pour les
 
 `class` vaut 1 si les recettes valent au moins deux fois le budget (ROI ≥ 2), 0 sinon.
 
-![Taux de succès par groupe](../figures/clustering/success_rate_by_cluster.png)
+![Figure 6.4 — Taux de succès par groupe](../figures/clustering/success_rate_by_cluster.png)
 
 | Groupe | Taux de succès |
 | --- | --- |

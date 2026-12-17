@@ -41,10 +41,11 @@ Le lien entre groupes et `class` est faible à modéré (V de Cramér = 0,19) et
 | [docs/](docs/) | Fiche projet, plan de travail |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Dictionnaire des variables : chaque colonne du dataset propre et de la v0, sources « hype », variables d'historique, fuites |
 | [docs/merge_trace.md](docs/merge_trace.md) | Fusion des sources, colonne par colonne (P2) |
+| [docs/journal_preparation.md](docs/journal_preparation.md) | Journal détaillé des décisions de préparation : chiffres, alternatives étudiées, vérifications à la main (P3) |
 | [docs/collecte_omdb.md](docs/collecte_omdb.md) | Collecte OMDb répartie entre 4 personnes et 12 clés |
 | [docs/collecte_partagee.md](docs/collecte_partagee.md) | Collecte YouTube et Google Trends répartie en 5 parts |
 | `data/raw/<source>/SOURCE.md` | Fiche de chaque source : origine, date, taille, licence, problèmes connus |
-| [reports/rapport/](reports/rapport/) | Sections du rapport, une par étape |
+| [reports/rapport/](reports/rapport/) | Rapport du livrable 1 : page de garde et sommaire (`000_page_de_garde.md`), puis une section par chapitre |
 
 ## Démarrage
 
@@ -127,11 +128,11 @@ ML-Project/
 │   └── track_record.py                historique des équipes et concurrence (livrable 2)
 ├── tests/                     tests des contrats, de la fusion, du nettoyage et des collecteurs
 ├── reports/
-│   ├── rapport/               une section Markdown par étape (00 … 05, 01b sources « hype »)
+│   ├── rapport/               page de garde (000), puis une section Markdown par chapitre (00 … 05, 01b sources « hype »)
 │   ├── figures/               business/ (P1), preparation/ (P3), analysis/ (P4), clustering/ (P5)
 │   ├── tables/preparation/    tableaux de l'audit et des règles de nettoyage, 01 à 31 (P3)
 │   └── cleaning_log.csv       journal de chaque opération de nettoyage (P3)
-└── docs/                      fiche projet, plan, dictionnaire, trace de la fusion, guides de collecte
+└── docs/                      fiche projet, plan, dictionnaire, trace de la fusion, journal de préparation, guides de collecte
 ```
 
 ## Répartition

@@ -6,7 +6,7 @@ Ce document décrit chaque colonne des fichiers de données du projet : ce qu'el
 | --- | --- | --- | --- |
 | `data/raw/<source>/…` | selon la source | Données brutes, telles que reçues | Fiche `SOURCE.md` de chaque source |
 | `data/interim/movies_merged_v0.csv` | 25 758 × 127 | Fusion des sources, sans arbitrage (P2) | Section 3 ci-dessous et [merge_trace.md](merge_trace.md) |
-| `data/processed/movies_clean.csv` | 22 922 × 58 | **Dataset propre**, une valeur par variable (P3) | Section 2 ci-dessous et `reports/rapport/02_preparation.md` |
+| `data/processed/movies_clean.csv` | 22 922 × 58 | **Dataset propre**, une valeur par variable (P3) | Section 2 ci-dessous, `reports/rapport/02_preparation.md` et `docs/journal_preparation.md` |
 | `data/raw/wikipedia`, `youtube`, `google_trends` | 3 441 à 10 616 films | Attente du public avant la sortie (P2), **pas encore jointes** | Section 4 |
 | calculées par `src/movies/track_record.py` | 25 758 × 33 | Historique des équipes et concurrence, **pas encore générées** | Section 5 |
 
@@ -45,7 +45,7 @@ Chiffres calculés le 17/12/2026 sur la version finale de `movies_clean.csv` (av
 | `release_date` | date | Date de sortie (souvent la première sortie, festival compris) | `AAAA-MM-JJ` | fusionnée par P2 : TMDB > Wikidata > Kaggle > OMDb | 0,04 (10 films) | 0 | non |
 | `release_month` | entier | Mois de sortie | 1 à 12 ; **vide si la date est un 1er janvier** (date par défaut quand seule l'année est connue, décision 5) | calculée (P3) | 5,4 | 1,3 | non |
 
-`year` et l'année de `release_date` diffèrent pour 1 817 films (7,9 %) : `year` est l'année IMDb, `release_date` peut être une sortie en festival ou dans un autre pays (décision 11 de la préparation).
+`year` et l'année de `release_date` diffèrent pour 1 817 films (7,9 %) : `year` est l'année IMDb, `release_date` peut être une sortie en festival ou dans un autre pays (décision 11 du journal de préparation, `docs/journal_preparation.md`).
 
 ### 2.2 Description du film (connue avant la sortie)
 
