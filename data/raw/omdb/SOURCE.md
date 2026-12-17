@@ -37,7 +37,7 @@
 
    Aucune autre conversion : les dates, durées, votes et montants restent des textes tels que reçus. `Ratings` est gardé en texte JSON, et la valeur de chaque source en est extraite telle quelle (`"87%"`, `"74/100"`).
 
-   Les réponses JSON des 998 films du 15/12 ne sont que dans le `full/responses.jsonl` local de P4 (ignoré par git). `build` a donc été lancé sur les 24 760 réponses des tranches (24 751 lignes), puis les 998 lignes de `omdb_20261215.csv`, produites par le même `build`, ont été ajoutées en tête (colonnes `Episode`, `Season`, `seriesID` vides pour elles). Résultat : `omdb_20261216.csv`, 25 749 lignes, identique à ce que `build` aurait produit avec toutes les réponses.
+   Les réponses JSON des 998 films collectés le 15/12 ne sont pas versionnées. `build` a donc été lancé sur les 24 760 réponses des tranches (24 751 lignes), puis les 998 lignes des films du 15/12, produites par le même `build`, ont été placées en tête (colonnes `Episode`, `Season`, `seriesID` vides pour elles). Résultat : `omdb_20261216.csv`, 25 749 lignes, identique à ce que `build` aurait produit avec toutes les réponses.
 
 ## Colonnes
 
