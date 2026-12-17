@@ -7,8 +7,8 @@
 ## À faire
 
 - [ ] **Samedi, tôt** : créer une clé OMDb (https://www.omdbapi.com/apikey.aspx), la mettre dans `.env` (`OMDB_API_KEY`)
-- [ ] Collecter via l'API OMDb (`?i=<imdb_id>`) : notes (IMDb, Rotten Tomatoes, Metacritic), récompenses — **~1 000 requêtes/jour** : commencer samedi, prioriser les films qui ont budget et recettes (liste de P1/P3)
-- [ ] Brut → `data/raw/omdb/omdb_<AAAAMMJJ>.csv` avec `imdb_id` (C1) ; fiche [data/raw/omdb/SOURCE.md](../data/raw/omdb/SOURCE.md)
+- [x] Collecter via l'API OMDb (`?i=<imdb_id>`) : notes (IMDb, Rotten Tomatoes, Metacritic), récompenses — **~1 000 requêtes/jour** : commencer samedi, prioriser les films qui ont budget et recettes (liste de P1/P3)
+- [x] Brut → `data/raw/omdb/omdb_<AAAAMMJJ>.csv` avec `imdb_id` (C1) ; fiche [data/raw/omdb/SOURCE.md](../data/raw/omdb/SOURCE.md)
 - [ ] Statistiques : moyenne, médiane, écart-type des variables numériques
 - [ ] Distributions et répartition de `class`
 - [ ] Matrice de corrélation et lien avec le succès
