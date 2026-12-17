@@ -1,0 +1,28 @@
+controle,valeur,attendu,statut
+films,22922.0,22922.0,ok
+colonnes,58.0,58.0,ok
+imdb_id en double,0.0,0.0,ok
+lignes entièrement en double,0.0,0.0,ok
+caractères cassés (U+FFFD) dans le fichier,0.0,0.0,ok
+années hors de la période,0.0,0.0,ok
+release_date illisible (non vide),0.0,0.0,ok
+release_month différent du mois de release_date,0.0,0.0,ok
+dates au 1er janvier avec un mois renseigné (décision 5),0.0,0.0,ok
+durée < 40 min ou vide,0.0,0.0,ok
+budget < 10000 $ (règle A),0.0,0.0,ok
+budget égal aux recettes (règle B),0.0,0.0,ok
+ROI exactement 100 ou 1 000 (règle C),0.0,0.0,ok
+class différente de la règle ROI >= seuil (C4),0.0,0.0,ok
+content_rating hors des 5 groupes (décision 10),0.0,0.0,ok
+pays qui ne sont pas des codes ISO à 2 lettres (décision 9),0.0,0.0,ok
+films avec class,10810.0,,info
+taux de succès (%),41.7,,info
+"vides max. d'une variable connue avant la sortie, films avec class (%) : content_rating",25.8,,info
+colonnes connues après la sortie (LEAKAGE_COLUMNS),12.0,,info
+films sans release_date,10.0,,info
+recettes < 100 000 $ pour un budget > 1 M$ (films avec class),221.0,,limite connue
+ROI > 20 (films avec class),237.0,,limite connue
+ROI > 100 (films avec class),34.0,,limite connue
+"durée > 240 min (films réels, gardés)",15.0,,limite connue
+année de release_date différente de year (décision 11),1817.0,,limite connue
+écart année / date de 7 ans ou plus (décision 11),13.0,,limite connue

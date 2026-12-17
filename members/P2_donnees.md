@@ -1,7 +1,7 @@
 # P2 — Compréhension des données · Source : IMDb
 
 **Rôle** : collecter IMDb, fusionner les cinq sources, rédiger le dictionnaire des variables, faire un premier état de la qualité.
-**Branche** : `p2-donnees` · **Notebook** : [notebooks/02_data_understanding_merge.ipynb](../notebooks/02_data_understanding_merge.ipynb)
+**Branche** : `p2-data` · **Notebook** : [notebooks/02_data_understanding_merge.ipynb](../notebooks/02_data_understanding_merge.ipynb)
 **Code** : [src/movies/collect/imdb.py](../src/movies/collect/imdb.py), [src/movies/merge.py](../src/movies/merge.py)
 
 ## À faire

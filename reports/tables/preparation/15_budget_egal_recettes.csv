@@ -1,0 +1,120 @@
+imdb_id,title,year,budget_usd,revenue_usd,budget_usd_source,revenue_usd_source
+tt0046534,The War of the Worlds,1953.0,2000000.0,2000000.0,kaggle,kaggle
+tt0063850,If....,1968.0,500000.0,500000.0,wikidata,kaggle
+tt0068564,Winter Comes Early,1971.0,600000.0,600000.0,tmdb,tmdb
+tt0074597,The Gumball Rally,1976.0,4500000.0,4500000.0,wikidata,tmdb
+tt0075359,Two-Minute Warning,1976.0,6700000.0,6700000.0,tmdb,tmdb
+tt0089997,Seven Minutes in Heaven,1986.0,31430.0,31430.0,tmdb,tmdb
+tt0103295,Swordsman II,1992.0,4439832.0,4439832.0,kaggle,tmdb
+tt0107460,The Kung Fu Scholar,1994.0,5000000.0,5000000.0,tmdb,tmdb
+tt0116768,Kids in the Hall: Brain Candy,1996.0,8000000.0,8000000.0,wikidata,wikidata
+tt0120108,The Proposition,1998.0,147773.0,147773.0,kaggle,tmdb
+tt0152148,Razia Sultan,1983.0,100000.0,100000.0,tmdb,tmdb
+tt0162973,Get Real,1998.0,1200000.0,1200000.0,tmdb,tmdb
+tt0168612,The Playaz Court,2000.0,10000.0,10000.0,tmdb,tmdb
+tt0242572,I Have Found It,2000.0,500000.0,500000.0,tmdb,tmdb
+tt0304417,Monique,2002.0,984936.0,984936.0,tmdb,tmdb
+tt0342062,Ethereal,2002.0,10000.0,10000.0,tmdb,tmdb
+tt0352757,Raja,2002.0,500000.0,500000.0,tmdb,tmdb
+tt0354946,Suyamvaram,1999.0,500000.0,500000.0,tmdb,tmdb
+tt0366874,Parasuram,2003.0,500000.0,500000.0,tmdb,tmdb
+tt0368400,Vaalee,1999.0,500000.0,500000.0,tmdb,tmdb
+tt0377321,Aasai,1995.0,500000.0,500000.0,tmdb,tmdb
+tt0381442,Narco,2004.0,823258.0,823258.0,tmdb,tmdb
+tt0403848,The Ape,2005.0,225000.0,225000.0,tmdb,tmdb
+tt0417241,Villain,2002.0,500000.0,500000.0,kaggle,kaggle
+tt0442781,Varalaaru,2006.0,500000.0,500000.0,tmdb,tmdb
+tt0446683,Domino One,2005.0,10000.0,10000.0,tmdb,tmdb
+tt0460836,Ji,2005.0,500000.0,500000.0,tmdb,tmdb
+tt0462703,Antarctic Journal,2005.0,6500000.0,6500000.0,wikidata,tmdb
+tt0757920,The Pastry Girl,2002.0,10000.0,10000.0,tmdb,tmdb
+tt0807944,Dheena,2001.0,500000.0,500000.0,tmdb,tmdb
+tt0810823,The Deaths of Ian Stone,2007.0,10000.0,10000.0,tmdb,tmdb
+tt0816605,Paramasivan,2006.0,500000.0,500000.0,tmdb,tmdb
+tt0865297,The Black Balloon,2008.0,5000000.0,5000000.0,tmdb,tmdb
+tt0876291,Tirupathi,2006.0,500000.0,500000.0,tmdb,tmdb
+tt0984177,Amarkalam,1999.0,500000.0,500000.0,tmdb,tmdb
+tt0984202,Kadhal Kottai,1996.0,500000.0,500000.0,tmdb,tmdb
+tt0984240,Unnai Kodu Ennai Tharuven,2000.0,500000.0,500000.0,tmdb,tmdb
+tt1039651,Yona Yona Penguin,2009.0,12000000.0,12000000.0,wikidata,wikidata
+tt1039952,Citizen,2001.0,500000.0,500000.0,tmdb,tmdb
+tt10555920,The Cabin House,2019.0,13000000.0,13000000.0,tmdb,tmdb
+tt10974942,It Ends with a Knife,2019.0,10000.0,10000.0,tmdb,tmdb
+tt1152830,The Joneses,2011.0,10000.0,10000.0,tmdb,tmdb
+tt1167675,Saint,2010.0,4000000.0,4000000.0,tmdb,tmdb
+tt12171216,Two Sister,2010.0,10000.0,10000.0,tmdb,tmdb
+tt12649538,One Life at a Time,2020.0,100000.0,100000.0,tmdb,tmdb
+tt1291643,Niloofar,2008.0,10000.0,10000.0,tmdb,tmdb
+tt1311638,Aegan,2008.0,500000.0,500000.0,tmdb,tmdb
+tt13129744,"Estremecer, Lejos de ti.",2018.0,10000.0,10000.0,tmdb,tmdb
+tt13463474,Unerhört!,2020.0,20000.0,20000.0,tmdb,tmdb
+tt13475870,Snehithulu,1998.0,10000.0,10000.0,tmdb,tmdb
+tt13502066,Fukrey Boyzzz: Space Mein Fukrapanti,2020.0,10000.0,10000.0,tmdb,tmdb
+tt13731258,Aanai,2005.0,500000.0,500000.0,tmdb,tmdb
+tt1388441,Mugavari,2000.0,500000.0,500000.0,kaggle,kaggle
+tt1400365,Sarvam,2009.0,2000000.0,2000000.0,tmdb,tmdb
+tt14023894,Camellia Sisters,2021.0,2000000.0,2000000.0,tmdb,tmdb
+tt1414378,Tracker,2010.0,6500000.0,6500000.0,kaggle,wikidata
+tt1431347,Motherland,2009.0,10000.0,10000.0,tmdb,tmdb
+tt14981056,Xing Lin Chun Nuan,1992.0,10000.0,10000.0,tmdb,tmdb
+tt1758666,Jai Surya,2004.0,500000.0,500000.0,tmdb,tmdb
+tt1791681,Treehouse,2014.0,3250000.0,3250000.0,tmdb,tmdb
+tt1810522,Aalwar,2007.0,500000.0,500000.0,tmdb,tmdb
+tt1821536,Manikanda,2007.0,500000.0,500000.0,tmdb,tmdb
+tt1849814,Salve,2010.0,10000.0,10000.0,tmdb,tmdb
+tt1861356,Jana,2004.0,500000.0,500000.0,tmdb,tmdb
+tt1870538,The Hidden Persuaders,2011.0,50000.0,50000.0,tmdb,tmdb
+tt1870555,The Other Wife,2007.0,10000.0,10000.0,tmdb,tmdb
+tt1921078,Saint Petersburg,2010.0,10000.0,10000.0,tmdb,tmdb
+tt1999910,Kireedam,2007.0,500000.0,500000.0,tmdb,tmdb
+tt2041488,Thunderstruck,2012.0,587211.0,587211.0,tmdb,tmdb
+tt20420612,Nautanki,2022.0,10000.0,10000.0,tmdb,tmdb
+tt2051879,Europa Report,2013.0,125687.0,125687.0,kaggle,tmdb
+tt2106749,The Warning,2012.0,500000.0,500000.0,tmdb,tmdb
+tt2118624,The Final Girls,2015.0,4500000.0,4500000.0,wikidata,tmdb
+tt2386342,Anjaneya,2003.0,500000.0,500000.0,tmdb,tmdb
+tt26670820,Interrogated,2023.0,15000.0,15000.0,tmdb,tmdb
+tt2795122,"Half Mine, Half Yours",2006.0,10000.0,10000.0,tmdb,tmdb
+tt28028430,Into the Gravel Pit,2025.0,30000.0,30000.0,tmdb,tmdb
+tt28561745,For the Love of Cash,2022.0,25000.0,25000.0,tmdb,tmdb
+tt29537023,Fairtex 'The Real Deal',2023.0,20000.0,20000.0,tmdb,tmdb
+tt2972362,Hwayi: A Monster Boy,2013.0,16400000.0,16400000.0,tmdb,tmdb
+tt30141489,Aranya,2025.0,1000000.0,1000000.0,tmdb,tmdb
+tt3021842,Present Perfect Continuous Tense,2013.0,19968.0,19968.0,tmdb,tmdb
+tt31522158,Torino Criminale Blood Revenge,2023.0,10000.0,10000.0,tmdb,tmdb
+tt3510520,Negar's Role,2014.0,100000.0,100000.0,tmdb,tmdb
+tt3593046,Lost in the Sun,2015.0,25000.0,25000.0,tmdb,tmdb
+tt36734132,Heartbeat of a Drum Horse,2025.0,80000.0,80000.0,tmdb,tmdb
+tt4345774,The Lies We Tell But the Secrets We Keep: Part 3,2014.0,25000.0,25000.0,tmdb,tmdb
+tt4498818,Dreamy,2014.0,100000.0,100000.0,tmdb,tmdb
+tt4507090,Ennai Thalatta Varuvala,2003.0,500000.0,500000.0,tmdb,tmdb
+tt4590218,Cumbia la reina,2015.0,100000.0,100000.0,tmdb,tmdb
+tt4717208,Cops and Robbers,2017.0,5500000.0,5500000.0,tmdb,tmdb
+tt4942750,Wunder der Lebenskraft,2015.0,200000.0,200000.0,tmdb,tmdb
+tt5141848,Rabidity,2016.0,10000.0,10000.0,tmdb,tmdb
+tt5458364,Oru Murai Vanthu Paarthaya,2016.0,300000.0,300000.0,tmdb,tmdb
+tt5468300,Sound and Fury,2016.0,10000.0,10000.0,tmdb,tmdb
+tt5742306,Parting,2016.0,10000.0,10000.0,tmdb,tmdb
+tt5994874,Blurry,2016.0,10000.0,10000.0,tmdb,tmdb
+tt6207956,Blockage,2017.0,10000.0,10000.0,tmdb,tmdb
+tt6209534,Azar,2017.0,10000.0,10000.0,tmdb,tmdb
+tt6211418,7 Months Pregnant,2016.0,80000.0,80000.0,tmdb,tmdb
+tt6213850,Searing Summer,2017.0,10000.0,10000.0,tmdb,tmdb
+tt6217724,Axing,2018.0,10000.0,10000.0,tmdb,tmdb
+tt6224580,The Human Comedy,2017.0,10000.0,10000.0,tmdb,tmdb
+tt6228672,Immortality,2016.0,10000.0,10000.0,tmdb,tmdb
+tt6237562,Rabbit,2018.0,10000.0,10000.0,tmdb,tmdb
+tt6449342,Thiruvannamalai,2008.0,500000.0,500000.0,tmdb,tmdb
+tt7444626,Child of Nature,2019.0,1000000.0,1000000.0,tmdb,tmdb
+tt7897348,Lottery,2018.0,10000.0,10000.0,tmdb,tmdb
+tt7897432,Istanbul Junction,2018.0,10000.0,10000.0,tmdb,tmdb
+tt7901384,Don't Be Embarrassed,2018.0,10000.0,10000.0,tmdb,tmdb
+tt7901408,Confiscation,2018.0,10000.0,10000.0,tmdb,tmdb
+tt7960962,Las llaves de la memoria,2016.0,50000.0,50000.0,tmdb,tmdb
+tt8166164,Vespiary,2018.0,10000.0,10000.0,tmdb,tmdb
+tt8377736,Texas,2018.0,10000.0,10000.0,tmdb,tmdb
+tt8589358,Woman's Enemy,2018.0,10000.0,10000.0,tmdb,tmdb
+tt8967900,Soheila No. 17,2017.0,10000.0,10000.0,tmdb,tmdb
+tt9133370,Golden Men,2019.0,929868.0,929868.0,tmdb,tmdb
+tt9293926,In the Time of Hangover,2018.0,10000.0,10000.0,tmdb,tmdb
+tt9468730,The Twins,2004.0,50000.0,50000.0,tmdb,tmdb

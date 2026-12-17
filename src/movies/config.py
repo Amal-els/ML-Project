@@ -15,6 +15,7 @@ SAMPLE = DATA / "sample"
 
 REPORTS = ROOT / "reports"
 FIGURES = REPORTS / "figures"
+TABLES = REPORTS / "tables"
 
 MERGED_V0 = INTERIM / "movies_merged_v0.csv"
 CLEAN_V1 = PROCESSED / "movies_clean_v1.csv"

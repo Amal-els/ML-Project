@@ -1,0 +1,6 @@
+colonne,source_a,source_b,films_dans_les_deux,desaccords,pct_desaccords,rapport_median_a_sur_b
+budget_usd,kaggle,tmdb,5880,384,6.5,1.0
+budget_usd,kaggle,wikidata,2824,397,14.1,1.0
+budget_usd,tmdb,wikidata,3362,396,11.8,1.0
+revenue_usd,kaggle,tmdb,6920,980,14.2,1.0
+year,imdb,omdb,25739,0,0.0,1.0

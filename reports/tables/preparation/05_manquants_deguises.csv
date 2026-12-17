@@ -1,0 +1,16 @@
+colonne,zeros_ou_negatifs,entre_0_et_1000,listes_vides
+budget_usd__kaggle,6675.0,221.0,
+budget_usd__tmdb,8651.0,202.0,
+budget_usd__wikidata,0.0,18.0,
+revenue_usd__kaggle,7755.0,149.0,
+revenue_usd__tmdb,80.0,514.0,
+runtime_min__omdb,0.0,,
+genres__imdb,,,0.0
+genres__omdb,,,0.0
+countries__kaggle,,,700.0
+countries__tmdb,,,407.0
+countries__omdb,,,0.0
+production_companies__kaggle,,,1760.0
+production_companies__tmdb,,,927.0
+director__imdb,,,0.0
+director__omdb,,,0.0

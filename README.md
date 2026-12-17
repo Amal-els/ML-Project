@@ -11,7 +11,7 @@ Livrable 1 (présentation des données, préparation, analyse et clustering) : *
 | Étape | Résultat | Responsable |
 | --- | --- | --- |
 | Collecte | Kaggle, IMDb, TMDB, OMDb, Wikidata, plus les données « hype » (YouTube, Google Trends, Wikipedia) | P1 à P5 |
-| Fusion | `data/interim/movies_merged_v0.csv` : 25 758 films, 95 colonnes | P2 |
+| Fusion | `data/interim/movies_merged_v0.csv` : 25 758 films, 127 colonnes (avec OMDb) | P2 |
 | Nettoyage | `data/processed/movies_clean.csv` : 22 922 films, 58 colonnes, dont 10 810 avec `class` (41,7 % de succès) | P3 |
 | Analyse descriptive | `reports/rapport/` et `reports/figures/analysis/` | P4 |
 | Clustering | 5 groupes de films (K-means, CAH, ACP), reliés à `class` | P5 |
