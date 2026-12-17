@@ -86,7 +86,7 @@ Pour éviter les blocages :
 ## Suivi
 
 - [ ] Rôles et sources attribués, noms complétés ci-dessus
-- [ ] Clé commune et `class` confirmées (CONTRACTS.md C1, C4)
+- [x] Clé commune et `class` confirmées (CONTRACTS.md C1, C4)
 - [ ] Clés d'API TMDB et OMDb obtenues, `.env` rempli
 - [ ] Test de fusion sur 20 films réussi
 - [ ] 5 sources déposées avant dim 13 déc., 22h

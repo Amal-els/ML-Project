@@ -47,3 +47,35 @@ def test_validate_frame_rejects_bad_api_ids():
 def test_validate_frame_accepts_imdb_tconst():
     df = pd.DataFrame({"tconst": ["tt0111161", "tt0068646"], "primaryTitle": ["a", "b"]})
     assert validate_frame(df, "imdb").ok
+
+
+def test_validate_frame_downloaded_source_warns_on_bad_ids():
+    # Kaggle est téléchargé tel quel (C1) : lignes décalées signalées, pas bloquantes.
+    df = pd.DataFrame({"imdb_id": ["tt0111161", "1997-08-20", None]})
+    report = validate_frame(df, "kaggle")
+    assert report.ok
+    assert any("hors format" in w for w in report.warnings)
+
+
+def test_filename_pattern_accepts_suffixed_second_file():
+    from movies.validate import FILENAME_PATTERN
+    assert FILENAME_PATTERN.match("kaggle_20261214.csv")
+    assert FILENAME_PATTERN.match("kaggle_20261214_imdb5000.csv")["suffix"] == "imdb5000"
+    assert not FILENAME_PATTERN.match("kaggle_2026121_x.csv")
+
+
+def test_validate_frame_key_override():
+    df = pd.DataFrame({"movie_imdb_link": ["http://www.imdb.com/title/tt0499549/?ref_=fn_tt_tt_1"]})
+    assert validate_frame(df, "kaggle", key="movie_imdb_link").ok
+    assert not validate_frame(df, "kaggle").ok  # sans override : colonne imdb_id absente
+
+
+def test_latest_raw_ignores_suffixed_files(tmp_path, monkeypatch):
+    from movies import config, io
+    folder = tmp_path / "kaggle"
+    folder.mkdir()
+    for name in ("kaggle_20261214.csv", "kaggle_20261214_imdb5000.csv"):
+        (folder / name).write_text("imdb_id\n")
+    monkeypatch.setattr(config, "RAW", tmp_path)
+    assert io.latest_raw("kaggle").name == "kaggle_20261214.csv"
+    assert io.extra_raw("kaggle", "imdb5000").name == "kaggle_20261214_imdb5000.csv"

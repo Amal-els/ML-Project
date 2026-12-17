@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from pathlib import Path
 
@@ -28,13 +29,26 @@ def save_raw(df: pd.DataFrame, source: str, collected_on: date | None = None) ->
 
 
 def latest_raw(source: str) -> Path:
-    """Fichier brut le plus récent d'une source (d'après la date dans le nom)."""
+    """Fichier brut principal le plus récent d'une source (d'après la date dans le nom).
+
+    Les fichiers secondaires à suffixe (ex. kaggle_20261214_imdb5000.csv) sont ignorés :
+    on les lit avec `extra_raw()`.
+    """
     folder = config.RAW / source
-    files = sorted(
-        p for p in folder.glob(f"{source}_*.*") if p.suffix in {".csv", ".tsv", ".json"}
-    )
+    pattern = re.compile(rf"^{source}_\d{{8}}\.(csv|tsv|json)$")
+    files = sorted(p for p in folder.glob(f"{source}_*.*") if pattern.match(p.name))
     if not files:
         raise FileNotFoundError(f"aucun fichier brut pour {source!r} dans {folder}")
+    return files[-1]
+
+
+def extra_raw(source: str, suffix: str) -> Path:
+    """Fichier brut secondaire le plus récent : data/raw/<source>/<source>_<date>_<suffix>.<ext>."""
+    folder = config.RAW / source
+    pattern = re.compile(rf"^{source}_\d{{8}}_{suffix}\.(csv|tsv|json)$")
+    files = sorted(p for p in folder.glob(f"{source}_*_{suffix}.*") if pattern.match(p.name))
+    if not files:
+        raise FileNotFoundError(f"aucun fichier {source}_*_{suffix} dans {folder}")
     return files[-1]
 
 

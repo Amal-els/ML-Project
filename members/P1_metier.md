@@ -5,13 +5,14 @@
 
 ## À faire
 
-- [ ] **Samedi, avant la collecte** : valider la clé commune et le schéma ([CONTRACTS.md](../CONTRACTS.md) C1, C3)
-- [ ] **Samedi** : décider de `class` avec P2, selon les colonnes disponibles (C4) ; mettre à jour `SUCCESS_ROI_THRESHOLD` dans [src/movies/schema.py](../src/movies/schema.py) si besoin
-- [ ] Collecter 1 à 2 datasets Kaggle bruts dans `data/raw/kaggle/` (ex. *The Movies Dataset* — `movies_metadata.csv` contient `imdb_id`, `budget`, `revenue`)
-- [ ] Remplir la fiche [data/raw/kaggle/SOURCE.md](../data/raw/kaggle/SOURCE.md) et déclarer la colonne clé dans `KEY_COLUMNS`
-- [ ] Lister les colonnes à exclure au livrable 2 (fuite de données) : vérifier `LEAKAGE_COLUMNS`
+- [x] **Samedi, avant la collecte** : valider la clé commune et le schéma ([CONTRACTS.md](../CONTRACTS.md) C1, C3)
+- [x] **Samedi** : décider de `class` avec P2, selon les colonnes disponibles (C4) ; mettre à jour `SUCCESS_ROI_THRESHOLD` dans [src/movies/schema.py](../src/movies/schema.py) si besoin
+- [x] Collecter 1 à 2 datasets Kaggle bruts dans `data/raw/kaggle/` (ex. *The Movies Dataset* — `movies_metadata.csv` contient `imdb_id`, `budget`, `revenue`)
+- [x] Remplir la fiche [data/raw/kaggle/SOURCE.md](../data/raw/kaggle/SOURCE.md) et déclarer la colonne clé dans `KEY_COLUMNS`
+- [x] Lister les colonnes à exclure au livrable 2 (fuite de données) : vérifier `LEAKAGE_COLUMNS`
 - [ ] Créer le dépôt GitHub partagé, inviter l'équipe, suivre le [PLAN.md](../PLAN.md)
-- [ ] Rédiger l'introduction et la définition du succès (mardi), la conclusion (mercredi)
+- [x] Rédiger l'introduction et la définition du succès
+- [ ] Rédiger la conclusion (mercredi, après réception des sections)
 - [ ] Assembler le rapport final à partir des sections (mercredi)
 
 ## Ce qu'on rend

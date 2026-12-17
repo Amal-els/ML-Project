@@ -23,14 +23,19 @@ SOURCE_OWNERS: dict[str, str] = {
 # Les sources API écrivent directement `imdb_id`. Pour les fichiers téléchargés,
 # on déclare ici le nom d'origine. À compléter par chaque propriétaire de source.
 KEY_COLUMNS: dict[str, str] = {
-    "kaggle": "imdb_id",  # P1 : à vérifier selon le dataset choisi
+    "kaggle": "imdb_id",  # The Movies Dataset, movies_metadata.csv
     "imdb": "tconst",
     "tmdb": "imdb_id",
     "omdb": "imdb_id",
     "wikidata": "imdb_id",
 }
 
-# --- Cible (C4) — À CONFIRMER par P1 + P2 le samedi 12 décembre --------------
+# Second fichier d'une source : suffixe du nom de fichier -> colonne clé.
+EXTRA_KEY_COLUMNS: dict[str, dict[str, str]] = {
+    "kaggle": {"imdb5000": "movie_imdb_link"},  # URL IMDb, normalisée à la fusion
+}
+
+# --- Cible (C4) — confirmée par P1 le 14 décembre (voir notebook 01) ---------
 
 TARGET = "class"
 SUCCESS_ROI_THRESHOLD = 2.0  # class = 1 si revenue_usd / budget_usd >= seuil
@@ -67,8 +72,10 @@ CANONICAL_COLUMNS: tuple[Column, ...] = (
     Column("production_companies", "multi", "Sociétés de production, séparées par |"),
     Column("director", "multi", "Réalisateur(s), séparés par |"),
     Column("content_rating", "string", "Classification d'âge américaine (R, PG-13… ; OMDb)"),
+    Column("main_actors", "multi", "Trois acteurs principaux, séparés par |"),
     Column("budget_usd", "float", "Budget en USD (0 = manquant)"),
     Column("revenue_usd", "float", "Recettes mondiales en USD (0 = manquant)", False),
+    Column("us_gross_usd", "float", "Recettes aux États-Unis seulement (IMDB 5000) : pas pour class", False),
     Column("roi", "float", "revenue_usd / budget_usd (créé par P3)", False),
     Column(TARGET, "Int64", "Cible : 1 succès si roi >= seuil, 0 sinon", False),
     Column("imdb_rating", "float", "Note IMDb 0-10", False),
