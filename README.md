@@ -13,8 +13,15 @@ Livrable 1 (présentation des données, préparation, analyse et clustering) : *
 | Collecte | Kaggle, IMDb, TMDB, OMDb, Wikidata, plus les données « hype » (YouTube, Google Trends, Wikipedia) | P1 à P5 |
 | Fusion | `data/interim/movies_merged_v0.csv` : 25 758 films, 127 colonnes (avec OMDb) | P2 |
 | Nettoyage | `data/processed/movies_clean.csv` : 22 922 films, 58 colonnes, dont 10 810 avec `class` (41,7 % de succès) | P3 |
-| Analyse descriptive | `reports/rapport/` et `reports/figures/analysis/` | P4 |
+| Analyse descriptive | Saga, budget (lien en U), langue, mois et classification d'âge liés au succès ; liens faibles (V de Cramér de 0,289 au plus), qui tiennent à budget comparable | P4 |
 | Clustering | 5 groupes de films (K-means, CAH, ACP), reliés à `class` | P5 |
+
+### Résultat de l'analyse descriptive
+
+Données : 22 922 films décrits ; le succès est étudié sur les 10 810 films avec `class` (41,7 % de succès). Notebook `notebooks/04_descriptive_analysis.ipynb`, figures `reports/figures/analysis/`, tableaux `reports/tables/analysis/`.
+Parmi les variables connues avant la sortie, le lien le plus fort est l'appartenance à une saga (68,0 % de succès contre 34,0 %, V de Cramér = 0,289), en partie mécanique : le premier film d'une série n'est rangé dans une saga qu'après son succès ; au livrable 2, un indicateur de suite connu avant la sortie la remplacera. Viennent ensuite le budget, avec un lien en U (55,2 % de succès pour le premier décile, 57,9 % pour le dernier, de 35,5 % à 38,4 % entre les deux), la langue originale, le mois de sortie (juin, juillet, décembre) et la classification d'âge (films R : 37,3 %). Les genres pèsent peu (V de 0,087 au plus).
+Ces liens tiennent à budget comparable (terciles de budget), sauf l'animation et l'aventure, dont l'avantage n'existe que pour les gros budgets.
+Les variables connues après la sortie (votes, notes, critique, prix) séparent mieux succès et échecs (votes IMDb : AUC = 0,688), mais elles sont interdites au livrable 2. Détail dans [reports/rapport/03_analyse.md](reports/rapport/03_analyse.md).
 
 ### Résultat du clustering (P5)
 

@@ -1,0 +1,7 @@
+variable_1,variable_2,rho_spearman,films
+imdb_rating,tmdb_vote_average,0.7765435328384608,21135
+imdb_rating,metascore,0.7103477694672742,11053
+imdb_rating,rt_score,0.7111203206762194,13634
+metascore,tmdb_vote_average,0.5770209685473203,10884
+metascore,rt_score,0.9115754542132891,10773
+rt_score,tmdb_vote_average,0.599096956470641,13362

@@ -6,7 +6,7 @@
 | --- | --- |
 | Origine (URL, dataset, endpoint) | API OMDb, https://www.omdbapi.com/ : `GET /?i=<imdb_id>&apikey=<clé>`, une requête par film, valeurs par défaut de l'API (`plot=short`, `r=json`) |
 | Date de collecte | 2026-12-15 (998 films, 03:22:37 à 03:53:02) et 2026-12-16 (24 760 films, 12:03:59 à 14:35:01, collecte partagée entre 4 personnes) |
-| Fichier(s) | `data/raw/omdb/omdb_20261216.csv` (18 078 789 octets, versionné ; remplace `omdb_20261215.csv`). Réponses JSON exactes : `data/raw/omdb/shards/omdb_slotNNof12.jsonl` (versionnées) et `full/responses.jsonl` (local, ignoré par git) |
+| Fichier(s) | `data/raw/omdb/omdb_20261216.csv` (18 078 789 octets, versionné). Réponses JSON exactes : `data/raw/omdb/shards/omdb_slotNNof12.jsonl` (versionnées) et `full/responses.jsonl` (local, ignoré par git) |
 | Nombre de lignes | 25 749 (une ligne par film trouvé par OMDb ; 9 films absents d'OMDb) |
 | Nombre de colonnes | 32 (les 29 d'origine + `Episode`, `Season`, `seriesID`, voir « Problèmes connus ») |
 | Films distincts avec `imdb_id` valide | 25 749 (aucun doublon, aucun identifiant invalide, tous dans la v0) |
@@ -23,7 +23,7 @@
    - groupe 2 (13 070 films) : tous les autres films de la v0 ;
    - groupes 1 et 2 mélangés avec une graine fixe (`SEED = 20261213`) : les films collectés avant l'échéance forment un échantillon aléatoire de leur groupe.
 2. **Collecte** : `python -m movies.collect.omdb collect --max-requests N`. Les films sont demandés dans l'ordre de `rank`, au plus 5 requêtes par seconde, avec nouvelles tentatives en cas d'erreur réseau, 429 ou 5xx. Chaque réponse est écrite tout de suite dans `full/responses.jsonl` ; un film déjà demandé (trouvé ou absent) n'est jamais redemandé, la collecte reprend donc là où elle s'est arrêtée. Arrêt propre au quota journalier.
-3. **Lancements du 2026-12-15** (`full/runs.jsonl`, P4) : 3 lancements, **999 requêtes** envoyées par le collecteur, 998 films trouvés, 0 absent, 0 échec.
+3. **Lancements du 2026-12-15** (`full/runs.jsonl`) : 3 lancements, **999 requêtes** envoyées par le collecteur, 998 films trouvés, 0 absent, 0 échec.
    - 1 requête refusée (`401 Invalid API key!`) avant l'activation de la clé ;
    - `--max-requests 20` : les 20 films de test ;
    - `--max-requests 978` : les 978 premiers films du groupe 1.
@@ -37,7 +37,7 @@
 
    Aucune autre conversion : les dates, durées, votes et montants restent des textes tels que reçus. `Ratings` est gardé en texte JSON, et la valeur de chaque source en est extraite telle quelle (`"87%"`, `"74/100"`).
 
-   Les réponses JSON des 998 films du 15/12 ne sont que dans le `full/responses.jsonl` local de P4 (ignoré par git). `build` a donc été lancé sur les 24 760 réponses des tranches (24 751 lignes), puis les 998 lignes de `omdb_20261215.csv`, produites par le même `build`, ont été ajoutées en tête (colonnes `Episode`, `Season`, `seriesID` vides pour elles). Résultat : `omdb_20261216.csv`, 25 749 lignes, identique à ce que `build` aurait produit avec toutes les réponses.
+   Les réponses JSON des 998 films collectés le 15/12 ne sont pas versionnées. `build` a donc été lancé sur les 24 760 réponses des tranches (24 751 lignes), puis les 998 lignes des films du 15/12, produites par le même `build`, ont été placées en tête (colonnes `Episode`, `Season`, `seriesID` vides pour elles). Résultat : `omdb_20261216.csv`, 25 749 lignes, identique à ce que `build` aurait produit avec toutes les réponses.
 
 ## Colonnes
 

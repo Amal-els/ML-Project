@@ -9,12 +9,12 @@
 - [ ] **Samedi, tôt** : créer une clé OMDb (https://www.omdbapi.com/apikey.aspx), la mettre dans `.env` (`OMDB_API_KEY`)
 - [x] Collecter via l'API OMDb (`?i=<imdb_id>`) : notes (IMDb, Rotten Tomatoes, Metacritic), récompenses — **~1 000 requêtes/jour** : commencer samedi, prioriser les films qui ont budget et recettes (liste de P1/P3)
 - [x] Brut → `data/raw/omdb/omdb_<AAAAMMJJ>.csv` avec `imdb_id` (C1) ; fiche [data/raw/omdb/SOURCE.md](../data/raw/omdb/SOURCE.md)
-- [ ] Statistiques : moyenne, médiane, écart-type des variables numériques
-- [ ] Distributions et répartition de `class`
-- [ ] Matrice de corrélation et lien avec le succès
-- [ ] Graphiques par genre, par année et par budget
-- [ ] Synthèse des informations clés du dataset
-- [ ] Rédiger la section « Analyse » du rapport
+- [x] Statistiques : moyenne, médiane, écart-type des variables numériques
+- [x] Distributions et répartition de `class`
+- [x] Matrice de corrélation et lien avec le succès
+- [x] Graphiques par genre, par année et par budget
+- [x] Synthèse des informations clés du dataset
+- [x] Rédiger la section « Analyse » du rapport
 
 ## Ce qu'on rend
 
@@ -30,4 +30,4 @@
 - Commence dimanche sur sa source OMDb.
 - Passe sur le dataset fusionné (v0) lundi, puis sur le propre mardi : le notebook prend le fichier d'entrée en paramètre (`DATASET = "merged"` / `"clean"`).
 
-> Règle : chaque graphique est suivi d'une interprétation en une ou deux phrases.
+> Règle : chaque graphique et chaque tableau sont suivis d'une interprétation complète, aussi longue que le résultat l'exige : ce qui est montré et sur quel effectif, les chiffres principaux et les comparaisons, une explication possible présentée comme une hypothèse, les limites (petits groupes, effet du budget, variable connue après la sortie, films avec `class` non représentatifs), et ce que cela implique pour le livrable 2.
