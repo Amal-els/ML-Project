@@ -1,12 +1,12 @@
-# Analyse descriptive
+# 5. Analyse descriptive
 
-> Source : notebook `notebooks/04_descriptive_analysis.ipynb` ; données `data/processed/movies_clean.csv` ; figures `reports/figures/analysis/` ; tableaux `reports/tables/analysis/`.
+> Responsable : P4. Notebook : `notebooks/04_descriptive_analysis.ipynb` ; données `data/processed/movies_clean.csv` ; figures `reports/figures/analysis/` ; tableaux `reports/tables/analysis/`.
 
 ## Introduction
 
-**Question.** Qu'est-ce qui distingue les films rentables des autres ? Un film est un succès (`class = 1`) quand ses recettes mondiales atteignent au moins deux fois son budget, soit un ROI d'au moins 2 (section Introduction). L'analyse décrit d'abord les données, puis cherche quelles variables vont avec le succès, en séparant celles qui sont connues avant la sortie (utilisables au livrable 2) de celles qui ne sont connues qu'après.
+**Question.** Qu'est-ce qui distingue les films rentables des autres ? Un film est un succès (`class = 1`) quand ses recettes mondiales atteignent au moins deux fois son budget, soit un ROI d'au moins 2 (chapitre 1). L'analyse décrit d'abord les données, puis cherche quelles variables vont avec le succès, en séparant celles qui sont connues avant la sortie (utilisables au livrable 2) de celles qui ne sont connues qu'après.
 
-**Données.** Le dataset propre final : 22 922 films sortis de 1980 à 2024, 58 colonnes, dont 21 indicatrices de genre (section Préparation).
+**Données.** Le dataset propre final : 22 922 films sortis de 1980 à 2024, 58 colonnes, dont 21 indicatrices de genre (chapitre 4).
 
 **Deux populations.**
 
@@ -97,22 +97,22 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Combien de films ont une `class`, comment se répartissent succès et échecs, et comment le ROI se distribue-t-il autour du seuil de 2 ? (à gauche : tous les films, N = 22 922 ; à droite : films avec `class`, N = 10 810)
 
-![Répartition de class et distribution du ROI](../figures/analysis/01_repartition_class.png)
+![Figure 5.1 — Répartition de class et distribution du ROI](../figures/analysis/01_repartition_class.png)
 
-*Gauche : films selon class (N = 22 922). Droite : ROI des films avec class sur une échelle logarithmique, avec le seuil de succès (N = 10 810).*
+*Figure 5.1 : Gauche : films selon class (N = 22 922). Droite : ROI des films avec class sur une échelle logarithmique, avec le seuil de succès (N = 10 810).*
 
 - Sur les 22 922 films, 10 810 (47,2 %) ont une `class` : 4 505 succès et 6 305 échecs, soit **41,7 % de succès**. Les 12 112 autres (52,8 %) n'ont pas de budget ou pas de recettes connus. Les classes sont un peu déséquilibrées mais aucune n'est rare : prédire toujours « échec » donnerait 58,3 % de bonnes réponses, c'est le niveau à dépasser au livrable 2.
 - Sur l'échelle logarithmique, le ROI a une forme de cloche centrée un peu sous le seuil (médiane 1,50) : beaucoup de films sont proches de 2, d'un côté comme de l'autre. Une petite erreur sur le budget ou les recettes peut donc faire changer un film de classe.
-- 18,8 % des films ont un ROI entre 1 et 2 : ils remboursent leur budget de production mais sont classés en échec, car le seuil de 2 tient compte du marketing et de la part des salles (section Introduction).
-- Les queues sont longues : 8,9 % des films rapportent moins du dixième de leur budget (ROI < 0,1) et 5,7 % plus de dix fois leur budget (ROI > 10). La section Introduction montrait cette forme sur Kaggle seul ; elle se retrouve sur le dataset final.
+- 18,8 % des films ont un ROI entre 1 et 2 : ils remboursent leur budget de production mais sont classés en échec, car le seuil de 2 tient compte du marketing et de la part des salles (chapitre 1).
+- Les queues sont longues : 8,9 % des films rapportent moins du dixième de leur budget (ROI < 0,1) et 5,7 % plus de dix fois leur budget (ROI > 10). Le chapitre 1 montrait cette forme sur Kaggle seul ; elle se retrouve sur le dataset final.
 
 ### 2.2 Distribution des principales variables
 
 **Question.** Quelle forme ont les distributions des principales variables ? (tous les films, N indiqué dans chaque panneau)
 
-![Distribution des principales variables](../figures/analysis/02_distributions_variables.png)
+![Figure 5.2 — Distribution des principales variables](../figures/analysis/02_distributions_variables.png)
 
-*Budget, recettes et votes sur une échelle logarithmique ; médiane en trait noir ; N dans chaque panneau (tous les films).*
+*Figure 5.2 : Budget, recettes et votes sur une échelle logarithmique ; médiane en trait noir ; N dans chaque panneau (tous les films).*
 
 - Budget, recettes et votes IMDb, tracés sur une échelle logarithmique, ont une forme proche d'une cloche : leur logarithme est à peu près symétrique. Toute méthode fondée sur des distances ou des moyennes (clustering, régression) doit donc les passer au logarithme, sinon quelques films dominent.
 - Le budget présente des pics sur les montants ronds : ce sont des montants annoncés et arrondis, pas des coûts exacts.
@@ -127,9 +127,9 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Quelles variables évoluent ensemble ? (tous les films ; rho de Spearman sur les paires d'observations complètes, de 7 889 à 22 922 films par paire ; le bloc en haut à gauche regroupe les variables connues avant la sortie, le reste les variables connues après)
 
-![Matrice des corrélations de Spearman](../figures/analysis/03_correlations_spearman.png)
+![Figure 5.3 — Matrice des corrélations de Spearman](../figures/analysis/03_correlations_spearman.png)
 
-*Corrélations de Spearman sur les paires complètes (de 7 889 à 22 922 films par paire) ; bloc 1 : variables connues avant la sortie, bloc 2 : après la sortie.*
+*Figure 5.3 : Corrélations de Spearman sur les paires complètes (de 7 889 à 22 922 films par paire) ; bloc 1 : variables connues avant la sortie, bloc 2 : après la sortie.*
 
 - **Le budget va avec l'audience** : rho = 0,74 avec les recettes, 0,68 avec les votes IMDb, 0,67 avec la popularité TMDB. Un film cher est plus visible, rapporte plus et reçoit plus de votes en valeur absolue. Cela ne dit rien de sa rentabilité, qui rapporte les recettes au budget.
 - **Le budget ne va pas avec la qualité perçue** : rho = 0,05 avec la note IMDb, −0,15 avec le Metascore et −0,20 avec Rotten Tomatoes. Les films chers ne sont pas mieux notés ; la critique les note même un peu moins bien.
@@ -143,9 +143,9 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Les succès diffèrent-ils des échecs par l'année, la durée ou le budget ? (films avec `class`, N = 10 810)
 
-![Année, durée et budget selon class](../figures/analysis/04_variables_numeriques_avant_sortie.png)
+![Figure 5.4 — Année, durée et budget selon class](../figures/analysis/04_variables_numeriques_avant_sortie.png)
 
-*Distribution de l'année, de la durée et du budget pour les échecs et les succès, avec l'AUC (N = 10 810).*
+*Figure 5.4 : Distribution de l'année, de la durée et du budget pour les échecs et les succès, avec l'AUC (N = 10 810).*
 
 - **Durée** : les succès durent un peu plus longtemps (médiane 107 min contre 103 min). L'AUC de 0,553 indique un lien faible mais réel : c'est la seule des trois variables qui s'écarte nettement de 0,5.
 - **Année** : aucune différence d'ensemble (médianes 2009 et 2008, AUC = 0,497, p = 0,65). Cela ne veut pas dire que l'année ne compte pas : le taux de succès monte et descend selon les périodes (section 4.3), et ces variations se compensent.
@@ -156,11 +156,11 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Le taux de succès dépend-il de la classification d'âge, de la langue originale ou de l'appartenance à une saga ? (films avec `class`, N = 10 810 ; les films sans valeur sont montrés à part et n'entrent pas dans le khi²)
 
-![Taux de succès par classification d'âge, langue et saga](../figures/analysis/05_taux_succes_categories.png)
+![Figure 5.5 — Taux de succès par classification d'âge, langue et saga](../figures/analysis/05_taux_succes_categories.png)
 
-*Taux de succès et intervalle de confiance à 95 % par catégorie ; trait noir : taux moyen de 41,7 % (N = 10 810).*
+*Figure 5.5 : Taux de succès et intervalle de confiance à 95 % par catégorie ; trait noir : taux moyen de 41,7 % (N = 10 810).*
 
-- **Saga** : c'est le lien le plus fort du groupe « avant la sortie » (V = 0,289, proche d'un lien moyen). Les films d'une saga réussissent dans 68,0 % des cas (2 459 films), les autres dans 34,0 % (8 293 films), deux fois moins. Ce lien est **en partie mécanique** : `in_collection` range aussi dans la saga le premier film d'une série, et ce premier film n'y figure que parce qu'une suite a été tournée après son succès. Pour un premier film, la variable n'est donc pas connue avant la sortie, et ses succès gonflent le taux des sagas. La partie légitime du lien vient des suites : elles profitent d'un public déjà acquis, et une suite n'est en général tournée que si le film précédent a marché, ce qui se sait avant sa sortie. Au livrable 2, `in_collection` sera remplacée par un indicateur de suite : le film a-t-il un prédécesseur de la même saga sorti avant lui (partie « Limites et suite » de la section Préparation) ?
+- **Saga** : c'est le lien le plus fort du groupe « avant la sortie » (V = 0,289, proche d'un lien moyen). Les films d'une saga réussissent dans 68,0 % des cas (2 459 films), les autres dans 34,0 % (8 293 films), deux fois moins. Ce lien est **en partie mécanique** : `in_collection` range aussi dans la saga le premier film d'une série, et ce premier film n'y figure que parce qu'une suite a été tournée après son succès. Pour un premier film, la variable n'est donc pas connue avant la sortie, et ses succès gonflent le taux des sagas. La partie légitime du lien vient des suites : elles profitent d'un public déjà acquis, et une suite n'est en général tournée que si le film précédent a marché, ce qui se sait avant sa sortie. Au livrable 2, `in_collection` sera remplacée par un indicateur de suite : le film a-t-il un prédécesseur de la même saga sorti avant lui (chapitre 4, section 9) ?
 - **Langue originale** (V = 0,144) : les films en anglais sont dans la moyenne (41,9 %, 7 645 films). Les films en français (20,6 %, 441 films) et en italien (16,9 %, 172 films) réussissent beaucoup moins, ceux en coréen (64,9 %, 114 films), en chinois (59,1 %, 154 films) et en hindi (51,8 %, 398 films) beaucoup plus. Hypothèse : beaucoup de films européens ont des recettes mondiales incomplètes (sortie surtout nationale), alors que les films asiatiques présents ici sont surtout de grands succès de leur marché intérieur, les seuls dont les chiffres sont connus. L'allemand (75 films) est sous le seuil de 100 films et n'est pas interprété.
 - **Classification d'âge** (V = 0,106, 8 022 films classés) : les films classés R (moins de 17 ans accompagnés) réussissent moins (37,3 %, 4 043 films) que les films G, PG et PG-13 (de 47,0 % à 49,0 %). Hypothèse : un film R se prive d'une partie du public, en particulier les adolescents. NC-17 (22 films) est trop petit pour être interprété. Les 2 788 films sans classification ont un taux proche de la moyenne (39,3 %).
 - Les intervalles de confiance des grandes catégories (anglais, R, hors saga) sont étroits. Ceux des petites langues sont larges, mais les écarts avec la moyenne restent nets pour le français, l'italien, le coréen et le chinois.
@@ -172,9 +172,9 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Certains genres réussissent-ils plus souvent que d'autres ? (10 805 films avec `class` et genre connu ; un film compte dans chacun de ses genres, trois au plus ; une indicatrice de genre vide signifie genre inconnu, pas 0)
 
-![Taux de succès par genre](../figures/analysis/06_taux_succes_par_genre.png)
+![Figure 5.6 — Taux de succès par genre](../figures/analysis/06_taux_succes_par_genre.png)
 
-*Taux de succès et intervalle de confiance à 95 % par genre ; un film compte dans chacun de ses genres (N = 10 805).*
+*Figure 5.6 : Taux de succès et intervalle de confiance à 95 % par genre ; un film compte dans chacun de ses genres (N = 10 805).*
 
 - Les écarts entre genres sont réels mais modestes : le V de Cramér de chaque genre (film du genre ou non) ne dépasse pas 0,087, valeur atteinte par le drame.
 - **En dessous de la moyenne de 41,7 %** : histoire (26,9 %, 435 films), guerre (28,3 %, 184 films), biographie (32,7 %, 682 films), policier (36,9 %, 2 021 films) et drame (37,7 %, 5 796 films). Hypothèse : ces films visent souvent un public adulte et les prix plutôt que le grand public.
@@ -187,9 +187,9 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Comment le taux de succès varie-t-il avec le budget ? (films avec `class`, N = 10 810, répartis en 10 déciles de budget de 984 à 1 161 films ; montants non corrigés de l'inflation)
 
-![Taux de succès par décile de budget](../figures/analysis/07_taux_succes_par_decile_budget.png)
+![Figure 5.7 — Taux de succès par décile de budget](../figures/analysis/07_taux_succes_par_decile_budget.png)
 
-*Taux de succès et intervalle de confiance à 95 % par décile de budget, en dollars courants (N = 10 810).*
+*Figure 5.7 : Taux de succès et intervalle de confiance à 95 % par décile de budget, en dollars courants (N = 10 810).*
 
 - Le lien est **en U** : 55,2 % de succès pour les plus petits budgets (premier décile, jusqu'à 0,75 M$), entre 35,5 % et 38,4 % du troisième au huitième décile (de 2,32 M$ à 35 M$), puis 57,9 % pour les plus gros budgets (dernier décile, à partir de 62 M$). Le V de Cramér sur les déciles vaut 0,159 : c'est le deuxième lien le plus fort parmi les variables connues avant la sortie (section 7).
 - Hypothèse pour les gros budgets : les studios ne consacrent plus de 62 M$ qu'à des projets jugés sûrs (suites, adaptations, vedettes), soutenus par une large sortie et beaucoup de marketing.
@@ -202,23 +202,23 @@ Chaque figure et chaque tableau indique son effectif N.
 
 **Question.** Le nombre de films, le taux de succès et le budget ont-ils changé avec l'année de sortie ? (films avec `class`, N = 10 810 ; de 83 à 423 films par année)
 
-![Films, taux de succès et budget médian par année](../figures/analysis/08_films_et_succes_par_annee.png)
+![Figure 5.8 — Films, taux de succès et budget médian par année](../figures/analysis/08_films_et_succes_par_annee.png)
 
-*Par année de sortie : films avec class, taux de succès avec son intervalle de confiance, budget médian en dollars courants (N = 10 810).*
+*Figure 5.8 : Par année de sortie : films avec class, taux de succès avec son intervalle de confiance, budget médian en dollars courants (N = 10 810).*
 
 - **Nombre de films** : 83 films avec `class` en 1980, 423 en 2016, puis 164 en 2020 et 196 en 2021. Les années 1980 pèsent peu dans le total.
 - **Taux de succès** : élevé de 1980 à 1985 (de 46,7 % à 57,0 %), plus bas de 1986 à 2009 (de 33,3 % à 45,3 %), au-dessus de la moyenne de 2010 à 2019 (de 42,8 % à 48,8 %), puis au plus bas en **2020 (28,7 %) et 2021 (29,1 %)**. De 2022 à 2024, il reste sous la moyenne (de 34,3 % à 39,2 %).
-- Hypothèses : pour les années 1980, un biais de survie, comme celui que la section Introduction relève pour les films d'avant 1980 : les chiffres conservés sont surtout ceux des films qui ont marché ; pour 2020 et 2021, la fermeture des salles pendant la pandémie, qui a réduit les recettes sans réduire les budgets déjà engagés ; pour 2022 à 2024, des recettes peut-être encore incomplètes et un marché pas encore revenu à son niveau antérieur.
+- Hypothèses : pour les années 1980, un biais de survie, comme celui que le chapitre 1 relève pour les films d'avant 1980 : les chiffres conservés sont surtout ceux des films qui ont marché ; pour 2020 et 2021, la fermeture des salles pendant la pandémie, qui a réduit les recettes sans réduire les budgets déjà engagés ; pour 2022 à 2024, des recettes peut-être encore incomplètes et un marché pas encore revenu à son niveau antérieur.
 - **Budget médian** (dollars courants) : de 6 M$ à 9 M$ de 1980 à 1988, jusqu'à 20 M$ en 1994 et en 1996, puis de 6,9 M$ à 10 M$ de 2010 à 2019. Il baisse après 2000 alors que l'inflation fait monter les prix : le dataset contient de plus en plus de petits films récents. Comparer des budgets entre périodes demanderait une correction de l'inflation, que ces montants n'ont pas.
 - Pour le livrable 2 : l'année n'a pas d'effet monotone (AUC = 0,497) mais des périodes distinctes. Le creux de 2020 et 2021 tient au contexte, pas aux films : un modèle testé sur ces années serait pénalisé.
 
 ### 4.4 Mois de sortie
 
-**Question.** Le mois de sortie compte-t-il ? (10 673 films avec `class` et mois connu ; le mois est vide pour 137 films avec `class`. Sur l'ensemble des films, il est vide pour 1 249 films : 1 239 datés du 1er janvier, une date souvent inventée quand seule l'année est connue (décision 5 de la section Préparation), et 10 sans date)
+**Question.** Le mois de sortie compte-t-il ? (10 673 films avec `class` et mois connu ; le mois est vide pour 137 films avec `class`. Sur l'ensemble des films, il est vide pour 1 249 films : 1 239 datés du 1er janvier, une date souvent inventée quand seule l'année est connue (décision 5, chapitre 4), et 10 sans date)
 
-![Taux de succès par mois de sortie](../figures/analysis/09_taux_succes_par_mois.png)
+![Figure 5.9 — Taux de succès par mois de sortie](../figures/analysis/09_taux_succes_par_mois.png)
 
-*Taux de succès et intervalle de confiance à 95 % par mois de sortie (N = 10 673 films au mois connu).*
+*Figure 5.9 : Taux de succès et intervalle de confiance à 95 % par mois de sortie (N = 10 673 films au mois connu).*
 
 - Deux périodes ressortent : **l'été** (juin 49,6 %, juillet 52,6 %) et **décembre** (47,3 %). À l'inverse, **septembre et octobre** sont les mois les plus faibles (34,1 % et 34,3 %), alors que ce sont ceux où sortent le plus de films (1 163 et 1 141).
 - Hypothèse : les studios placent leurs films les plus attendus pendant les vacances d'été et de fin d'année, quand le public est le plus nombreux ; la rentrée accueille des films plus petits ou tournés vers les prix.
@@ -232,9 +232,9 @@ Ces variables ne peuvent pas servir à prédire `class` (fuite de données) : el
 
 **Question.** Les succès sont-ils mieux notés, plus vus et plus primés que les échecs ? (films avec `class`, N indiqué dans chaque panneau)
 
-![Variables connues après la sortie selon class](../figures/analysis/10_variables_post_sortie.png)
+![Figure 5.10 — Variables connues après la sortie selon class](../figures/analysis/10_variables_post_sortie.png)
 
-*Notes, votes, popularité, prix et nominations des échecs et des succès, avec l'AUC (N dans chaque panneau).*
+*Figure 5.10 : Notes, votes, popularité, prix et nominations des échecs et des succès, avec l'AUC (N dans chaque panneau).*
 
 - Toutes ces variables séparent mieux les succès des échecs que les variables connues avant la sortie : AUC de 0,582 à 0,688, contre 0,553 au mieux pour la durée.
 - **L'audience sépare le mieux** : votes IMDb (AUC = 0,688 ; médiane de 57 028 votes pour les succès contre 14 312 pour les échecs) et popularité TMDB (0,658). Un film rentable a été vu par beaucoup de monde, donc il a reçu beaucoup de votes : le succès produit les votes, pas l'inverse.
@@ -246,9 +246,9 @@ Ces variables ne peuvent pas servir à prédire `class` (fuite de données) : el
 
 **Question.** Le public et la critique jugent-ils les films de la même façon ? (tous les films ; de 10 773 à 21 135 films par paire de notes ; nuage de points : 11 053 films qui ont un Metascore et une note IMDb)
 
-![Accord entre le public et la critique](../figures/analysis/11_accord_public_critiques.png)
+![Figure 5.11 — Accord entre le public et la critique](../figures/analysis/11_accord_public_critiques.png)
 
-*Gauche : corrélations de Spearman entre les quatre notes. Droite : Metascore et note IMDb des 11 053 films qui ont les deux.*
+*Figure 5.11 : Gauche : corrélations de Spearman entre les quatre notes. Droite : Metascore et note IMDb des 11 053 films qui ont les deux.*
 
 - Les deux mesures de la critique se recoupent presque entièrement : rho = 0,912 entre Metascore et Rotten Tomatoes (10 773 films). Les deux notes du public aussi, un peu moins : rho = 0,777 entre note IMDb et note TMDB (21 135 films).
 - Entre public et critique, l'accord est net mais imparfait : rho = 0,710 entre Metascore et note IMDb, 0,711 entre Rotten Tomatoes et note IMDb. Le nuage forme une bande montante assez large : à Metascore égal, la note IMDb varie de plusieurs points.
@@ -259,9 +259,9 @@ Ces variables ne peuvent pas servir à prédire `class` (fuite de données) : el
 
 **Question.** Quels films ont une note de la critique, et cela fausse-t-il les comparaisons ? (tous les films, N = 22 922, et films avec `class`, N = 10 810 ; couverture par décile de budget sur les films avec `class`)
 
-![Couverture des notes de la critique selon le budget](../figures/analysis/12_couverture_critiques_par_budget.png)
+![Figure 5.12 — Couverture des notes de la critique selon le budget](../figures/analysis/12_couverture_critiques_par_budget.png)
 
-*Part des films avec class qui ont un Metascore ou un score Rotten Tomatoes, par décile de budget (N = 10 810).*
+*Figure 5.12 : Part des films avec class qui ont un Metascore ou un score Rotten Tomatoes, par décile de budget (N = 10 810).*
 
 | Indicateur | Valeur | Films |
 | --- | ---: | ---: |
@@ -289,9 +289,9 @@ Ces variables ne peuvent pas servir à prédire `class` (fuite de données) : el
 
 **Règle de lecture.** L'écart est le taux de succès de la catégorie moins celui des autres films, en points de pourcentage. L'écart ajusté est la moyenne des écarts des trois terciles, pondérée par le nombre de films de la catégorie dans chaque tercile : c'est l'écart à budget comparable. Verdict : « s'inverse » si l'écart change de sens d'au moins 2 points dans un tercile ; « tient » sinon, si l'écart ajusté garde au moins les trois quarts de l'écart brut ; « s'atténue » dans les autres cas ; « lien faible au départ » si l'écart brut fait moins de 2 points.
 
-![Écarts de taux de succès par tercile de budget](../figures/analysis/13_controle_budget_terciles.png)
+![Figure 5.13 — Écarts de taux de succès par tercile de budget](../figures/analysis/13_controle_budget_terciles.png)
 
-*Écart de taux de succès entre chaque catégorie et le reste des films, tous budgets confondus et dans chaque tercile de budget, avec le verdict (N = 10 810).*
+*Figure 5.13 : Écart de taux de succès entre chaque catégorie et le reste des films, tous budgets confondus et dans chaque tercile de budget, avec le verdict (N = 10 810).*
 
 | Catégorie | Écart brut | T1 | T2 | T3 | Écart ajusté | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -331,9 +331,9 @@ Ces variables ne peuvent pas servir à prédire `class` (fuite de données) : el
 
 **Question.** Quelles variables connues avant la sortie sont le plus liées au succès ? (films avec `class`, N = 10 810.) À gauche, les variables numériques classées par max(AUC, 1 − AUC), qui mesure un lien monotone, avec le sens du lien. À droite, les variables catégorielles classées par le V de Cramér ; les variables numériques y figurent aussi, découpées en déciles, pour mesurer un lien de forme quelconque. Les deux échelles ne sont pas comparables. Les recettes et le ROI sont exclus, puisque `class` en est calculée.
 
-![Classement des variables connues avant la sortie](../figures/analysis/14_classement_variables_avant_sortie.png)
+![Figure 5.14 — Classement des variables connues avant la sortie](../figures/analysis/14_classement_variables_avant_sortie.png)
 
-*Gauche : max(AUC, 1 − AUC) des variables numériques. Droite : V de Cramér des variables catégorielles et des variables numériques en déciles (N = 10 810).*
+*Figure 5.14 : Gauche : max(AUC, 1 − AUC) des variables numériques. Droite : V de Cramér des variables catégorielles et des variables numériques en déciles (N = 10 810).*
 
 - **Aucune variable ne sépare fortement les succès des échecs.** Le lien le plus fort, la saga (V = 0,289), reste juste sous un lien moyen, et il est en partie mécanique (section 3.3) ; tous les autres sont faibles.
 - Ordre des liens : saga (0,289), budget en déciles (0,159), langue originale (0,144), durée en déciles (0,114), mois de sortie (0,111), classification d'âge (0,106), puis le drame (0,087), l'année en déciles (0,078) et les autres genres (0,061 au plus).
@@ -347,9 +347,9 @@ Ces variables ne peuvent pas servir à prédire `class` (fuite de données) : el
 - **Ce qui va avec le succès, parmi les variables connues avant la sortie.** Appartenir à une saga (68,0 % de succès contre 34,0 %, V = 0,289), un lien en partie mécanique, car le premier film d'une série n'est rangé dans une saga qu'après son succès ; un budget aux extrêmes (55,2 % dans le premier décile, 57,9 % dans le dernier, entre 35,5 % et 38,4 % du troisième au huitième ; V = 0,159 en déciles alors que l'AUC du budget vaut 0,507) ; la langue originale (français 20,6 %, coréen 64,9 % ; V = 0,144) ; une sortie en juin, juillet ou décembre (V = 0,111) ; une classification autre que R (R : 37,3 % ; V = 0,106) ; une durée plus longue (AUC = 0,553). Les genres pèsent peu (V de 0,087 au plus) : histoire, guerre, biographie et drame réussissent moins, horreur et comédie un peu plus.
 - **À budget comparable, ces liens tiennent** : saga (de +27,8 à +40,1 points selon le tercile de budget), classé R (de −9,5 à −11,2 points), horreur, comédie, drame. Seules l'animation et l'aventure changent : leur avantage n'existe que pour les budgets de plus de 20 M$.
 - **Après la sortie**, le succès se lit dans l'audience (votes IMDb : AUC = 0,688), moins dans les notes du public (note IMDb : 0,635) et encore moins dans la critique (Metascore : 0,582). Ces variables sont des conséquences du succès, pas des causes.
-- **Limites.** Les films avec `class` ne sont pas représentatifs : 70,7 % sont en anglais contre 56,3 % de tous les films, 65,1 % sont produits aux États-Unis contre 50,9 %, 1,6 % sont des documentaires contre 6,7 % (tableau `20_representativite_films_avec_class.csv` de la section Préparation). Les montants ne sont pas corrigés de l'inflation. Un film compte dans chacun de ses genres. Les notes de la critique manquent surtout pour les petits films (Metascore connu pour 25,5 % du premier décile de budget, 97,3 % du dernier), qui réussissent moins (34,8 % de succès sans Metascore, 45,0 % avec). Les années 2020 et 2021 (28,7 % et 29,1 % de succès) et les années suivantes sont atypiques.
+- **Limites.** Les films avec `class` ne sont pas représentatifs : 70,7 % sont en anglais contre 56,3 % de tous les films, 65,1 % sont produits aux États-Unis contre 50,9 %, 1,6 % sont des documentaires contre 6,7 % (tableau 4.7 du chapitre 4). Les montants ne sont pas corrigés de l'inflation. Un film compte dans chacun de ses genres. Les notes de la critique manquent surtout pour les petits films (Metascore connu pour 25,5 % du premier décile de budget, 97,3 % du dernier), qui réussissent moins (34,8 % de succès sans Metascore, 45,0 % avec). Les années 2020 et 2021 (28,7 % et 29,1 % de succès) et les années suivantes sont atypiques.
 - **Pour le livrable 2.** Variables à tester : un indicateur de suite (film précédent de la même saga sorti avant lui) à la place de `in_collection`, budget sous une forme non linéaire, langue, mois, classification d'âge, durée et quelques genres (drame, histoire, comédie). Variables interdites : recettes, ROI, notes, votes, popularité, Metascore, Rotten Tomatoes, prix et nominations (`LEAKAGE_COLUMNS`), ainsi que les variables de provenance comme `n_sources`. Le signal des variables autorisées est modeste : sans nouvelles variables, un modèle risque de faire à peine mieux que la classe majoritaire (58,3 % d'échecs).
-- La section Clustering cherche, sans utiliser `class`, des groupes de films au profil semblable, puis compare leur taux de succès.
+- Le chapitre 6 cherche, sans utiliser `class`, des groupes de films au profil semblable, puis compare leur taux de succès.
 
 ## Reproductibilité
 

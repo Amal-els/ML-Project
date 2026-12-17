@@ -3,9 +3,8 @@ Notes d'assemblage (invisibles dans le rendu) :
 - Ordre : ce fichier, puis 00_introduction, 01_donnees_sources, 01b_sources_hype, 02_preparation,
   03_analyse, 04_clustering, 05_conclusion.
 - Chapitres numérotés dans le titre de chaque section (« # 4. Préparation des données »).
-  L'analyse descriptive est le chapitre 5 : titre « # 5. Analyse descriptive », figures « Figure 5.1 », tableaux « Tableau 5.1 ».
 - Figures et tableaux numérotés « Figure c.n » et « Tableau c.n », c = numéro du chapitre.
-- Avant l'export : compléter les noms, l'enseignante, et la synthèse de P4 dans la conclusion (chapitre 7, section 1).
+- Avant l'export : compléter les noms et l'enseignante.
 -->
 
 # Prévision du succès des films
@@ -38,7 +37,7 @@ Ce rapport présente le premier livrable d'un projet de data mining dont le but 
 
 Cinq sources ont été collectées et fusionnées sur l'identifiant IMDb : IMDb, TMDB, Wikidata, deux datasets Kaggle et OMDb. La fusion compte 25 758 films. La préparation tranche les désaccords entre sources et corrige les montants aberrants. Le dataset préparé compte ensuite 22 922 films sortis de 1980 à 2024, dont 10 810 ont une classe (41,7 % de succès).
 
-L'analyse descriptive et le clustering décrivent ces films. Le clustering fait apparaître cinq profils, dont le taux de succès varie de 23 % à 56,5 %. Ce lien vient surtout de la note du public, connue seulement après la sortie. Le livrable 2 devra donc s'appuyer sur des variables connues avant la sortie, que ce rapport prépare : attente du public, historique des équipes, suites.
+L'analyse descriptive montre qu'aucune variable connue avant la sortie ne sépare fortement les succès des échecs. Les liens les plus nets sont l'appartenance à une saga, en partie mécanique, puis le budget (lien en U), la langue originale, le mois de sortie et la classification d'âge. Le clustering fait apparaître cinq profils, dont le taux de succès varie de 23 % à 56,5 %. Ce lien vient surtout de la note du public, connue seulement après la sortie. Le livrable 2 devra donc s'appuyer sur des variables connues avant la sortie, que ce rapport prépare : attente du public, historique des équipes, suites.
 
 ## Sommaire
 

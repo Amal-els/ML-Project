@@ -10,13 +10,17 @@
 
 **Les montants sont le point faible des données.** Les sources se contredisent sur le budget (6,5 à 14,1 % de désaccords) et sur les recettes, notent « 0 » pour « inconnu », confondent parfois recettes mondiales et américaines, et contiennent des erreurs de saisie (budgets de quelques dollars, budget recopié dans les recettes, ROI pile sur 100). Chaque problème a reçu une règle justifiée et vérifiée sur des films connus (chapitre 4). Sans ces règles, une partie des classes aurait été fausse, dans les deux sens.
 
-**Ce que montre l'analyse descriptive.**
+**Ce que montre l'analyse descriptive (chapitre 5).**
 
-> *À compléter avec la synthèse de P4 (chapitre 5) : 3 à 5 constats clés, chacun avec un chiffre.*
+- **Aucune variable connue avant la sortie ne sépare fortement les succès des échecs.** Le lien le plus fort est l'appartenance à une saga (68,0 % de succès contre 34,0 %, V de Cramér de 0,289), mais il est en partie mécanique : le premier film d'une série n'est rangé dans une saga qu'après son succès.
+- **Le budget a un lien en U.** Les plus petits budgets réussissent dans 55,2 % des cas et les plus gros dans 57,9 %, contre 35,5 à 38,4 % au milieu. Mesuré comme un lien croissant (AUC de 0,507), le budget ne montre presque rien : il devra entrer dans un modèle sous une forme non linéaire.
+- **D'autres liens sont faibles mais nets** : la langue originale (V de 0,144), le mois de sortie (été et décembre au-dessus de la moyenne, septembre et octobre en dessous), la classification d'âge (37,3 % de succès pour les films classés R) et la durée (AUC de 0,553). Les genres pèsent peu : histoire, guerre, biographie et drame réussissent moins, horreur et comédie un peu plus. À budget comparable, ces liens tiennent, sauf pour l'animation et l'aventure, dont l'avantage n'existe que pour les budgets de plus de 20 M$.
+- **Après la sortie, le succès se lit surtout dans l'audience** (votes IMDb : AUC de 0,688), moins dans les notes du public et encore moins dans la critique (Metascore : 0,582). Ces variables sont des conséquences du succès, pas des causes.
+- **Les années 2020 et 2021 sont atypiques** (28,7 % et 29,1 % de succès), probablement à cause de la fermeture des salles pendant la pandémie.
 
 **Ce que montre le clustering.** Les films se répartissent en cinq profils : micro-budgets, productions moyennes à grandes, films anciens, films mal notés, films longs et bien notés. Leur taux de succès va de 23 % à 56,5 %, mais les groupes se chevauchent (silhouette de 0,20) et le lien avec `class` reste faible à modéré (V de Cramér de 0,19). Ce lien vient surtout de la note du public, qui n'est connue qu'après la sortie. Le budget seul sépare peu les films qui réussissent de ceux qui échouent.
 
-**De premiers signaux connus avant la sortie.** Plusieurs variables disponibles avant la sortie sont liées au succès. Les films classés R réussissent moins souvent (37,3 %) que ceux des autres classifications (47 à 50 %). Les films sortis en salle un an après leur première projection en festival réussissent beaucoup moins (24,4 % contre 42,5 %). Les suites réussissent plus souvent : 65,6 % de succès pour les films qui ont un film antérieur dans la même saga, contre 39,0 % pour les autres. Cette variable doit être mesurée avec les seuls films sortis avant, sinon elle révèle le succès qu'on cherche à prédire (chapitre 4, section 9).
+**Deux signaux de plus, relevés à la préparation.** Les films sortis en salle un an après leur première projection en festival réussissent beaucoup moins (24,4 % contre 42,5 %). Les suites réussissent plus souvent : 65,6 % de succès pour les films qui ont un film antérieur dans la même saga, contre 39,0 % pour les autres. Cette variable doit être mesurée avec les seuls films sortis avant, sinon elle révèle le succès qu'on cherche à prédire (chapitre 4, section 9).
 
 ## 2. Limites
 
@@ -39,5 +43,5 @@ Le livrable 2 devra prédire `class` **avant la sortie d'un film**. Un modèle u
 
    Ces données seront jointes à la fusion, puis préparées avec les mêmes règles.
 2. **Écarter les variables qui trichent.** Il faudra retirer les variables connues après la sortie (liste `LEAKAGE_COLUMNS`) et les indicateurs liés à la notoriété (présence dans les sources). L'appartenance à une saga sera remplacée par un indicateur de suite calculé avant la sortie.
-3. **Éviter toute fuite dans l'évaluation.** L'imputation, l'encodage et la normalisation seront ajustés sur l'échantillon d'entraînement seulement (`Pipeline` scikit-learn). Une évaluation sur les films les plus récents vérifiera que le modèle prédit bien des films qu'il n'a jamais vus.
-4. **Comparer plusieurs modèles de classification** à la prédiction de la classe majoritaire, avec des mesures adaptées à des classes un peu déséquilibrées.
+3. **Éviter toute fuite dans l'évaluation.** L'imputation, l'encodage et la normalisation seront ajustés sur l'échantillon d'entraînement seulement (`Pipeline` scikit-learn). Une évaluation sur les films les plus récents vérifiera que le modèle prédit bien des films qu'il n'a jamais vus, en tenant compte des années 2020 et 2021, atypiques.
+4. **Comparer plusieurs modèles de classification** à la prédiction de la classe majoritaire, avec des mesures adaptées à des classes un peu déséquilibrées. Le budget y entrera sous une forme qui permet un effet non linéaire (classes de budget, arbres de décision). D'après le chapitre 5, les variables actuelles devraient faire mieux que la classe majoritaire, mais probablement de peu : les nouvelles variables du point 1 sont la principale piste de progrès.

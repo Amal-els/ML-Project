@@ -103,7 +103,7 @@ Certaines valeurs ont l'air renseignées mais signifient « inconnu ». Les gard
 
 À l'inverse, certains zéros sont de vraies valeurs et sont gardés : un nombre de votes nul, une popularité TMDB nulle, et les 218 scores Rotten Tomatoes de 0 %, qui signifient que toutes les critiques étaient négatives (vérifié sur le web pour trois films).
 
-**Dates au 1er janvier (décision 5).** 1 242 films sont datés du 1er janvier, alors qu'une soixantaine seulement le seraient si les dates étaient réparties au hasard. La part de dates au 1er janvier est de 0,9 % pour les dates venant de TMDB, mais de 62,0 % pour celles venant de Wikidata, qui écrit « année-01-01 » quand il ne connaît que l'année. Sans correction, janvier semblerait l'un des plus gros mois de sortie (2 662 films au lieu de 1 426). Le mois de ces films est donc rendu inconnu ; l'année, elle, est juste et elle est gardée.
+**Dates au 1er janvier (décision 5).** 1 239 films du dataset préparé sont datés du 1er janvier, alors qu'une soixantaine seulement le seraient si les dates étaient réparties au hasard. La part de dates au 1er janvier est de 0,9 % pour les dates venant de TMDB, mais de 62,0 % pour celles venant de Wikidata, qui écrit « année-01-01 » quand il ne connaît que l'année. Sans correction, janvier semblerait l'un des plus gros mois de sortie (2 662 films au lieu de 1 426). Le mois de ces films est donc rendu inconnu ; l'année, elle, est juste et elle est gardée.
 
 ### 4.3 Classification d'âge : 5 groupes (décision 10)
 
